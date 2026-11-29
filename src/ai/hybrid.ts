@@ -54,9 +54,9 @@ function loadSdk(): Promise<{ ai: Ai; instance: ReturnType<Ai['getAI']> }> {
     // App Check: debug token (dev / hackathon demo) must be set before initializeAppCheck.
     if (appCheckDebugToken) {
       (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string }).FIREBASE_APPCHECK_DEBUG_TOKEN = appCheckDebugToken;
-      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(recaptchaSiteKey || 'debug'), isTokenAutoRefreshEnabled: true });
+      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(recaptchaSiteKey || 'debug'), isTokenAutoRefreshEnabled: true });
     } else if (recaptchaSiteKey) {
-      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
+      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
     }
     return { ai, instance: ai.getAI(app, { backend: new ai.GoogleAIBackend() }) };
   })();
