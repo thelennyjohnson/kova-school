@@ -1,0 +1,33 @@
+{
+  "name": "kova-school",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KOVA SCHOOL: free adaptive learning with Firebase AI Logic hybrid inference.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "setup": "node scripts/doctor.mjs && npm ci",
+    "predev": "node scripts/doctor.mjs --quiet",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "firebase": "12.19.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@firebase/util@1.15.3": true,
+    "protobufjs@7.6.6": true
+  }
+}

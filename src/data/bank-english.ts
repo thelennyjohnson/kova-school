@@ -1,0 +1,181 @@
+import { modulesOf } from './curriculum';
+import type { MRow, Row } from './build';
+
+const mods = modulesOf('English');
+const [POS, TEN, PUN, VOC, COM, SEN] = mods.map((m) => m.title) as [string, string, string, string, string, string];
+
+/** Adaptive placement pool: 10 per level (so a 15-question placement never repeats), level order 1..5. */
+export const ENGLISH_PLACEMENT: Row[] = [
+  // Level 1
+  [POS, 1, 'Which word is a noun?', 'table', ['jump', 'quickly', 'happy'], 'A noun names a person, place or thing. A table is a thing.'],
+  [POS, 1, 'Which word is a verb in "Ada sings a song"?', 'sings', ['Ada', 'a', 'song'], 'A verb is an action word. Sings is the action.'],
+  [TEN, 1, 'She ___ to school every day.', 'goes', ['go', 'going', 'gone'], 'With she, the present tense verb takes -s: goes.'],
+  [PUN, 1, 'Which mark ends a question?', '?', ['.', '!', ','], 'A question mark ends a question.'],
+  [PUN, 1, 'Which sentence is written correctly?', 'The boy ran home.', ['the boy ran home.', 'The Boy ran home.', 'the Boy Ran home.'], 'A sentence starts with a capital letter and ends with a full stop.'],
+  [VOC, 1, 'What is the opposite of "big"?', 'small', ['large', 'huge', 'tall'], 'Small means the opposite of big.'],
+  [VOC, 1, 'Which word means the same as "happy"?', 'glad', ['sad', 'angry', 'tired'], 'Glad and happy mean almost the same.'],
+  [SEN, 1, 'Which group of words is a complete sentence?', 'The dog barked.', ['Running in the park.', 'Because it rained.', 'On the table.'], 'A sentence has a subject (the dog) and a verb (barked).'],
+  [COM, 1, 'Tolu has a red ball. She plays with it every day. What colour is Tolu’s ball?', 'red', ['blue', 'green', 'yellow'], 'The text says the ball is red.'],
+  [POS, 1, 'Which word is an adjective in "A big dog barked"?', 'big', ['A', 'dog', 'barked'], 'An adjective describes a noun. Big describes the dog.'],
+  // Level 2
+  [POS, 2, 'What is the plural of "child"?', 'children', ['childs', 'childes', 'childrens'], 'Child has an irregular plural: children.'],
+  [POS, 2, 'Which word is a pronoun?', 'she', ['Lagos', 'run', 'sweet'], 'A pronoun replaces a noun. She can replace a girl’s name.'],
+  [TEN, 2, 'Yesterday, I ___ to the market.', 'went', ['go', 'goes', 'going'], 'Yesterday points to the past tense: went.'],
+  [TEN, 2, 'They ___ playing football now.', 'are', ['is', 'am', 'was'], 'They takes are, and now shows the present.'],
+  [PUN, 2, 'Which sentence uses capital letters correctly?', 'We live in Kano.', ['we live in Kano.', 'We live in kano.', 'we Live in kano.'], 'Names of places begin with a capital letter, and so does the first word.'],
+  [PUN, 2, 'Which sentence is punctuated correctly?', 'I bought rice, beans and yams.', ['I bought, rice beans and yams.', 'I bought rice beans, and, yams.', 'I bought rice beans and yams,'], 'Commas separate the items in a list.'],
+  [VOC, 2, 'What is the opposite of "ancient"?', 'modern', ['old', 'historic', 'broken'], 'Ancient means very old. Modern is the opposite.'],
+  [VOC, 2, 'Which word means the same as "begin"?', 'start', ['end', 'stop', 'finish'], 'Begin and start mean the same.'],
+  [SEN, 2, 'Which sentence is correct?', 'She does not like rice.', ['She do not like rice.', 'She not likes rice.', 'She does not likes rice.'], 'After does not, the verb stays in its base form: like.'],
+  [COM, 2, 'The rain fell all night. The road was muddy in the morning. Why was the road muddy?', 'Rain fell all night.', ['A car passed.', 'The sun was hot.', 'It was market day.'], 'The text links the mud to the rain.'],
+  // Level 3
+  [POS, 3, 'Which word is an adverb in "Ada walked slowly home"?', 'slowly', ['walked', 'Ada', 'home'], 'An adverb tells how an action is done. Slowly describes walked.'],
+  [POS, 3, 'Which word is a preposition in "The book is on the table"?', 'on', ['book', 'is', 'table'], 'A preposition shows position. On shows where the book is.'],
+  [TEN, 3, 'She has ___ her lunch.', 'eaten', ['ate', 'eat', 'eating'], 'After has, use the past participle: eaten.'],
+  [TEN, 3, 'We ___ in Kano since 2015.', 'have lived', ['lived', 'live', 'are living'], 'Since points to the present perfect: have lived.'],
+  [PUN, 3, 'Which phrase shows the bag belongs to one girl?', 'the girl’s bag', ['the girls bag', 'the girls’ bag', 'the girl bag’s'], 'Add ’s to a singular noun to show ownership.'],
+  [VOC, 3, 'Choose the correct word: I can ___ the birds singing.', 'hear', ['here', 'her', 'hare'], 'Hear is the verb for listening. Here means in this place.'],
+  [VOC, 3, 'Which word means "very hungry"?', 'starving', ['thirsty', 'sleepy', 'tiny'], 'Starving means extremely hungry.'],
+  [SEN, 3, 'Which sentence has correct subject-verb agreement?', 'The boys are playing.', ['The boys is playing.', 'The boy are playing.', 'The boys was playing.'], 'A plural subject takes a plural verb.'],
+  [SEN, 3, 'What is the subject of "The old man sold fish"?', 'The old man', ['sold', 'fish', 'sold fish'], 'The subject is who or what does the action.'],
+  [COM, 3, 'Musa saves ₦50 every day. How much will he have saved after six days?', '₦300', ['₦56', '₦250', '₦3,000'], '50 × 6 = 300.'],
+  // Level 4
+  [POS, 4, 'Choose the best word: She was tired, ___ she kept working.', 'but', ['so', 'because', 'or'], 'But shows contrast between tired and kept working.'],
+  [POS, 4, 'Which sentence uses "their" correctly?', 'Their house is near the market.', ['Their going to the market.', 'The students left there books.', 'Their is a house here.'], 'Their shows ownership. There shows place. They’re means they are.'],
+  [TEN, 4, 'By the time we arrived, the match ___.', 'had started', ['has started', 'starts', 'will start'], 'An earlier past action uses the past perfect: had started.'],
+  [TEN, 4, 'If it rains tomorrow, we ___ at home.', 'will stay', ['would stay', 'stayed', 'had stayed'], 'A real future condition uses will in the main clause.'],
+  [PUN, 4, 'Which sentence uses a semicolon correctly?', 'It was late; we went home.', ['It was; late we went home.', 'It; was late we went home.', 'It was late we; went home.'], 'A semicolon joins two complete, related sentences.'],
+  [PUN, 4, 'Which sentence punctuates speech correctly?', `Ada said, "I am ready."`, [`Ada said "I am ready.`, `Ada said, I am ready."`, `"Ada said, I am ready."`], 'A comma introduces the spoken words, and the full stop goes inside the closing quotation mark.'],
+  [VOC, 4, 'Which word is the opposite of "generous"?', 'selfish', ['kind', 'giving', 'rich'], 'A generous person gives freely. A selfish person does not.'],
+  [VOC, 4, 'What does "It is raining cats and dogs" mean?', 'It is raining very heavily.', ['Animals are falling from the sky.', 'It has stopped raining.', 'It is a little cloudy.'], 'It is an idiom for very heavy rain.'],
+  [SEN, 4, 'Which is a complex sentence?', 'Although it rained, we played football.', ['We played football.', 'We played and sang.', 'Ada ran, and Bayo walked.'], 'A complex sentence has a main clause and a dependent clause (Although it rained).'],
+  [COM, 4, 'When Bola saw the dark clouds, she took her umbrella and hurried out. What can we infer?', 'She expected rain.', ['It was very hot.', 'She was going to sleep.', 'She had lost her umbrella.'], 'Dark clouds and an umbrella suggest rain.'],
+  // Level 5
+  [POS, 5, 'Which word is an adverb in "Surprisingly, the exam was easy"?', 'Surprisingly', ['exam', 'easy', 'was'], 'Surprisingly modifies the whole sentence.'],
+  [POS, 5, 'Which sentence contains a gerund (an -ing word used as a noun)?', 'Swimming is good exercise.', ['She swam well.', 'They will swim.', 'He swims fast.'], 'Swimming is the subject of the sentence, so it works as a noun.'],
+  [TEN, 5, 'By 2030, they ___ the bridge.', 'will have completed', ['completed', 'have completed', 'are completing'], 'An action finished before a future time uses the future perfect.'],
+  [SEN, 5, 'Which sentence shows correct agreement with "neither"?', 'Neither of the boys was present.', ['Neither of the boys were present.', 'Neither of the boys are present.', 'Neither of the boys have been present.'], 'Neither is singular, so it takes was.'],
+  [PUN, 5, 'Which sentence uses a colon correctly?', 'You need three things: a pen, a book and a ruler.', ['You need: three things a pen, a book and a ruler.', 'You: need three things a pen, a book and a ruler.', 'You need three things a pen: a book and a ruler.'], 'A colon introduces a list after a complete clause.'],
+  [VOC, 5, 'What does "benevolent" mean?', 'kind and generous', ['cruel', 'lazy', 'foolish'], 'Benevolent describes someone who wishes and does good.'],
+  [VOC, 5, 'Choose the correct word: The new law will ___ small businesses.', 'affect', ['effect', 'affection', 'effected'], 'Affect is the verb meaning to influence.'],
+  [SEN, 5, 'Which sentence is in the passive voice?', 'The window was broken by the ball.', ['The ball broke the window.', 'The boy broke the window.', 'The window broke.'], 'In the passive, the subject receives the action.'],
+  [SEN, 5, 'Which sentence has a dangling modifier?', 'Walking to school, the rain began to fall.', ['Walking to school, Ada saw a snake.', 'Ada saw a snake while walking to school.', 'While Ada walked to school, it began to rain.'], 'The rain was not walking to school, so the opening phrase has no proper subject.'],
+  [COM, 5, '"Oh, wonderful," he muttered as the generator died again. What is the tone?', 'sarcastic', ['joyful', 'grateful', 'admiring'], 'He says wonderful but means the opposite.'],
+];
+
+const mrows = (title: string, rows: MRow[]): Row[] => rows.map(([l, q, a, w, y]): Row => [title, l, q, a, w, y]);
+
+/** Module quizzes: 10 per module, levels 1,1,2,2,... spread. */
+export const ENGLISH_MODULES: Row[][] = [
+  mrows(POS, [
+    [1, 'Choose the noun.', 'school', ['run', 'quickly', 'softly'], 'A school is a place, so it is a noun.'],
+    [1, 'Which word is a verb?', 'dance', ['table', 'red', 'slowly'], 'Dance is an action.'],
+    [2, 'A word that describes a noun is called an', 'adjective', ['verb', 'adverb', 'pronoun'], 'Adjectives describe nouns.'],
+    [2, 'Choose the pronoun to replace "Tunde and Ngozi": ___ are friends.', 'They', ['He', 'She', 'It'], 'They replaces more than one person.'],
+    [2, 'Which word is an adverb?', 'carefully', ['careful', 'care', 'cares'], 'Carefully tells how something is done.'],
+    [3, 'A word such as "and", "but" or "or" is called a', 'conjunction', ['preposition', 'adverb', 'pronoun'], 'Conjunctions join words and clauses.'],
+    [3, 'Which word is a preposition in "The cat hid under the bed"?', 'under', ['cat', 'hid', 'bed'], 'Under shows where the cat hid.'],
+    [3, 'Which of these is a collective noun?', 'team', ['table', 'run', 'happy'], 'A team is a group of people named as one thing.'],
+    [4, 'Which word is an abstract noun?', 'honesty', ['table', 'river', 'teacher'], 'Abstract nouns name ideas or feelings you cannot touch.'],
+    [5, 'In "The extremely tired runner stopped", the word "extremely" is', 'an adverb modifying an adjective', ['an adjective modifying a noun', 'a conjunction joining two clauses', 'a pronoun replacing a noun'], 'Extremely tells how tired the runner was.'],
+  ]),
+  mrows(TEN, [
+    [1, 'He ___ football every Saturday.', 'plays', ['play', 'played', 'playing'], 'With he, the present tense takes -s.'],
+    [1, 'I ___ happy now.', 'am', ['is', 'are', 'be'], 'I goes with am.'],
+    [2, 'Yesterday she ___ a letter.', 'wrote', ['write', 'writes', 'written'], 'Yesterday needs the simple past: wrote.'],
+    [2, 'They ___ to the market tomorrow.', 'will go', ['went', 'goes', 'gone'], 'Tomorrow needs the future tense.'],
+    [2, 'What is the past tense of "run"?', 'ran', ['runned', 'running', 'runs'], 'Run is irregular: ran.'],
+    [3, 'She ___ cooking when I arrived.', 'was', ['is', 'were', 'be'], 'A past action in progress: was cooking.'],
+    [3, 'I ___ him since Monday.', 'have not seen', ['did not see', 'do not see', 'am not seeing'], 'Since needs the present perfect.'],
+    [4, 'He said that he ___ tired.', 'was', ['is', 'will be', 'has been'], 'Reported speech moves the tense back: is becomes was.'],
+    [4, 'By tomorrow, I ___ the book.', 'will have read', ['read', 'have read', 'am reading'], 'The future perfect shows completion before a future time.'],
+    [5, 'If I ___ you, I would apologise.', 'were', ['am', 'was', 'will be'], 'Imaginary conditions use were.'],
+  ]),
+  mrows(PUN, [
+    [1, 'A statement ends with a', 'full stop', ['comma', 'apostrophe', 'hyphen'], 'Statements end with a full stop.'],
+    [1, 'Which sentence ends correctly?', 'What is your name?', ['What is your name.', 'What is your name,', 'What is your name;'], 'Questions end with a question mark.'],
+    [2, 'Names of people and places begin with a', 'capital letter', ['small letter', 'full stop', 'comma'], 'Proper nouns start with capitals.'],
+    [2, 'Which sentence is punctuated correctly?', 'Ada, my sister, is a nurse.', ['Ada my sister, is a nurse.', 'Ada, my sister is, a nurse.', 'Ada my sister is a, nurse.'], 'Commas go on both sides of the extra information.'],
+    [3, 'The dog wagged ___ tail.', 'its', ['it’s', 'its’', 'it is'], 'Its (no apostrophe) shows ownership. It’s means it is.'],
+    [3, 'Which is the correct short form of "do not"?', 'don’t', ['do’nt', 'dont’', 'd’ont'], 'The apostrophe replaces the missing o.'],
+    [3, 'Which is correct?', 'the children’s toys', ['the childrens’ toys', 'the childrens toys', 'the childrens toy’s'], 'Children is already plural, so add ’s.'],
+    [4, 'Which sentence uses a hyphen correctly?', 'a well-known author', ['a well known-author', 'a well- known author', 'a wellknown-author'], 'The hyphen joins the two words that work together.'],
+    [4, 'Which is correct direct speech?', `"Come here," said Mum.`, [`"Come here" said Mum.`, `"Come here," said, Mum.`, `"Come here, said Mum."`], 'The comma goes inside the closing quotation mark.'],
+    [5, 'Which sentence uses commas correctly?', 'My brother, who lives in Kano, is a doctor.', ['My brother who, lives in Kano is a doctor.', 'My brother, who lives in Kano is a doctor.', 'My, brother who lives in Kano, is a doctor.'], 'Commas surround extra information that can be removed.'],
+  ]),
+  mrows(VOC, [
+    [1, 'What is the opposite of "hot"?', 'cold', ['warm', 'boiling', 'sunny'], 'Cold is the opposite of hot.'],
+    [1, 'Which word means the same as "small"?', 'little', ['huge', 'tall', 'heavy'], 'Small and little are synonyms.'],
+    [2, 'Which word means "to look at carefully"?', 'examine', ['avoid', 'borrow', 'whisper'], 'Examine means to study closely.'],
+    [2, 'Which word sounds like "two" but means "also"?', 'too', ['to', 'tu', 'tow'], 'Too means also or excessively.'],
+    [3, 'The prefix "un-" in "unhappy" means', 'not', ['again', 'before', 'very'], 'Un- turns a word into its opposite.'],
+    [3, 'What does "reliable" mean?', 'dependable', ['careless', 'noisy', 'quick'], 'A reliable person can be trusted.'],
+    [3, 'A word with the opposite meaning is called an', 'antonym', ['synonym', 'homophone', 'prefix'], 'Antonyms are opposites.'],
+    [4, 'What does "reluctant" mean?', 'unwilling', ['eager', 'angry', 'tired'], 'A reluctant person does not want to do something.'],
+    [4, 'What does "break the ice" mean?', 'start a friendly conversation', ['destroy something', 'feel cold', 'end an argument'], 'It means to make people comfortable at the start.'],
+    [5, 'What does "ephemeral" mean?', 'lasting a very short time', ['very large', 'extremely loud', 'ancient'], 'Ephemeral things quickly pass away.'],
+  ]),
+  mrows(COM, [
+    [1, 'Ngozi has a cat. The cat is white. What colour is the cat?', 'white', ['black', 'brown', 'grey'], 'The text says the cat is white.'],
+    [1, 'Musa walks to school every day. How does Musa get to school?', 'On foot', ['By bus', 'By bike', 'By car'], 'Walks means on foot.'],
+    [2, 'The market opens at 7 a.m. and closes at 5 p.m. For how many hours is it open?', '10', ['12', '8', '9'], 'From 7 a.m. to 5 p.m. is 10 hours.'],
+    [2, 'Rain helps crops grow. Why is rain important to farmers?', 'It helps crops grow.', ['It cools the roads.', 'It keeps the farm quiet.', 'It makes the soil hard.'], 'The text gives the reason directly.'],
+    [3, '"Exercise keeps the heart strong, improves sleep and helps the mind stay sharp." What is the main idea?', 'Exercise has many benefits.', ['Sleep is important.', 'Hearts are strong.', 'Minds stay sharp.'], 'All three details support one main idea: exercise is good for you.'],
+    [3, 'Tunde was the last to leave. He turned off the lights and locked the door. What does this suggest about Tunde?', 'He is responsible.', ['He is lazy.', 'He is afraid.', 'He is lost.'], 'He made sure the place was safe before leaving.'],
+    [4, 'In "Water was scarce during the dry season", what does "scarce" mean?', 'hard to find', ['plentiful', 'dirty', 'cold'], 'The dry season makes water hard to find.'],
+    [4, '"Despite the heavy traffic, Amaka arrived early." What does "despite" show?', 'contrast', ['cause', 'time', 'addition'], 'Heavy traffic would usually cause delay, but she was still early.'],
+    [5, '"Never leave a cooking pot unattended. Fires start in seconds." What is the writer’s purpose?', 'To warn readers', ['To entertain readers', 'To describe a festival', 'To sell cooking pots'], 'The text gives a warning.'],
+    [5, '"The speech was long on promises but short on details." What does the writer suggest?', 'The speech was vague.', ['The speech was short.', 'The promises were kept.', 'The speech had many details.'], 'Short on details means few specifics were given.'],
+  ]),
+  mrows(SEN, [
+    [1, 'Which group of words is a sentence?', 'Ada sleeps.', ['Under the bed.', 'Because of rain.', 'Running fast.'], 'It has a subject (Ada) and a verb (sleeps).'],
+    [1, 'Which sentence has the words in the correct order?', 'The cat sat on the mat.', ['Sat the cat mat on the.', 'On the sat cat the mat.', 'Mat the on sat cat the.'], 'English usually follows subject, verb, then the rest.'],
+    [2, 'Every sentence needs', 'a subject and a verb', ['an adjective only', 'a question mark', 'a comma'], 'A subject and a verb make a complete idea.'],
+    [2, 'Which sentence is a question?', 'Where is my book?', ['I lost my book.', 'Find my book.', 'What a lovely book!'], 'A question asks for information.'],
+    [3, 'Which sentence is a command?', 'Close the door.', ['The door is closed.', 'Is the door closed?', 'What a loud door!'], 'A command tells someone to do something.'],
+    [3, 'Which is the best way to join "It was late. We left."?', 'It was late, so we left.', ['It was late so, we left', 'It was late we left.', 'It was late; so, we left.'], 'A comma and so join the two ideas correctly.'],
+    [4, 'Which sentence is a run-on?', 'I was tired I went to bed.', ['I was tired, so I went to bed.', 'I was tired; I went to bed.', 'I was tired because I walked.'], 'Two sentences are joined with no punctuation or joining word.'],
+    [4, 'Which sentence has correct parallel structure?', 'She likes singing, dancing and reading.', ['She likes singing, to dance and reading.', 'She likes to sing, dancing and read.', 'She likes sing, dance and reading.'], 'All items in a list should have the same form.'],
+    [5, 'Which sentence uses "whom" correctly?', 'To whom did you give the book?', ['Whom is coming to the party?', 'Whom gave you the book?', 'Whom are you?'], 'Whom is the object, here after the preposition to.'],
+    [5, 'Which sentence is in the passive voice?', 'The race was won by Ada.', ['Ada won the race.', 'Ada is winning the race.', 'Ada will win the race.'], 'The subject (the race) receives the action.'],
+  ]),
+];
+
+/** Millionaire pool: 6 per level, level order 1..5. */
+export const ENGLISH_GAME: Row[] = [
+  // Level 1
+  ['Spelling', 1, 'What is the plural of "book"?', 'books', ['bookes', 'bookies', 'book’s'], 'Add -s to most nouns.'],
+  ['Alphabet', 1, 'Which of these is a vowel?', 'E', ['B', 'M', 'T'], 'The vowels are A, E, I, O and U.'],
+  ['Vocabulary', 1, 'What is the opposite of "up"?', 'down', ['over', 'high', 'top'], 'Down is the opposite of up.'],
+  ['Rhyme', 1, 'Which word rhymes with "cat"?', 'hat', ['cup', 'dog', 'car'], 'Cat and hat end with the same sound.'],
+  ['Alphabet', 1, 'How many letters are in the English alphabet?', '26', ['24', '25', '28'], 'There are 26 letters.'],
+  ['Vocabulary', 1, 'Which of these is a colour word?', 'yellow', ['jump', 'table', 'quick'], 'Yellow names a colour.'],
+  // Level 2
+  ['Tenses', 2, 'What is the past tense of "eat"?', 'ate', ['eated', 'eaten', 'eating'], 'Eat is irregular: ate.'],
+  ['Nouns', 2, 'Which is a proper noun?', 'Kano', ['city', 'river', 'school'], 'A proper noun names one particular place or person.'],
+  ['Grammar', 2, 'There ___ five books on the shelf.', 'are', ['is', 'am', 'be'], 'Five books is plural, so use are.'],
+  ['Spelling', 2, 'What is the plural of "man"?', 'men', ['mans', 'manes', 'mens'], 'Man has an irregular plural: men.'],
+  ['Vocabulary', 2, 'A baby cat is called a', 'kitten', ['puppy', 'cub', 'calf'], 'A young cat is a kitten.'],
+  ['Spelling', 2, 'Which word is spelled correctly?', 'friend', ['freind', 'frend', 'firend'], 'Remember: i before e in friend.'],
+  // Level 3
+  ['Literature', 3, 'A story about invented people and events is called', 'fiction', ['biography', 'news', 'a diary'], 'Fiction is made up by the writer.'],
+  ['Parts of speech', 3, '"Quickly" is a(n)', 'adverb', ['noun', 'adjective', 'verb'], 'It tells how an action is done.'],
+  ['Vocabulary', 3, 'Which word means the same as "enormous"?', 'huge', ['tiny', 'thin', 'weak'], 'Enormous means very big.'],
+  ['Grammar', 3, 'She is taller ___ me.', 'than', ['then', 'that', 'as'], 'Use than to compare.'],
+  ['Vocabulary', 3, 'Which word means the same as "beautiful"?', 'pretty', ['ugly', 'plain', 'dull'], 'Pretty and beautiful are close in meaning.'],
+  ['Grammar', 3, 'Which sentence is correct?', 'We were late for class.', ['We was late for class.', 'We is late for class.', 'We be late for class.'], 'We goes with were.'],
+  // Level 4
+  ['Figures of speech', 4, 'A comparison that uses "like" or "as" is called a', 'simile', ['metaphor', 'idiom', 'proverb'], '"As brave as a lion" is a simile.'],
+  ['Figures of speech', 4, '"The wind whispered" is an example of', 'personification', ['simile', 'rhyme', 'alliteration'], 'The wind is given a human action.'],
+  ['Spelling', 4, 'Which spelling is correct?', 'necessary', ['neccessary', 'necesary', 'nessecary'], 'One c and two s’s: necessary.'],
+  ['Grammar', 4, 'He gave me good ___.', 'advice', ['advise', 'advices', 'advicing'], 'Advice is the noun. Advise is the verb.'],
+  ['Literature', 4, 'A poem of 14 lines is called a', 'sonnet', ['haiku', 'limerick', 'ode'], 'A sonnet has 14 lines.'],
+  ['Literature', 4, 'The main character in a story is called the', 'protagonist', ['antagonist', 'narrator', 'editor'], 'The protagonist is the central character.'],
+  // Level 5
+  ['Figures of speech', 5, '"Time is money" is a', 'metaphor', ['simile', 'hyperbole', 'rhyme'], 'It says one thing is another, without using like or as.'],
+  ['Figures of speech', 5, '"I have told you a million times" is an example of', 'hyperbole', ['irony', 'understatement', 'simile'], 'Hyperbole is deliberate exaggeration.'],
+  ['Vocabulary', 5, 'Which word means "present everywhere"?', 'ubiquitous', ['rare', 'hidden', 'ancient'], 'Ubiquitous means found everywhere.'],
+  ['Figures of speech', 5, 'Repeating the first sound of nearby words, as in "big blue balloon", is called', 'alliteration', ['onomatopoeia', 'personification', 'irony'], 'The repeated b sound is alliteration.'],
+  ['Grammar', 5, 'Which sentence uses "neither ... nor" correctly?', 'Neither Ada nor her brothers were present.', ['Neither Ada nor her brothers was present.', 'Neither Ada nor her brothers is present.', 'Neither Ada nor her brothers has been present.'], 'The verb agrees with the nearer subject, brothers.'],
+  ['Figures of speech', 5, 'A word that imitates a sound, such as "buzz", is an example of', 'onomatopoeia', ['alliteration', 'metaphor', 'an idiom'], 'Onomatopoeia words sound like what they name.'],
+];
