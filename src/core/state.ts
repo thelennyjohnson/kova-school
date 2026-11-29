@@ -28,6 +28,11 @@ export interface State {
   lp: Record<string, number>;
   /** Study minutes per day (15, 30, 45 or 60): sets how many days a module takes. */
   mins: number;
+  /** Millionaire game points banked, and game XP earned today (daily cap). */
+  gp: number;
+  gxp: { d: string; n: number };
+  /** Local profile: a display name (optional) and the seed of the generated profile picture (0 = not chosen yet). Stays on this device. */
+  prof: { name: string; av: number };
   /** Module (concept id) shown on the course and lesson screens (not persisted). `li` is its lesson number. */
   cm: string;
   /** Subject shown on the course, lesson and certificate screens (not persisted). */
@@ -35,14 +40,14 @@ export interface State {
 }
 
 export const KEY = 'kova.progress.v1';
-export const SAVE = ['xp', 'streak', 'goal', 'subj', 'f', 'pl', 'mastery', 'lp', 'mins'] as const;
+export const SAVE = ['xp', 'streak', 'goal', 'subj', 'f', 'pl', 'mastery', 'lp', 'mins', 'gp', 'gxp', 'prof'] as const;
 
 export const S: State = {
   r: 'welcome', ob: 0, goal: '', subj: [], auto: 0,
   f: { country: 'Nigeria', level: 'Primary', year: 'Primary 5', exam: 'WAEC', date: '' },
   xp: 0, streak: 1,
   aw: { best: 1, perfect: 0, explain: 0, comeback: 0, placed: 0, passed: [], fails: {}, dates: {}, fresh: [], last: '', latest: null },
-  tab: 'w', rate: 0, li: 1, cfm: '', cv: null, pl: {}, mastery: {}, lp: {}, mins: 30, cm: '', sj: 'Mathematics',
+  tab: 'w', rate: 0, li: 1, cfm: '', cv: null, pl: {}, mastery: {}, lp: {}, mins: 30, gp: 0, gxp: { d: '', n: 0 }, prof: { name: '', av: 0 }, cm: '', sj: 'Mathematics',
 };
 
 export function save(): void {

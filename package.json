@@ -12,10 +12,10 @@
     "doctor": "node scripts/doctor.mjs",
     "setup": "node scripts/doctor.mjs && npm ci",
     "predev": "node scripts/doctor.mjs --quiet",
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run"
+    "dev": "vite --configLoader runner",
+    "build": "tsc --noEmit && vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "test": "vitest run --configLoader runner"
   },
   "dependencies": {
     "firebase": "12.19.0"

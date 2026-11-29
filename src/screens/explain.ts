@@ -1,4 +1,5 @@
 import { aiEnabled, explain as aiExplain } from '../ai/hybrid';
+import { trapFor } from '../ai/schemas';
 import { I, esc } from '../core/dom';
 import { rich } from '../core/math';
 import { defineAction } from '../core/router';
@@ -18,6 +19,9 @@ export interface ExplainCtx {
 }
 
 let ctx: ExplainCtx | null = null;
+/** Set once at start-up (main.ts) so this file does not depend on the quiz or tutor screens. */
+let askHandler: ((q: Question, picked: string) => void) | null = null;
+export const setAskHandler = (fn: (q: Question, picked: string) => void): void => { askHandler = fn; };
 export const setExplain = (c: ExplainCtx | null): void => { ctx = c; };
 
 export interface Parts {
@@ -25,6 +29,8 @@ export interface Parts {
   rows: string[];
   body: string[];
   builtOn: string[];
+  /** The question author's note on why the picked wrong option is tempting ("added the tops and the bottoms separately"), if tagged. */
+  trap: string | null;
 }
 
 /** The written part of the modal, from stored content only (works offline). Pure. */
@@ -40,7 +46,8 @@ export function explainParts(c: ExplainCtx): Parts {
   if (c.q?.why) body.push(c.q.why);
   if (cc) { body.push(cc.idea); body.push(`Example: ${cc.example}`); }
   const builtOn = cc ? cc.prereq.map((p) => concept(p)?.name).filter((x): x is string => Boolean(x)) : [];
-  return { heading: c.title, rows, body, builtOn };
+  const trap = c.q && c.ok === false && c.picked ? trapFor(c.q, c.picked) : null;
+  return { heading: c.title, rows, body, builtOn, trap };
 }
 
 const specOf = (c: ExplainCtx): Spec => ({ conceptId: c.conceptId, topic: c.q?.topic ?? c.title });
@@ -90,8 +97,10 @@ async function open(): Promise<void> {
   m.setAttribute('role', 'dialog');
   m.setAttribute('aria-modal', 'true');
   m.setAttribute('aria-label', 'Explain more');
-  const rows = p.rows.length ? `<div class="xr">${p.rows.map((r, i) => `<span${i === 0 && c.ok === false ? ' style="color:var(--bad)"' : ''}>${rich(r)}</span>`).join('')}</div>` : '';
-  m.innerHTML = `<div class="xd"><div class="row" style="justify-content:space-between"><h2>Explain more</h2><button class="ib" data-a="x-close" aria-label="Close">${I('x')}</button></div><h3>${esc(p.heading)}</h3>${rows}${p.body.map((t) => `<p>${rich(t)}</p>`).join('')}${p.builtOn.length ? `<small class="mut">This builds on: ${p.builtOn.map(esc).join(', ')}.</small>` : ''}<div id="xai"></div><div class="xv" id="xv">${videoHtml(spec, true)}</div><button class="btn" data-a="x-close">Back to ${c.q ? 'the quiz' : 'the lesson'}</button></div>`;
+  // The tag sits right under "Your answer", so the page reads: what you chose, why it was tempting, what is right.
+  const trapRow = p.trap ? `<span class="mut" style="display:flex;gap:var(--s2);align-items:flex-start"><span style="color:var(--gold);display:flex">${I('bulb', 'sm')}</span><span>You may have ${esc(p.trap)}.</span></span>` : '';
+  const rows = p.rows.length ? `<div class="xr">${p.rows.map((r, i) => `<span${i === 0 && c.ok === false ? ' style="color:var(--bad)"' : ''}>${rich(r)}</span>${i === 0 ? trapRow : ''}`).join('')}</div>` : '';
+  m.innerHTML = `<div class="xd"><div class="row" style="justify-content:space-between"><h2>Explain more</h2><button class="ib" data-a="x-close" aria-label="Close">${I('x')}</button></div><h3>${esc(p.heading)}</h3>${rows}${p.body.map((t) => `<p>${rich(t)}</p>`).join('')}${p.builtOn.length ? `<small class="mut">This builds on: ${p.builtOn.map(esc).join(', ')}.</small>` : ''}<div id="xai"></div><div class="xv" id="xv">${videoHtml(spec, true)}</div>${c.q ? `<button class="btn ghost" data-a="x-ask">${I('bot', 'sm')} Ask KOVA AI about this</button>` : ''}<button class="btn" data-a="x-close">Back to ${c.q ? 'the quiz' : 'the lesson'}</button></div>`;
   document.body.appendChild(m);
   m.addEventListener('click', (e) => { if (e.target === m) close(); });
   document.addEventListener('keydown', onKey, true);
@@ -118,6 +127,13 @@ defineAction('explain-lesson', (el) => {
   void open();
 });
 defineAction('x-close', close);
+defineAction('x-ask', () => {
+  const c = ctx;
+  if (!c?.q) return;
+  const q = c.q, picked = c.picked ?? '';
+  close();
+  askHandler?.(q, picked);
+});
 defineAction('x-next', () => {
   if (videos.length < 2) return;
   vi = (vi + 1) % videos.length;

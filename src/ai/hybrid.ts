@@ -10,11 +10,12 @@ import type { Concept } from '../data/concepts';
 import type { Draft } from '../data/lessons';
 import type { Level, Question, Subject } from '../data/types';
 import { aiAvailable, appCheckDebugToken, firebaseConfig, recaptchaSiteKey } from './firebase';
-import { audiencePrompt, conceptQuestionsPrompt, explainPrompt, hintPrompt, lessonDraftPrompt, questionsPrompt, tutorPrompt, type Ctx } from './prompts';
+import { audiencePrompt, conceptQuestionsPrompt, explainPrompt, hintPrompt, lessonDraftPrompt, questionsPrompt, tutorPrompt, type Ctx, type TutorCtx } from './prompts';
 import { draftSchema, parseConceptQuestions, parseDraft, parseQuestions, questionSchema } from './schemas';
+import { getDevice, record, setDevice, type DeviceStatus, type Source as StatSource, type Task } from './stats';
 
 export type Json = Record<string, unknown>;
-export type Source = 'on_device' | 'in_cloud';
+export type Source = StatSource;
 export type Fail = 'no-keys' | 'offline' | 'rate-limit' | 'unsupported' | 'timeout' | 'failed';
 export interface AIResult { text: string | null; source: Source | null; error?: Fail; /** Error message for diagnostics only; never shown to learners. */ detail?: string }
 
@@ -103,37 +104,39 @@ const sdkBackend: Backend = {
 
 /* ---------- on-device model download (needs a user gesture) ---------- */
 
-export type DeviceStatus = 'idle' | 'downloading' | 'ready' | 'unavailable';
-let device: DeviceStatus = 'idle';
-let progress = 0;
-export const deviceStatus = (): { status: DeviceStatus; progress: number } => ({ status: device, progress });
+export type { DeviceStatus };
+export const deviceStatus = (): { status: DeviceStatus; progress: number } => { const d = getDevice(); return { status: d.status, progress: d.progress }; };
 
 /**
  * Call from a click/keydown handler (Chrome requires a user gesture to start the Gemini Nano
  * download). Safe to call repeatedly and safe without keys or without the Prompt API.
  */
 export async function warmUp(onProgress?: (p: number) => void): Promise<DeviceStatus> {
-  if (override || !aiAvailable || device === 'downloading' || device === 'ready') return device;
-  if (!('LanguageModel' in globalThis)) { device = 'unavailable'; return device; }
-  device = 'downloading';
+  const st = getDevice().status;
+  if (override || !aiAvailable || st === 'downloading' || st === 'ready') return st;
+  if (!('LanguageModel' in globalThis)) { setDevice('unavailable'); return 'unavailable'; }
+  setDevice('downloading', 0);
   try {
     const m = await modelFor();
-    await m.initializeDeviceModel((p) => { progress = p; onProgress?.(p); });
-    device = 'ready';
-  } catch { device = 'unavailable'; }
-  return device;
+    await m.initializeDeviceModel((p) => { setDevice('downloading', p); onProgress?.(p); });
+    setDevice('ready', 1);
+  } catch { setDevice('unavailable'); }
+  return getDevice().status;
 }
 
 /* ---------- core call ---------- */
 
-export async function ask(prompt: string, json?: Json): Promise<AIResult> {
+export async function ask(prompt: string, json?: Json, task: Task = 'other'): Promise<AIResult> {
   const backend = override ?? (aiAvailable ? sdkBackend : null);
   if (!backend) return { text: null, source: null, error: 'no-keys' };
+  const t0 = Date.now();
   try {
     const r = await withTimeout(backend.generate(prompt, json), TIMEOUT_MS);
-    if (!r.text.trim()) return { text: null, source: null, error: 'failed' };
+    if (!r.text.trim()) { record(task, null, Date.now() - t0); return { text: null, source: null, error: 'failed' }; }
+    record(task, r.source, Date.now() - t0);
     return { text: r.text, source: r.source };
   } catch (e) {
+    record(task, null, Date.now() - t0);
     return { text: null, source: null, error: classify(e), detail: String((e as { message?: string })?.message ?? e).slice(0, 200) };
   }
 }
@@ -144,21 +147,21 @@ export interface GenResult { questions: Question[]; source: Source | null; error
 
 /** Generate up to `n` validated questions. Anything invalid is dropped; the caller falls back to the bank. */
 export async function generateQuestions(subject: Subject, level: Level, n: number): Promise<GenResult> {
-  const r = await ask(questionsPrompt(subject, level, n), questionSchema(subject, n));
+  const r = await ask(questionsPrompt(subject, level, n), questionSchema(subject, n), 'questions');
   if (r.text === null) return { questions: [], source: null, error: r.error ?? 'failed', rejected: [] };
   const { questions, rejected } = parseQuestions(r.text, subject, level, n);
   const stamped = r.source ? questions.map((q) => ({ ...q, inference: r.source as Source })) : questions;
   return { questions: stamped, source: r.source, rejected };
 }
 
-export const explain = (q: Question, pick: string): Promise<AIResult> => ask(explainPrompt(q, pick));
-export const hint = (q: Question): Promise<AIResult> => ask(hintPrompt(q));
-export const askAudience = (q: Question, options: readonly string[]): Promise<AIResult> => ask(audiencePrompt(q, options));
-export const tutorReply = (subject: string | null, message: string): Promise<AIResult> => ask(tutorPrompt(subject, message));
+export const explain = (q: Question, pick: string): Promise<AIResult> => ask(explainPrompt(q, pick), undefined, 'explain');
+export const hint = (q: Question): Promise<AIResult> => ask(hintPrompt(q), undefined, 'explain');
+export const askAudience = (q: Question, options: readonly string[]): Promise<AIResult> => ask(audiencePrompt(q, options), undefined, 'game');
+export const tutorReply = (subject: string | null, message: string, ctx?: TutorCtx): Promise<AIResult> => ask(tutorPrompt(subject, message, ctx), undefined, 'tutor');
 
 /** Questions for one concept at difficulty 1-3, tuned to what the placement has learned so far. */
 export async function generateConceptQuestions(c: Concept, diff: 1 | 2 | 3, n: number, ctx: Ctx): Promise<GenResult> {
-  const r = await ask(conceptQuestionsPrompt(c, diff, n, ctx), questionSchema(c.subject, n));
+  const r = await ask(conceptQuestionsPrompt(c, diff, n, ctx), questionSchema(c.subject, n), 'questions');
   if (r.text === null) return { questions: [], source: null, error: r.error ?? 'failed', rejected: [] };
   const { questions, rejected } = parseConceptQuestions(r.text, c, diff, n);
   const stamped = r.source ? questions.map((q) => ({ ...q, inference: r.source as Source })) : questions;
@@ -168,7 +171,7 @@ export async function generateConceptQuestions(c: Concept, diff: 1 | 2 | 3, n: n
 export interface DraftResult { draft: Draft | null; source: Source | null; error?: Fail }
 /** AI lesson wording for a concept; `draft` is null when the model's text fails the code checks. */
 export async function generateLessonDraft(c: Concept, ctx: Ctx): Promise<DraftResult> {
-  const r = await ask(lessonDraftPrompt(c, ctx), draftSchema());
+  const r = await ask(lessonDraftPrompt(c, ctx), draftSchema(), 'lesson');
   if (r.text === null) return { draft: null, source: null, error: r.error ?? 'failed' };
   return { draft: parseDraft(r.text), source: r.source };
 }

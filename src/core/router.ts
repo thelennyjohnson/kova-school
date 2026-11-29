@@ -33,15 +33,10 @@ export function render(): void {
   // Onboarding and placement have no full nav, but still get a slim bar with the logo (not on the welcome page itself).
   const tb = $('#tb');
   if (tb) { const show = bare && S.r !== 'welcome'; tb.hidden = !show; tb.style.display = show ? '' : 'none'; }
-  const sk = $('#sk'), sx = $('#sx');
-  if (sk) sk.textContent = String(S.streak);
-  if (sx) sx.textContent = String(S.xp);
   const lk = NAV.map(([k, i, l]) => `<button class="${S.r === k || (k === 'tutor' && S.r === 'chatview') ? 'on' : ''}" data-go="${k}">${I(i, 'sm')}${l}</button>`).join('');
   const lkEl = $('#lk');
   if (lkEl) lkEl.innerHTML = lk;
   if (bb) bb.innerHTML = lk.replace(/sm/g, '');
-  const th = $('#th');
-  if (th) th.innerHTML = I(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon');
   const app = $('#app');
   const screen = screens.get(S.r);
   if (app) app.innerHTML = screen ? screen() : pending();

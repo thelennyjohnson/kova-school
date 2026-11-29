@@ -2,7 +2,7 @@ import { BANK } from '../data/bank';
 import type { Concept } from '../data/concepts';
 import type { Draft } from '../data/lessons';
 import { modulesOf } from '../data/curriculum';
-import type { Level, Question, Subject } from '../data/types';
+import type { Level, Question, Subject, Trap } from '../data/types';
 import { evaluate, parseValue, sameValue } from './arith';
 
 /** Topics the model must choose from: module titles, or the General Knowledge topics of the bank. */
@@ -23,6 +23,7 @@ export function questionSchema(subject: Subject, n: number): Record<string, unkn
     answer: { type: 'string' },
     why: { type: 'string' },
     expr: { type: 'string' },
+    traps: { type: 'array', maxItems: 3, items: { type: 'object', properties: { option: { type: 'string' }, mistake: { type: 'string' } }, required: ['option', 'mistake'] } },
   };
   const required = ['topic', 'q', 'options', 'answer', 'why', ...(needsExpr(subject) ? ['expr'] : [])];
   return {
@@ -43,6 +44,40 @@ export function hash(s: string): string {
 }
 
 export interface Reject { reason: string }
+
+/** A misconception tag is a short plain phrase: no markup, no emoji, no wrong sums. */
+const MISTAKE_MIN = 8, MISTAKE_MAX = 90;
+const cleanMistake = (v: unknown): string | null => {
+  if (typeof v !== 'string') return null;
+  const t = v.trim().replace(/\s+/g, ' ').replace(/[.;:,]+$/, '');
+  if (t.length < MISTAKE_MIN || t.length > MISTAKE_MAX || /[<>`*#_{}[\]]/.test(t) || EMOJI.test(t) || !sumsAreRight(t)) return null;
+  return t.charAt(0).toLowerCase() + t.slice(1);
+};
+
+/**
+ * Keep only tags that point at a real WRONG option (matched after trimming and lower-casing).
+ * Anything else is dropped silently: bad tags never reject the question and never touch `answer`.
+ * At most one tag per option, at most three in all.
+ */
+export function cleanTraps(raw: unknown, options: readonly string[], answer: string): Trap[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Trap[] = [];
+  for (const t of raw) {
+    if (!t || typeof t !== 'object') continue;
+    const o = (t as Record<string, unknown>)['option'];
+    const mistake = cleanMistake((t as Record<string, unknown>)['mistake']);
+    if (typeof o !== 'string' || !mistake) continue;
+    const real = options.find((x) => norm(x) === norm(o));
+    if (!real || norm(real) === norm(answer) || out.some((x) => x.option === real)) continue;
+    out.push({ option: real, mistake });
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+/** The tag for the option the learner picked, if the question has one. */
+export const trapFor = (q: Pick<Question, 'traps'>, picked: string): string | null =>
+  q.traps?.find((t) => norm(t.option) === norm(picked))?.mistake ?? null;
 
 /** Validate ONE raw item from the model. Returns a Question, or the reason it was rejected. */
 export function validateItem(raw: unknown, subject: Subject, level: Level, topics: readonly string[]): Question | Reject {
@@ -73,6 +108,8 @@ export function validateItem(raw: unknown, subject: Subject, level: Level, topic
     subject, topic, level, q, options, answer, why, source: 'ai',
   };
   if ((subject === 'Mathematics' || subject === 'Physics') && /\d/.test(q)) out.work = true;
+  const traps = cleanTraps(o['traps'], options, answer);
+  if (traps.length) out.traps = traps;
   return out;
 }
 

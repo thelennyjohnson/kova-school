@@ -5,12 +5,12 @@ import { checkAwards } from '../core/awards';
 import { MAX_Q, MIN_Q, accuracy, asked, canSkip, confidence, isDone, newDiag, nextProbe, record, summarize, type Diag, type Placement, type Probe } from '../core/diagnose';
 import { buildPlan, chainFor, daysText, MINUTE_CHOICES, moduleDays, planWindow } from '../core/plan';
 import { applyPlacement, nextLesson } from '../core/progress';
-import { confirmLeave, homeRoute, PLACEMENT_LEAVE } from '../core/leave';
+import { confirmLeave, homeRoute, isReturning, PLACEMENT_LEAVE } from '../core/leave';
 import { defineAction, defineScreen, go, onRender, render } from '../core/router';
 import { explainButton, setExplain } from './explain';
 import { footer, startFooter } from './footer';
 import { S } from '../core/state';
-import { concept, TRACK_IDS, type TrackSubject } from '../data/concepts';
+import { concept, conceptsOf, TRACK_IDS, type TrackSubject } from '../data/concepts';
 import { TRACKS } from '../data/curriculum';
 import { lessonCount } from '../data/lessons';
 import type { Question, Subject } from '../data/types';
@@ -124,11 +124,36 @@ function finishSubject(skipped: boolean): void {
   go('res');
 }
 
-defineAction('start-placement', () => {
-  const queue = queueFromChoice();
+function startPlacement(queue: TrackSubject[]): void {
   if (!queue.length) return;
   run = { queue, idx: 0, diag: newDiag(queue[0] as TrackSubject), probe: null, cur: null, pick: null, used: [], warn: false, results: [] };
   beginSubject();
+}
+
+defineAction('start-placement', () => startPlacement(queueFromChoice()));
+
+/** Placement for one track, straight from its course page (no questions about goals again). */
+defineAction('place-track', (el) => {
+  const s = el.dataset.s as TrackSubject;
+  if (!TRACK_IDS.includes(s)) return;
+  S.subj = [...new Set([...S.subj, s])];
+  S.auto = 0;
+  startPlacement([s]);
+});
+defineAction('retake-ask', () => { S.cfm = 'retake'; render(); });
+defineAction('retake-cancel', () => { S.cfm = ''; render(); });
+/** Confirmed: remove this track's progress, then place again from scratch. */
+defineAction('retake-go', (el) => {
+  const s = el.dataset.s as TrackSubject;
+  if (!TRACK_IDS.includes(s)) return;
+  const ids = conceptsOf(s).map((c) => c.id);
+  delete S.pl[s];
+  for (const id of ids) { delete S.mastery[id]; delete S.lp[id]; delete S.aw.fails[id]; }
+  S.aw.passed = S.aw.passed.filter((x) => !ids.includes(String(x)));
+  S.cfm = '';
+  S.subj = [...new Set([...S.subj, s])];
+  S.auto = 0;
+  startPlacement([s]);
 });
 
 function answer(pick: string): void {
@@ -267,7 +292,7 @@ startFooter();
 
 /** The logo on onboarding, placement and results: home, with a warning if answers would be lost. */
 defineAction('brand', () => {
-  const home = (): void => { run = null; S.ob = 0; go(homeRoute(S.aw.placed === 1)); };
+  const home = (): void => { run = null; S.ob = 0; go(homeRoute(isReturning(S))); };
   const midway = (S.r === 'place' && run !== null && asked(run.diag) > 0) || (S.r === 'res' && run !== null);
   if (midway) confirmLeave(PLACEMENT_LEAVE, home); else home();
 });

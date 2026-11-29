@@ -1,7 +1,7 @@
 import { checkAwards } from '../core/awards';
 import { $, $$, I, K, esc, toast } from '../core/dom';
 import { rich, qLen } from '../core/math';
-import { confirmLeave, homeRoute, QUIZ_LEAVE } from '../core/leave';
+import { confirmLeave, homeRoute, isReturning, QUIZ_LEAVE } from '../core/leave';
 import { defineAction, go } from '../core/router';
 import { S } from '../core/state';
 import { explainButton, setExplain } from './explain';
@@ -18,9 +18,11 @@ export interface QuizSpec {
   make: () => Question[];
   pass: number;
   /** Called once at the end with the result; return the text for the result card. */
-  onFinish: (r: { score: number; total: number; pass: boolean }) => { note: string; xp?: number };
+  onFinish: (r: { score: number; total: number; pass: boolean }) => { note: string; xp?: number; retryLabel?: string };
   /** Called when the learner taps Continue after passing. */
   onContinue: () => void;
+  /** Optional: what the button after a fail does instead of re-running the quiz (e.g. back to the lesson text). */
+  onRetry?: () => void;
 }
 
 interface Quiz { spec: QuizSpec; qs: Question[]; qi: number; sc: number; sel: number; touched: boolean; done: boolean }
@@ -56,9 +58,17 @@ export function openQuiz(spec: QuizSpec): void {
 
 function closeQuiz(): void { $('#qz')?.classList.remove('open'); Qz = null; }
 
+/** Leave the quiz for another screen (asks first if answers would be lost), then run `then`. */
+export function leaveQuizThen(then: () => void): void {
+  const run = (): void => { closeQuiz(); then(); };
+  if (Qz && Qz.touched && !Qz.done) confirmLeave(QUIZ_LEAVE, run);
+  else run();
+}
+export const quizOpen = (): boolean => Qz !== null;
+
 /** Leave the quiz (X, Escape or the logo). Warn first only if answers would be thrown away. */
 function leaveQuiz(home: boolean): void {
-  const go_ = (): void => { closeQuiz(); if (home) go(homeRoute(S.aw.placed === 1)); };
+  const go_ = (): void => { closeQuiz(); if (home) go(homeRoute(isReturning(S))); };
   if (Qz && Qz.touched && !Qz.done) confirmLeave(QUIZ_LEAVE, go_);
   else go_();
 }
@@ -84,6 +94,7 @@ function ques(): void {
   const ans = $<HTMLInputElement>('#ans');
   if (ans) ans.oninput = () => { c.disabled = !ans.value.trim(); };
   (ans ?? $('.opt'))?.focus({ preventScroll: true });
+  const ov = $('#qz'); if (ov) ov.scrollTop = 0;
 }
 
 function check(): void {
@@ -113,6 +124,7 @@ function check(): void {
   c.textContent = z.qi < z.qs.length - 1 ? 'Continue' : 'Finish';
   c.dataset.n = '1';
   c.focus({ preventScroll: true });
+  f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function fin(): void {
@@ -129,7 +141,7 @@ function fin(): void {
   setExplain(null);
   const qb = $('#qb');
   const xp = res.xp ?? 0;
-  if (qb) qb.innerHTML = `<div class="stack" style="margin:auto;text-align:center;justify-items:center">${K()}<h2>${pass ? 'Well done' : 'Almost there'}</h2><div class="big">${z.sc}/${total}</div><p class="mut">${esc(res.note)}</p>${xp ? `<span class="chip g">${I('bolt', 'sm fill')} +<span id="gn">0</span> XP</span>` : ''}<button class="btn lg" id="en">${pass ? 'Continue' : 'Try again'}</button></div>`;
+  if (qb) qb.innerHTML = `<div class="stack" style="margin:auto;text-align:center;justify-items:center">${K()}<h2>${pass ? 'Well done' : 'Almost there'}</h2><div class="big">${z.sc}/${total}</div><p class="mut">${esc(res.note)}</p>${xp ? `<span class="chip g">${I('bolt', 'sm fill')} +<span id="gn">0</span> XP</span>` : ''}<button class="btn lg" id="en">${pass ? 'Continue' : esc(res.retryLabel ?? 'Try again')}</button></div>`;
   if (pass) {
     conf(xp ? 60 : 24);
     const gn = $('#gn');
@@ -139,7 +151,7 @@ function fin(): void {
   if (en) en.onclick = () => {
     const spec = z.spec;
     closeQuiz();
-    if (pass) spec.onContinue(); else openQuiz(spec);
+    if (pass) spec.onContinue(); else if (spec.onRetry) spec.onRetry(); else openQuiz(spec);
   };
 }
 

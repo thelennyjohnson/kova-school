@@ -1,8 +1,11 @@
 import { esc } from './dom';
 import type { Route } from './state';
 
-/** Where the logo takes you: the menu once you have a plan, the welcome page before that. */
-export const homeRoute = (placed: boolean): Route => (placed ? 'menu' : 'welcome');
+/** A learner who has already set up (picked a goal) or taken the placement is "returning": they never see the landing or placement entry again. */
+export const isReturning = (s: { goal: string; aw: { placed: number } }): boolean => s.goal !== '' || s.aw.placed === 1;
+
+/** Where the logo and "leave" take you: the dashboard for a returning learner, the welcome page only for a brand-new one. */
+export const homeRoute = (returning: boolean): Route => (returning ? 'menu' : 'welcome');
 
 export interface LeaveCopy { title: string; body: string; stay: string; leave: string }
 

@@ -1,3 +1,4 @@
+import { avatarSvg } from '../core/avatar';
 import { I, K, esc } from '../core/dom';
 import { daysText, lessonsToday, moduleDays } from '../core/plan';
 import { lessonsDone, nextLesson, remaining, resumeSubject, windowOf } from '../core/progress';
@@ -6,6 +7,7 @@ import { S } from '../core/state';
 import { concept, conceptsOf } from '../data/concepts';
 import { TRACKS } from '../data/curriculum';
 import { lessonCount } from '../data/lessons';
+import { installCardHtml } from './install';
 
 const DAY = 864e5;
 
@@ -58,8 +60,9 @@ defineScreen('menu', () => {
   const tiles = T.map((x, k) => { const a = [1, 3, 2, 4, 5, 6][k]; return `<button class="tile" style="--ac:var(--c${a});--ta:var(--c${a}t)" ${x[3]}><span class="ico">${I(x[0], 'lg')}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`; }).join('');
   const task = lf && c ? `Do about ${lessonsToday(S.mins)} lesson${lessonsToday(S.mins) === 1 ? '' : 's'} of ${esc(c.name)} (${S.mins} min). Pass the module check for +50 XP.` : 'Every module is complete. Review any module to keep it fresh.';
   return `<div class="menu"><div class="mcol"><div class="hero"><div class="mcol" style="gap:12px">${hero}</div>${K()}</div>
-<div class="tiles">${tiles}</div></div>
-<div class="mcol"><div class="card"><div class="row">${K('masc" style="width:56px;height:56px;animation:none')}<div><b>Guest learner</b><br><small>${tl}</small></div></div><div class="xpb"><div class="row" style="justify-content:space-between"><b>Level ${lv}</b><small>${S.xp % 100} / 100 XP</small></div><div class="pb"><i style="width:${S.xp % 100}%"></i></div></div><div class="row"><span class="chip">${I('flame', 'sm')}${S.streak} day streak</span><span class="chip g">${I('bolt', 'sm fill')}${S.xp} XP</span></div>${S.aw.latest ? `<div class="lat"><span class="ico2">${I(S.aw.latest.ic)}</span><span><small>Latest award</small><br><b>${S.aw.latest.n}</b></span></div>` : ''}</div>
+<div class="tiles">${tiles}</div>${installCardHtml()}</div>
+<div class="mcol"><div class="card"><div class="row"><span style="width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;display:block">${avatarSvg(S.prof.av || 1)}</span><div><b>${esc(S.prof.name || 'Guest learner')}</b><br><small>${tl}</small></div></div><div class="xpb"><div class="row" style="justify-content:space-between"><b>Level ${lv}</b><small>${S.xp % 100} / 100 XP</small></div><div class="pb"><i style="width:${S.xp % 100}%"></i></div></div><div class="row"><span class="chip">${I('flame', 'sm')}${S.streak} day streak</span><span class="chip g">${I('bolt', 'sm fill')}${S.xp} XP</span></div>${S.aw.latest ? `<div class="lat"><span class="ico2">${I(S.aw.latest.ic)}</span><span><small>Latest award</small><br><b>${S.aw.latest.n}</b></span></div>` : ''}</div>
 <div class="card"><h3>Today’s task</h3><p class="mut">${task}</p><div class="pb"><i style="width:${Math.min(100, S.xp % 100 * 2)}%"></i></div></div>
+<div class="card"><h3>Millionaire</h3><p class="mut">A quick quiz game. Win points with 50:50, Ask KOVA AI and Skip.</p><div class="row"><button class="btn sm" data-go="game">${I('trophy', 'sm')} Play</button><small>${S.gp.toLocaleString('en-US')} points</small></div></div>
 ${testsCard()}</div></div>`;
 });

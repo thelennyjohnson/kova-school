@@ -6,6 +6,11 @@ import { parseQuestions, questionSchema, topicsFor, validateItem } from '../src/
 import { explainPrompt, questionsPrompt } from '../src/ai/prompts';
 import { pool } from '../src/data/bank';
 
+vi.mock('../src/ai/firebase', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/ai/firebase')>();
+  return { ...actual, aiAvailable: false };
+});
+
 describe('safe arithmetic', () => {
   it('evaluates with precedence, brackets, unary minus, % and aliases', () => {
     expect(evaluate('2 + 3 * 4')).toBe(14);

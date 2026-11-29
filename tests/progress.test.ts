@@ -8,7 +8,7 @@ import { applyPlacement, completeLesson, lessonsDone, mySubjects, nextLesson, pa
 import { S } from '../src/core/state';
 import { CONCEPTS, concept, conceptsOf } from '../src/data/concepts';
 import { mulberry32 } from '../src/data/generators';
-import { lessonCount, lessonsFor, QUIZ } from '../src/data/lessons';
+import { lessonCount, lessonsFor, LESSON_TEST_PASS, QUIZ } from '../src/data/lessons';
 import { pool } from '../src/data/bank';
 import { MODULES } from '../src/data/curriculum';
 import { daysUntil } from '../src/screens/home';
@@ -176,5 +176,13 @@ describe('days until a test', () => {
     expect(daysUntil('2027-01-05', now)).toBe(39);
     expect(daysUntil('2026-11-20', now)).toBe(-7);
     expect(daysUntil('', now)).toBeNull();
+  });
+});
+
+describe('lesson test ("Test me on this")', () => {
+  it('is five questions and needs all five right', () => {
+    expect(QUIZ.lesson.count).toBe(5);
+    expect(LESSON_TEST_PASS).toBe(5);
+    expect(QUIZ.lesson.diffs.length).toBe(5);
   });
 });

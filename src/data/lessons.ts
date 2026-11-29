@@ -22,10 +22,14 @@ export interface Draft { explain: string; another: string; watchOut: string }
 
 export const lessonCount = (id: string): number => Math.min(10, concept(id)?.lessons ?? 0);
 
-export const QUIZ: Record<'practice' | 'review' | 'check', { count: number; pass: number; diffs: Array<1 | 2 | 3> }> = {
+/** Pass mark for the "Test me on this" test at the end of a reading lesson: every answer must be right. */
+export const LESSON_TEST_PASS = 5;
+
+export const QUIZ: Record<'practice' | 'review' | 'check' | 'lesson', { count: number; pass: number; diffs: Array<1 | 2 | 3> }> = {
   practice: { count: 3, pass: 2, diffs: [1, 2, 2] },
   review: { count: 4, pass: 3, diffs: [2, 2, 3, 2] },
   check: { count: 5, pass: 4, diffs: [1, 2, 2, 3, 3] },
+  lesson: { count: 5, pass: LESSON_TEST_PASS, diffs: [1, 1, 2, 2, 3] },
 };
 
 export function lessonsFor(id: string, draft: Draft | null = null): Lesson[] {

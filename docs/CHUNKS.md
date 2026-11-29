@@ -27,19 +27,19 @@ Port rule for UI chunks: copy the exact markup/copy from `design/kova-ui-v4.html
 
 - [x] **C5 Firebase + hybrid AI service (the hackathon core).**
   Files: `src/ai/firebase.ts`, `src/ai/hybrid.ts`, `src/ai/prompts.ts`, `src/ai/schemas.ts`, `src/ai/questions.ts`, `tests/schemas.test.ts`.
-  - `firebase.ts`: init app from `import.meta.env`, App Check (`initializeAppCheck` with `ReCaptchaEnterpriseProvider(VITE_RECAPTCHA_SITE_KEY)`; in dev set `self.FIREBASE_APPCHECK_DEBUG_TOKEN = VITE_APPCHECK_DEBUG_TOKEN` before init). If keys are missing, export `aiAvailable = false` and everything falls back to the bank.
+  - `firebase.ts`: init app from `import.meta.env`, App Check (`initializeAppCheck` with `ReCaptchaV3Provider(VITE_RECAPTCHA_SITE_KEY)`; in dev set `self.FIREBASE_APPCHECK_DEBUG_TOKEN = VITE_APPCHECK_DEBUG_TOKEN` before init). If keys are missing, export `aiAvailable = false` and everything falls back to the bank.
   - `hybrid.ts`: `getAI(app, {backend: new GoogleAIBackend()})`, `getGenerativeModel(ai, {mode: InferenceMode.PREFER_ON_DEVICE})`. On-device requires a user gesture: call `initializeDeviceModel()` from the first click handler per the docs (https://firebase.google.com/docs/ai-logic/hybrid/web/get-started). Return `{text|json, source: result.response.inferenceSource, error?}`. `source` is ONLY what the SDK reports (`ON_DEVICE` or `IN_CLOUD`); on error or no key return `source: null`.
   - Tasks (single-turn, short prompts): `generateQuestions(subject, level, topic, n)` (JSON schema output, validated), `explain(question, pick)`, `hint`, `tutorReply`, `askAudience` (Millionaire lifeline).
   - Validation: parse JSON, check shape with a hand-written validator, check answer is inside options, reject duplicates, for arithmetic questions recompute the answer with a safe evaluator. Any failure -> offline bank question. Treat user text as untrusted; never render model output as HTML (`esc`).
   - Cache generated questions in `localStorage` (`kova.qcache.v1`, max ~100) so they work offline later.
   Done when: with keys, a placement question and a Kova Explain call return real SDK `inferenceSource`; without keys the app still works.
 
-- [ ] **C6 KOVA AI tutor + Kova Explain wired to AI.** Port `tutor`, `chatview`, chat history (`kova.chats.v1`), `openX`/`getExplanation`, `tutorReply`, photo working flow.
+- [x] (built 7d, needs browser check) **C6 KOVA AI tutor + Kova Explain wired to AI.** Port `tutor`, `chatview`, chat history (`kova.chats.v1`), `openX`/`getExplanation`, `tutorReply`, photo working flow.
   Files: `src/screens/tutor.ts`, `src/screens/explain.ts`.
   Replace the mock `tutorReply`, `getExplanation`, `photoReply` with `src/ai/hybrid.ts` calls; answers still graded by fixed rules. Show inference source chip under each AI reply (only when `source` is non-null; see open question 2). Handle: model downloading, unsupported browser, offline, rate limit -> friendly message plus offline explanation from the bank's `why`.
   Done when: tutor chat works on desktop Chrome with on-device model AND via cloud fallback; archived chats still work.
 
-- [ ] **C7 Millionaire minigame + game points.**
+- [x] (built 7d, needs browser check) **C7 Millionaire minigame + game points.**
   Files: `src/game/millionaire.ts`, `src/screens/game.ts`, `tests/millionaire.test.ts`.
   15 questions with levels rising 1-5 (3 per level), prize ladder in "points", safe havens after Q5 and Q10, lifelines: 50:50, Ask KOVA AI (hybrid hint), Skip. Subject picker: Mathematics, Physics, English, General Knowledge. Questions from `getQuestions()` (AI first, bank fallback). Game points saved as `gp` in progress and shown on the report card as a stat; game points also add small XP (e.g. 1 XP per 100 points, cap per day). Use existing classes (`.opt`, `.pb`, `.card`, `.chip`, `.foot`).
   Done when: a full game can be played offline (bank) and online (AI) and points persist.

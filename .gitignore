@@ -1,8 +1,13 @@
 node_modules
 dist
-.env
-.env.local
+# Ignore every real dotenv variant, but keep the empty template publishable.
+.env*
+!.env.example
 *.log
 .DS_Store
 *.zip
 .manus/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
