@@ -10,7 +10,7 @@ import type { Concept } from '../data/concepts';
 import type { Draft } from '../data/lessons';
 import type { Level, Question, Subject } from '../data/types';
 import { aiAvailable, appCheckDebugToken, firebaseConfig, recaptchaSiteKey } from './firebase';
-import { audiencePrompt, conceptQuestionsPrompt, explainPrompt, hintPrompt, lessonDraftPrompt, questionsPrompt, tutorPrompt, type Ctx, type TutorCtx } from './prompts';
+import { audiencePrompt, conceptQuestionsPrompt, explainPrompt, hintPrompt, lessonDraftPrompt, questionsPrompt, tutorPhotoPrompt, tutorPrompt, type Ctx, type TutorCtx } from './prompts';
 import { draftSchema, parseConceptQuestions, parseDraft, parseQuestions, questionSchema } from './schemas';
 import { getDevice, record, setDevice, type DeviceStatus, type Source as StatSource, type Task } from './stats';
 
@@ -20,7 +20,10 @@ export type Fail = 'no-keys' | 'offline' | 'rate-limit' | 'unsupported' | 'timeo
 export interface AIResult { text: string | null; source: Source | null; error?: Fail; /** Error message for diagnostics only; never shown to learners. */ detail?: string }
 
 /** Seam for tests: replaces the SDK call. */
-export interface Backend { generate(prompt: string, json?: Json): Promise<{ text: string; source: Source | null }> }
+export interface Backend {
+  generate(prompt: string, json?: Json): Promise<{ text: string; source: Source | null }>;
+  generateImage?(prompt: string, data: string, mimeType: string): Promise<{ text: string; source: Source | null }>;
+}
 let override: Backend | null = null;
 export const setBackend = (b: Backend | null): void => { override = b; };
 
@@ -59,28 +62,31 @@ function loadSdk(): Promise<{ ai: Ai; instance: ReturnType<Ai['getAI']> }> {
     } else if (recaptchaSiteKey) {
       ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
     }
-    return { ai, instance: ai.getAI(app, { backend: new ai.GoogleAIBackend() }) };
+    return { ai, instance: ai.getAI(app, { backend: new ai.GoogleAIBackend(), useLimitedUseAppCheckTokens: true }) };
   })();
   sdk.catch(() => { sdk = null; });
   return sdk;
 }
+
+const CLOUD_MODEL = 'gemini-3.5-flash-lite';
+const MULTIMODAL_MODEL = 'gemini-3.8-flash';
 
 /**
  * One model per output kind: plain text, or JSON constrained by `json` on both paths.
  * `cloudOnly` is the safety net used when the on-device attempt throws (the SDK only falls back to
  * the cloud when the device model is unavailable, not when it is "available" but fails).
  */
-async function modelFor(json?: Json, cloudOnly = false): Promise<Model> {
-  const key = (cloudOnly ? 'cloud:' : '') + (json ? JSON.stringify(json) : 'text');
+async function modelFor(json?: Json, cloudOnly = false, modelName = CLOUD_MODEL): Promise<Model> {
+  const key = (cloudOnly ? 'cloud:' : '') + modelName + ':' + (json ? JSON.stringify(json) : 'text');
   const hit = models.get(key);
   if (hit) return hit;
   const { ai, instance } = await loadSdk();
-  const inCloud = json ? { model: 'gemini-2.5-flash-lite', generationConfig: { responseMimeType: 'application/json', responseJsonSchema: json } } : undefined;
+  const inCloud = json ? { model: modelName, generationConfig: { responseMimeType: 'application/json', responseJsonSchema: json } } : { model: modelName };
   const m = cloudOnly
-    ? ai.getGenerativeModel(instance, { mode: ai.InferenceMode.ONLY_IN_CLOUD, inCloudParams: inCloud ?? { model: 'gemini-2.5-flash-lite' } })
+    ? ai.getGenerativeModel(instance, { mode: ai.InferenceMode.ONLY_IN_CLOUD, inCloudParams: inCloud })
     : ai.getGenerativeModel(instance, {
       mode: ai.InferenceMode.PREFER_ON_DEVICE,
-      ...(json ? { onDeviceParams: { promptOptions: { responseConstraint: json } }, inCloudParams: inCloud } : {}),
+      ...(json ? { onDeviceParams: { promptOptions: { responseConstraint: json } }, inCloudParams: inCloud } : { inCloudParams: inCloud }),
     });
   models.set(key, m);
   return m;
@@ -99,6 +105,11 @@ const sdkBackend: Backend = {
       const result = await m.generateContent(prompt);
       return { text: result.response.text(), source: result.response.inferenceSource ?? 'in_cloud' };
     }
+  },
+  async generateImage(prompt, data, mimeType) {
+    const m = await modelFor(undefined, true, MULTIMODAL_MODEL);
+    const result = await m.generateContent([prompt, { inlineData: { data, mimeType } }]);
+    return { text: result.response.text(), source: result.response.inferenceSource ?? 'in_cloud' };
   },
 };
 
@@ -141,6 +152,51 @@ export async function ask(prompt: string, json?: Json, task: Task = 'other'): Pr
   }
 }
 
+/** Multimodal cloud call (images cannot run on Gemini Nano on-device, so this routes to cloud Gemini). */
+export async function askImage(prompt: string, data: string, mimeType: string, task: Task = 'tutor'): Promise<AIResult> {
+  const backend = override ?? (aiAvailable ? sdkBackend : null);
+  if (!backend?.generateImage) return { text: null, source: null, error: override ? 'unsupported' : 'no-keys' };
+  const t0 = Date.now();
+  try {
+    const r = await withTimeout(backend.generateImage(prompt, data, mimeType), TIMEOUT_MS);
+    if (!r.text.trim()) { record(task, null, Date.now() - t0); return { text: null, source: null, error: 'failed' }; }
+    record(task, r.source, Date.now() - t0);
+    return { text: r.text, source: r.source };
+  } catch (e) {
+    record(task, null, Date.now() - t0);
+    return { text: null, source: null, error: classify(e), detail: String((e as { message?: string })?.message ?? e).slice(0, 200) };
+  }
+}
+
+const TTS_MODEL = 'gemini-3.8-flash-lite-tts';
+const VOICE_GUIDE = "[Audio Profile: Mature, calm British woman with a soothing, warm, deep, unhurried voice]\n[Director's Note: Speak slowly and deliberately in British English, pausing briefly between sentences]\n";
+
+/** Synthesize calm British female speech via Gemini TTS; returns null when unavailable so callers fall back locally. */
+export async function speakAudio(text: string): Promise<{ data: string; mimeType: string } | null> {
+  if (!aiAvailable || override || !text.trim()) return null;
+  try {
+    const { ai, instance } = await loadSdk();
+    const m = ai.getGenerativeModel(instance, {
+      mode: ai.InferenceMode.ONLY_IN_CLOUD,
+      inCloudParams: {
+        model: TTS_MODEL,
+        generationConfig: {
+          responseModalities: [ai.ResponseModality.AUDIO],
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } },
+            languageCode: 'en-GB',
+          },
+        },
+      },
+    });
+    const res = await withTimeout(m.generateContent(VOICE_GUIDE + text.slice(0, 600)), TIMEOUT_MS);
+    const part = res.response.inlineDataParts()?.[0]?.inlineData;
+    return part?.data ? { data: part.data, mimeType: part.mimeType || 'audio/wav' } : null;
+  } catch {
+    return null;
+  }
+}
+
 /* ---------- tasks ---------- */
 
 export interface GenResult { questions: Question[]; source: Source | null; error?: Fail; rejected: string[] }
@@ -158,6 +214,8 @@ export const explain = (q: Question, pick: string): Promise<AIResult> => ask(exp
 export const hint = (q: Question): Promise<AIResult> => ask(hintPrompt(q), undefined, 'explain');
 export const askAudience = (q: Question, options: readonly string[]): Promise<AIResult> => ask(audiencePrompt(q, options), undefined, 'game');
 export const tutorReply = (subject: string | null, message: string, ctx?: TutorCtx): Promise<AIResult> => ask(tutorPrompt(subject, message, ctx), undefined, 'tutor');
+export const tutorPhotoReply = (subject: string | null, message: string, data: string, mimeType: string, ctx?: TutorCtx): Promise<AIResult> =>
+  askImage(tutorPhotoPrompt(subject, message, ctx), data, mimeType, 'tutor');
 
 /** Questions for one concept at difficulty 1-3, tuned to what the placement has learned so far. */
 export async function generateConceptQuestions(c: Concept, diff: 1 | 2 | 3, n: number, ctx: Ctx): Promise<GenResult> {

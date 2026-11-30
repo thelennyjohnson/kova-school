@@ -69,6 +69,9 @@ function tutorContext(t: TutorCtx): string {
 export const tutorPrompt = (subject: string | null, message: string, ctx?: TutorCtx): string =>
   `${FRAME} ${DATA} ${subject ? `Subject: ${subject}. ` : ''}${ctx ? tutorContext(ctx) : ''}Learner message: <<<${clip(message, 600)}>>> Reply in at most 6 short sentences. Guide the learner to work it out; do not just give a final answer to homework. If the message is not about learning, politely steer back.`;
 
+export const tutorPhotoPrompt = (subject: string | null, message: string, ctx?: TutorCtx): string =>
+  `${FRAME} ${DATA} ${subject ? `Subject: ${subject}. ` : ''}${ctx ? tutorContext(ctx) : ''}The learner attached a photo of their schoolwork or problem.${message ? ` Learner note: <<<${clip(message, 400)}>>>` : ''} Read the problem or handwritten steps in the image carefully. If there is a mistake in their working, point to the exact step kindly. Reply in at most 6 short sentences and guide them to the next step without simply handing over a homework answer.`;
+
 /** What the placement knows so far about the learner, as plain concept names (never learner free text). */
 export interface Ctx { knows: string[]; struggles: string[] }
 

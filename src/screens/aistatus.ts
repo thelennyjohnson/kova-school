@@ -75,7 +75,7 @@ function featureRows(t: Totals): string {
 /** The three-step path KOVA tries for every AI request; the step in use right now is highlighted. */
 function pathHtml(a: Active): string {
   const on = a.kind === 'device' ? 0 : a.kind === 'cloud' ? 1 : a.kind === 'off' || a.kind === 'fallback' ? 2 : -1;
-  const steps: [string, string][] = [['On device', 'Gemini Nano in Chrome. Private, no data used.'], ['Cloud', 'Gemini 2.5 Flash Lite via Firebase AI Logic.'], ['Offline bank', '470 questions and stored lessons. Always works.']];
+  const steps: [string, string][] = [['On device', 'Gemini Nano in Chrome. Private, no data used.'], ['Cloud', 'Gemini 3.5 Flash-Lite via Firebase AI Logic.'], ['Offline bank', '470 questions and stored lessons. Always works.']];
   return `<ol class="path" aria-label="How KOVA chooses a source">${steps.map(([t, d], n) => `<li${n === on ? ' class="on" aria-current="true"' : ''}><em>${n + 1}${n === on ? ' · in use now' : ''}</em><b>${t}</b><span>${d}</span></li>`).join('')}</ol>`;
 }
 

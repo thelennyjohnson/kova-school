@@ -51,7 +51,7 @@ defineScreen('tracks', () => {
     const t = TRACKS[s], p = pct(s), n = conceptsOf(s).length;
     const started = Boolean(S.pl[s]) || p > 0 || conceptsOf(s).some((c) => (S.lp[c.id] ?? 0) > 0);
     const lvl = S.pl[s] ? `Level ${S.pl[s]?.level} of 4` : 'Not placed yet';
-    return `<div class="card course"><div class="cover">${I(t.icon)}</div><div class="bd"><h3>${t.title}</h3><small>${lvl} · ${mastered(s)} of ${n} modules understood</small><div class="pb"><i style="width:${p}%"></i></div><button class="btn sm" data-a="open-course" data-s="${s}">${started && mine.includes(s) ? 'Continue' : 'Start'}</button></div></div>`;
+    return `<div class="card course" data-subject="${s.toLowerCase()}"><div class="cover">${I(t.icon)}</div><div class="bd"><h3>${t.title}</h3><small>${lvl} · ${mastered(s)} of ${n} modules understood</small><div class="pb"><i style="width:${p}%"></i></div><button class="btn sm" data-a="open-course" data-s="${s}">${started && mine.includes(s) ? 'Continue' : 'Start'}</button></div></div>`;
   }).join('');
   return `<h2>My learning tracks</h2><div class="grid3">${cards}<button class="card course" style="border-style:dashed;place-content:center;justify-items:center;min-height:210px;color:var(--g)" data-toast="Create-track flow arrives next">${I('plus', 'lg')}<b>Create new track</b></button></div>`;
 });
@@ -242,6 +242,7 @@ defineAction('lesson-quiz', (el) => {
   openQuiz({
     title: l.kind === 'check' ? 'Module check' : l.title,
     pass: spec.pass,
+    resultSound: kind === 'check' ? 'module' : undefined,
     make: (): Question[] => {
       const qs = quizSet(id, kind, seen[key] ?? []);
       seen[key] = [...(seen[key] ?? []), ...qs.map((q) => q.id)].slice(-30);

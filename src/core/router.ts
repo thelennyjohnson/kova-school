@@ -13,7 +13,7 @@ export const defineScreen = (r: Route, fn: Screen): void => { screens.set(r, fn)
 export const defineAction = (name: string, fn: Action): void => { actions.set(name, fn); };
 export const onRender = (fn: () => void): void => { afterRender.push(fn); };
 
-export const NAV: Array<[Route, string, string]> = [['menu', 'home', 'Menu'], ['tracks', 'book', 'Tracks'], ['tutor', 'bot', 'KOVA AI'], ['report', 'chart', 'Report']];
+export const NAV: Array<[Route, string, string]> = [['menu', 'home', 'Menu'], ['tracks', 'tracks', 'Tracks'], ['tutor', 'bot', 'KOVA AI'], ['report', 'chart', 'Report']];
 const BARE: Route[] = ['welcome', 'onb', 'place', 'res'];
 
 export function go(r: Route, x?: number): void {
@@ -26,9 +26,10 @@ export function go(r: Route, x?: number): void {
 export function render(): void {
   save();
   const bare = BARE.includes(S.r);
-  const nav = $('#nav'), bb = $('#bb');
+  const nav = $('#nav'), bb = $('#bb'), vmicw = $('#vmicw');
   // `.nav{display:flex}` in the v4 CSS beats the hidden attribute, so hide explicitly too.
   if (nav) { nav.hidden = bare; nav.style.display = bare ? 'none' : ''; }
+  if (vmicw) vmicw.hidden = bare;
   if (bb) { bb.hidden = bare; bb.style.display = bare ? 'none' : ''; }
   // Onboarding and placement have no full nav, but still get a slim bar with the logo (not on the welcome page itself).
   const tb = $('#tb');
@@ -39,7 +40,7 @@ export function render(): void {
   if (bb) bb.innerHTML = lk.replace(/sm/g, '');
   const app = $('#app');
   const screen = screens.get(S.r);
-  if (app) app.innerHTML = screen ? screen() : pending();
+  if (app) { app.removeAttribute('aria-busy'); app.innerHTML = screen ? screen() : pending(); }
   window.scrollTo(0, 0);
   // Arrow-key navigation across the menu tiles (same behaviour as v4).
   $$('.tile').forEach((b) => {

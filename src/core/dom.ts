@@ -1,8 +1,18 @@
 export const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document): T | null => r.querySelector<T>(s);
 export const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document): T[] => [...r.querySelectorAll<T>(s)];
 
-/** Icon helper: identical markup to the v4 HTML. */
-export const I = (n: string, c = ''): string => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const PNG_ICONS: Record<string, string> = {
+  home: 'home', tracks: 'tracks', bot: 'kova-ai', 'kova-ai': 'kova-ai', chart: 'report', report: 'report',
+  users: 'community', community: 'community', shield: 'privacy', privacy: 'privacy', school: 'schools', schools: 'schools',
+  flame: 'streak', bolt: 'xp', star: 'level', award: 'award', medal: 'medal', trophy: 'trophy',
+  target: 'placement', bulb: 'explain', camera: 'photo',
+  'track-math': 'track-math', 'track-physics': 'track-physics', 'track-english': 'track-english',
+};
+
+/** Use supplied KOVA PNG art where available; preserve the existing SVG for all other symbols. */
+export const I = (n: string, c = ''): string => PNG_ICONS[n]
+  ? `<img class="i ${c} asset-icon" src="/icons/${PNG_ICONS[n]}.png" alt="" aria-hidden="true">`
+  : `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /** Mascot helper: identical markup to the v4 HTML. */
 export const K = (c = 'masc'): string => `<svg class="${c}" aria-hidden="true"><use href="#kovi"/></svg>`;
 

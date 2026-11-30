@@ -1,5 +1,5 @@
 import { avatarSvg } from '../core/avatar';
-import { I, K, esc } from '../core/dom';
+import { I, esc } from '../core/dom';
 import { daysText, lessonsToday, moduleDays } from '../core/plan';
 import { lessonsDone, nextLesson, remaining, resumeSubject, windowOf } from '../core/progress';
 import { defineAction, defineScreen, render } from '../core/router';
@@ -50,16 +50,16 @@ defineScreen('menu', () => {
     ? `<small>THIS WEEK</small><h2 style="font-size:28px">${esc(c.name)}</h2><small>${t} · Lesson ${nextLesson(now.id)} of ${L} · ${daysText(moduleDays(L, S.mins))} at ${S.mins} min a day</small><div class="cl">${I('cap', 'sm')}<span>${lf} module${lf > 1 ? 's' : ''} left in your plan</span></div><div class="seg" role="img" aria-label="${done} of ${L} lessons complete">${seg((k) => k < done)}</div><div class="rw"><button class="btn" data-a="resume" data-c="${now.id}">Resume ${I('arrow', 'sm')}</button><span class="rs">${I('award', 'sm fill')}<span>Get a KOVA completion certificate<br>Not an accredited qualification</span></span></div>`
     : `<small>${t.toUpperCase()}</small><h2 style="font-size:28px">Certificate ready</h2><div class="cl">${I('cap', 'sm')}<span>All ${n} modules understood</span></div><div class="seg" role="img" aria-label="All modules complete">${seg(() => true)}</div><div class="rw"><button class="btn" data-a="open-cert" data-s="${sub}">View ${I('arrow', 'sm')}</button><span class="rs">${I('award', 'sm fill')}<span>Your KOVA completion certificate<br>Not an accredited qualification</span></span></div>`;
   const T: Array<[string, string, string, string]> = [
-    ['book', 'My tracks', 'Courses and progress', 'data-go="tracks"'],
-    ['bot', 'KOVA AI', 'Practise and get explanations', 'data-go="tutor"'],
-    ['chart', 'Report card', 'Scores and gaps', 'data-go="report"'],
-    ['users', 'Community notes', 'Reviewed by moderators', 'data-toast="Community notes are coming soon"'],
-    ['shield', 'Privacy & safety', 'How we protect you', 'data-go="privacy"'],
-    ['school', 'For schools', 'Partner with KOVA', 'data-go="schools"'],
+    ['tracks', 'My tracks', 'Courses and progress', 'data-go="tracks"'],
+    ['kova-ai', 'KOVA AI', 'Practise and get explanations', 'data-go="tutor"'],
+    ['report', 'Report card', 'Scores and gaps', 'data-go="report"'],
+    ['community', 'Community notes', 'Reviewed by moderators', 'data-toast="Community notes are coming soon"'],
+    ['privacy', 'Privacy & safety', 'How we protect you', 'data-go="privacy"'],
+    ['schools', 'For schools', 'Partner with KOVA', 'data-go="schools"'],
   ];
   const tiles = T.map((x, k) => { const a = [1, 3, 2, 4, 5, 6][k]; return `<button class="tile" style="--ac:var(--c${a});--ta:var(--c${a}t)" ${x[3]}><span class="ico">${I(x[0], 'lg')}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`; }).join('');
   const task = lf && c ? `Do about ${lessonsToday(S.mins)} lesson${lessonsToday(S.mins) === 1 ? '' : 's'} of ${esc(c.name)} (${S.mins} min). Pass the module check for +50 XP.` : 'Every module is complete. Review any module to keep it fresh.';
-  return `<div class="menu"><div class="mcol"><div class="hero"><div class="mcol" style="gap:12px">${hero}</div>${K()}</div>
+  return `<div class="menu"><div class="mcol"><div class="hero"><div class="mcol" style="gap:12px">${hero}</div><img class="masc" src="/kova-mascot.png" alt="KOVA, the learning octopus"></div>
 <div class="tiles">${tiles}</div>${installCardHtml()}</div>
 <div class="mcol"><div class="card"><div class="row"><span style="width:56px;height:56px;border-radius:50%;overflow:hidden;flex:none;display:block">${avatarSvg(S.prof.av || 1)}</span><div><b>${esc(S.prof.name || 'Guest learner')}</b><br><small>${tl}</small></div></div><div class="xpb"><div class="row" style="justify-content:space-between"><b>Level ${lv}</b><small>${S.xp % 100} / 100 XP</small></div><div class="pb"><i style="width:${S.xp % 100}%"></i></div></div><div class="row"><span class="chip">${I('flame', 'sm')}${S.streak} day streak</span><span class="chip g">${I('bolt', 'sm fill')}${S.xp} XP</span></div>${S.aw.latest ? `<div class="lat"><span class="ico2">${I(S.aw.latest.ic)}</span><span><small>Latest award</small><br><b>${S.aw.latest.n}</b></span></div>` : ''}</div>
 <div class="card"><h3>Today’s task</h3><p class="mut">${task}</p><div class="pb"><i style="width:${Math.min(100, S.xp % 100 * 2)}%"></i></div></div>

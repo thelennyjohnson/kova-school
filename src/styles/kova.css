@@ -160,3 +160,22 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 
 /* Design additions (2026-11-29): one-row music player in the profile menu (.pmp): song (tap = pause/play), Next, Repeat. Tokens only. */
 .pmp{display:flex;align-items:center;gap:var(--s1)}.pmp .pmo{flex:1;min-width:0}.pmp .pmo span{min-width:0}.pmp .pmo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pmp .pmo[aria-pressed="true"]{border-color:var(--g);background:var(--gl)}.pmp .ib{width:36px;height:36px;flex:none}.pmp .ib:hover{border-color:var(--g)}.pmp .ib[aria-pressed="true"]{color:var(--g);border-color:var(--g)}
+.asset-icon{object-fit:contain}
+.vmic-wrap{max-width:1080px;width:100%;margin:0 auto;padding:var(--s2) var(--s4) 0;display:flex;align-items:center}.vmic-wrap[hidden]{display:none}
+.qmicro{max-width:720px;width:100%;margin:0 auto;min-height:32px;display:flex;align-items:center}
+.ib.micro{width:32px;height:32px;border-radius:99px;border:2px solid var(--line);background:var(--surf);color:var(--mut);box-shadow:none}
+.ib.micro:hover{border-color:var(--g);color:var(--ink)}
+.ib.micro[aria-pressed="true"]{color:var(--g);border-color:var(--g);background:var(--gl)}
+.ib.micro.speaking{box-shadow:0 0 0 3px var(--gl)}
+.qhint[hidden]{display:none}
+.qhint.wiggle{color:var(--g);border-color:var(--g);animation:qwiggle 1.8s ease-in-out infinite}
+@keyframes qwiggle{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-10deg)}76%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}92%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.qhint.wiggle{animation:none}}
+.qhb{background:var(--soft);border:2px solid var(--line);border-radius:var(--r1);padding:var(--s2) var(--s3);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);animation:pop .2s}
+.qhb .chip{font-size:11px;padding:2px 8px}
+/* Static cover palettes picked once to match the bundled track illustrations. */
+.course[data-subject="mathematics"] .cover{background:linear-gradient(125deg,color-mix(in srgb,#41df5c 24%,var(--surf)),color-mix(in srgb,#ffc524 22%,var(--surf)) 52%,color-mix(in srgb,#9a35df 20%,var(--surf)))}
+.course[data-subject="physics"] .cover{background:linear-gradient(125deg,color-mix(in srgb,#16b8ff 24%,var(--surf)),color-mix(in srgb,#ff7800 22%,var(--surf)) 52%,color-mix(in srgb,#ffd400 20%,var(--surf)))}
+.course[data-subject="english"] .cover{background:linear-gradient(125deg,color-mix(in srgb,#35d957 24%,var(--surf)),color-mix(in srgb,#ee4293 22%,var(--surf)) 52%,color-mix(in srgb,#ffbe18 20%,var(--surf)))}
+.tiles .tile .ico{border-radius:0;background:transparent}
+.tiles .tile .ico .i{width:48px;height:48px}

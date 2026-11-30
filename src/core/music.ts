@@ -1,13 +1,13 @@
 /**
  * Background music for KOVA, generated live with the Web Audio API.
- * Each track first tries its audio file in `public/music/` (house.mp3, classical.mp3, nature.mp3: placeholders until the real files are added).
+ * Each track first tries its supplied audio file in `public/music/` (house.mp3, classical.mp3, nature.mp3).
  * If the file is missing or cannot play (or the device is offline), the track is synthesised here instead, so there is always music and nothing to license:
  * House, Classical (Pachelbel's Canon, public domain) and Nature.
  * Rules: House plays by default (on the first tap or key press, because browsers block sound before one); Mute is remembered on this device, and so is any other choice;
  * sound pauses while the tab is hidden. Each track is a small "engine" that schedules notes on any AudioContext, so it can also be rendered offline in tests.
  */
 export type TrackId = 'house' | 'classical' | 'nature' | 'mute';
-export interface TrackInfo { id: TrackId; label: string; note: string; icon: string; /** Audio file under `public/` (placeholder: add the real file with this name). */ file?: string }
+export interface TrackInfo { id: TrackId; label: string; note: string; icon: string; /** Audio file under `public/`; the synthesised track is the fallback. */ file?: string }
 
 export const TRACKS: TrackInfo[] = [
   { id: 'house', label: 'House', note: 'Steady beat for focus', icon: 'disc', file: 'music/house.mp3' },

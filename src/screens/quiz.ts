@@ -1,9 +1,13 @@
+import { hint as aiHint } from '../ai/hybrid';
 import { checkAwards } from '../core/awards';
 import { $, $$, I, K, esc, toast } from '../core/dom';
 import { rich, qLen } from '../core/math';
 import { confirmLeave, homeRoute, isReturning, QUIZ_LEAVE } from '../core/leave';
 import { defineAction, go } from '../core/router';
 import { S } from '../core/state';
+import { playSfx } from '../core/sfx';
+import { formatQuizSpeech, isVoiceOn, registerVoiceQuiz, speakText } from '../core/voice';
+import { concept } from '../data/concepts';
 import { explainButton, setExplain } from './explain';
 import { footer } from './footer';
 import type { Question } from '../data/types';
@@ -23,12 +27,61 @@ export interface QuizSpec {
   onContinue: () => void;
   /** Optional: what the button after a fail does instead of re-running the quiz (e.g. back to the lesson text). */
   onRetry?: () => void;
+  /** Play the supplied module pass/fail sound at the result screen. */
+  resultSound?: 'module';
 }
 
-interface Quiz { spec: QuizSpec; qs: Question[]; qi: number; sc: number; sel: number; touched: boolean; done: boolean }
+interface Quiz { spec: QuizSpec; qs: Question[]; qi: number; sc: number; sel: number; touched: boolean; done: boolean; hinted: boolean }
 let Qz: Quiz | null = null;
 /** The last question missed in the current quiz (handed to KOVA AI). */
 export let lastMiss: { q: string; a: string; w: string; p: string } | null = null;
+
+const HINT_WAIT_MS = 60_000;
+const HINT_SHOW_MS = 60_000;
+let hintTimer: number | null = null;
+
+function stopHintTimer(): void {
+  if (hintTimer !== null) { clearTimeout(hintTimer); hintTimer = null; }
+  const b = $<HTMLButtonElement>('#qhint');
+  if (b) { b.hidden = true; b.classList.remove('wiggle'); }
+}
+
+function scheduleHint(): void {
+  stopHintTimer();
+  const z = Qz;
+  if (!z || z.done || z.hinted) return;
+  hintTimer = window.setTimeout(() => {
+    const cur = Qz, b = $<HTMLButtonElement>('#qhint'), c = $<HTMLButtonElement>('#qc');
+    if (!cur || cur !== z || cur.done || cur.hinted || c?.dataset.n || !b) return;
+    b.hidden = false;
+    b.classList.add('wiggle');
+    hintTimer = window.setTimeout(() => {
+      if (Qz !== z || z.done || z.hinted || $<HTMLButtonElement>('#qc')?.dataset.n) return;
+      scheduleHint();
+    }, HINT_SHOW_MS);
+  }, HINT_WAIT_MS);
+}
+
+async function openHint(): Promise<void> {
+  const z = Qz, b = $<HTMLButtonElement>('#qhint'), c = $<HTMLButtonElement>('#qc');
+  if (!z || z.done || z.hinted || c?.dataset.n || !b || b.hidden || !b.classList.contains('wiggle')) return;
+  const q = z.qs[z.qi];
+  if (!q) return;
+  z.hinted = true;
+  stopHintTimer();
+  const qb = $('#qb');
+  if (!qb) return;
+  let box = $('#qhb');
+  if (!box) { box = document.createElement('div'); box.id = 'qhb'; box.className = 'qhb'; qb.appendChild(box); }
+  box.innerHTML = `<small class="mut">Thinking of a hint…</small>`;
+  const r = await aiHint(q);
+  if (Qz !== z || z.done || $<HTMLButtonElement>('#qc')?.dataset.n) return;
+  const fallback = (q.concept ? concept(q.concept)?.idea : '') || `Look closely at the key idea in ${q.topic}.`;
+  const text = r.text?.trim() || fallback;
+  const chip = r.source ? `<span class="chip">${r.source === 'on_device' ? I('shield', 'sm') + ' On device' : I('globe', 'sm') + ' Cloud'}</span>` : '<span class="chip">Offline</span>';
+  box.innerHTML = `<span style="flex:1;min-width:180px"><b>Hint:</b> ${rich(text)}</span>${chip}`;
+  if (isVoiceOn()) void speakText(text);
+}
 
 const norm = (x: string): string => x.toLowerCase().replace(/[\s,]/g, '');
 
@@ -49,14 +102,14 @@ function conf(n: number): void {
 export function openQuiz(spec: QuizSpec): void {
   const qs = spec.make();
   if (!qs.length) { toast('Questions for this lesson are on their way'); return; }
-  Qz = { spec, qs, qi: 0, sc: 0, sel: -1, touched: false, done: false };
+  Qz = { spec, qs, qi: 0, sc: 0, sel: -1, touched: false, done: false, hinted: false };
   lastMiss = null;
   $('#qz')?.classList.add('open');
   const ft = $('#qft'); if (ft) ft.innerHTML = footer();
   ques();
 }
 
-function closeQuiz(): void { $('#qz')?.classList.remove('open'); Qz = null; }
+function closeQuiz(): void { stopHintTimer(); $('#qz')?.classList.remove('open'); Qz = null; }
 
 /** Leave the quiz for another screen (asks first if answers would be lost), then run `then`. */
 export function leaveQuizThen(then: () => void): void {
@@ -79,6 +132,7 @@ function ques(): void {
   const f = $('#qf'), c = $<HTMLButtonElement>('#qc'), n = z.qs.length;
   if (!f || !c) return;
   z.sel = -1;
+  z.hinted = false;
   f.className = 'foot';
   const qm = $('#qm'); if (qm) qm.innerHTML = '';
   c.textContent = 'Check';
@@ -95,6 +149,8 @@ function ques(): void {
   if (ans) ans.oninput = () => { c.disabled = !ans.value.trim(); };
   (ans ?? $('.opt'))?.focus({ preventScroll: true });
   const ov = $('#qz'); if (ov) ov.scrollTop = 0;
+  scheduleHint();
+  if (isVoiceOn()) void speakText(formatQuizSpeech(q));
 }
 
 function check(): void {
@@ -102,11 +158,13 @@ function check(): void {
   const c = $<HTMLButtonElement>('#qc'), f = $('#qf');
   if (!z || !c || !f) return;
   if (c.dataset.n) { z.qi++; if (z.qi < z.qs.length) ques(); else fin(); return; }
+  stopHintTimer();
   z.touched = true;
   const q = z.qs[z.qi] as Question;
   const picked = q.options?.length ? (q.options[z.sel] ?? '') : ($<HTMLInputElement>('#ans')?.value ?? '');
   const ok = q.options?.length ? picked === q.answer : norm(picked) === norm(q.answer);
   setExplain({ title: q.topic, conceptId: q.concept, q, picked, ok });
+  playSfx(ok ? 'answer-correct' : 'answer-wrong');
   if (ok) z.sc++; else lastMiss = { q: q.q, a: q.answer, w: q.why, p: picked };
   if (q.options?.length) {
     $$('.opt').forEach((b, i) => {
@@ -125,12 +183,15 @@ function check(): void {
   c.dataset.n = '1';
   c.focus({ preventScroll: true });
   f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  if (isVoiceOn()) void speakText(ok ? `Nice work. ${q.why}` : `Not quite. The answer is ${q.answer}. ${q.why}`);
 }
 
 function fin(): void {
   const z = Qz as Quiz;
+  stopHintTimer();
   z.done = true;
   const total = z.qs.length, pass = z.sc >= Math.min(z.spec.pass, total);
+  if (z.spec.resultSound === 'module') playSfx(pass ? 'module-passed' : 'module-failed');
   if (z.sc === total) S.aw.perfect++;
   const res = z.spec.onFinish({ score: z.sc, total, pass });
   checkAwards(0);
@@ -155,8 +216,10 @@ function fin(): void {
   };
 }
 
+registerVoiceQuiz(() => (Qz ? Qz.qs[Qz.qi] ?? null : null), leaveQuizThen);
 defineAction('closeQ', () => leaveQuiz(false));
 defineAction('qhome', () => leaveQuiz(true));
+defineAction('qhint', () => { void openHint(); });
 defineAction('qopt', (el) => {
   const z = Qz, c = $<HTMLButtonElement>('#qc');
   if (!z || !c || c.dataset.n) return;

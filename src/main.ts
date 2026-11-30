@@ -17,6 +17,7 @@ import { mountAiStatus } from './screens/aistatus';
 import { mountInstall } from './screens/install';
 import { initTheme, mountProfile } from './screens/profile';
 import { armMusic } from './core/music';
+import { mountVoice } from './core/voice';
 import { setAskHandler } from './screens/explain';
 import { leaveQuizThen, quizOpen } from './screens/quiz';
 import { seedChat } from './screens/tutor';
@@ -26,6 +27,7 @@ load();
 wire();
 mountAiStatus();
 mountInstall();
+mountVoice();
 void probeDevice();
 // Chrome needs a user gesture to start the on-device model download: do it on the first click.
 document.addEventListener('click', () => { void warmUp(); }, { once: true, capture: true });

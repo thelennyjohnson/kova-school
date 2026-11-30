@@ -48,9 +48,9 @@ export interface TrackInfo {
 
 /** Mathematics title/blurb are the v4 copy verbatim. */
 export const TRACKS: Record<'Mathematics' | 'Physics' | 'English', TrackInfo> = {
-  Mathematics: { title: 'Mathematics Foundations', icon: 'cap', blurb: 'Build from place value to algebra, geometry and calculus. KOVA finds where you are, then gives you one module at a time: up to 10 short lessons, about a week at 30 minutes a day, ending with a 5-question check. Pass with 4/5 to move on.' },
-  Physics: { title: 'Physics Basics', icon: 'bolt', blurb: 'Understand the physics around you, from units and motion to forces, energy and electricity. KOVA also puts in the maths you need first. One module at a time: up to 10 short lessons, ending with a 5-question check. Pass with 4/5 to move on.' },
-  English: { title: 'English Essentials', icon: 'book', blurb: 'Strengthen your English from nouns and verbs to comprehension, summary and essays. One module at a time: up to 10 short lessons, ending with a 5-question check. Pass with 4/5 to move on.' },
+  Mathematics: { title: 'Mathematics Foundations', icon: 'track-math', blurb: 'Build from place value to algebra, geometry and calculus. KOVA finds where you are, then gives you one module at a time: up to 10 short lessons, about a week at 30 minutes a day, ending with a 5-question check. Pass with 4/5 to move on.' },
+  Physics: { title: 'Physics Basics', icon: 'track-physics', blurb: 'Understand the physics around you, from units and motion to forces, energy and electricity. KOVA also puts in the maths you need first. One module at a time: up to 10 short lessons, ending with a 5-question check. Pass with 4/5 to move on.' },
+  English: { title: 'English Essentials', icon: 'track-english', blurb: 'Strengthen your English from nouns and verbs to comprehension, summary and essays. One module at a time: up to 10 short lessons, ending with a 5-question check. Pass with 4/5 to move on.' },
 };
 
 export const TRACK_SUBJECTS = ['Mathematics', 'Physics', 'English'] as const;

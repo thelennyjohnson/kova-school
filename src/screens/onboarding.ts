@@ -1,5 +1,6 @@
 import { pickConceptQuestion, topUp } from '../ai/conceptQuestions';
 import { I, K, esc } from '../core/dom';
+import { avatarSvg } from '../core/avatar';
 import { rich, qLen } from '../core/math';
 import { checkAwards } from '../core/awards';
 import { MAX_Q, MIN_Q, accuracy, asked, canSkip, confidence, isDone, newDiag, nextProbe, record, summarize, type Diag, type Placement, type Probe } from '../core/diagnose';
@@ -30,7 +31,7 @@ defineScreen('onb', () => {
   const head = `<section ${wrap}><div class="pb"><i style="width:${S.ob ? 66 : 33}%"></i></div>`;
   if (S.ob === 0) {
     const goals = [['personal', 'user', 'Personal learning', 'Pick topics you are curious about'], ['school', 'school', 'School learning', 'Follow your class and curriculum'], ['exam', 'target', 'Exam preparation', 'WAEC, NECO and JAMB examples']] as const;
-    return `${head}<h2>What brings you to KOVA?</h2><div class="opts">${goals.map(([k, i, t, d]) => `<button class="pick ${g === k ? 'on' : ''}" data-a="goal" data-k="${k}">${I(i, 'lg')}<span><b>${t}</b><br><small>${d}</small></span></button>`).join('')}</div><button class="btn lg" ${g ? '' : 'disabled'} data-a="ob-next">Continue</button></section>`;
+    return `${head}<h2>What brings you to KOVA?</h2><div class="opts">${goals.map(([k, i, t, d]) => `<button class="pick ${g === k ? 'on' : ''}" data-a="goal" data-k="${k}">${i === 'user' ? `<span class="pma">${avatarSvg(S.prof.av || 1)}</span>` : I(i, 'lg')}<span><b>${t}</b><br><small>${d}</small></span></button>`).join('')}</div><button class="btn lg" ${g ? '' : 'disabled'} data-a="ob-next">Continue</button></section>`;
   }
   const title = g === 'personal' ? 'Choose your subjects' : g === 'school' ? 'Tell us about your school' : 'Set up your exam';
   const form = g === 'school'

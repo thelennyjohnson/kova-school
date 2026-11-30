@@ -1,4 +1,4 @@
-import { tutorReply as aiTutor, type Source } from '../ai/hybrid';
+import { aiEnabled, tutorPhotoReply, tutorReply as aiTutor, type Source } from '../ai/hybrid';
 import { pickConceptQuestion } from '../ai/conceptQuestions';
 import { $, I, K, esc, toast } from '../core/dom';
 import { rich } from '../core/math';
@@ -7,6 +7,7 @@ import { ago, deleteChat, loadChats, putChats, upsertChat, type Msg } from '../c
 import { mySubjects, windowOf } from '../core/progress';
 import { defineAction, defineScreen, go, onRender, render } from '../core/router';
 import { S } from '../core/state';
+import { isVoiceOn, speakText } from '../core/voice';
 import { concept, conceptsOf } from '../data/concepts';
 import type { Question } from '../data/types';
 import { trapFor } from '../ai/schemas';
@@ -14,7 +15,7 @@ import { buildTutorCtx, failMessage, formatQuestion, isCorrect, looksLikeAnswer,
 
 /** KOVA AI chat. Answers to practice questions are graded by fixed rules; the model only talks. */
 type Mode = '' | 'working' | 'confirm';
-interface Run { chat: Msg[]; id: string | null; topic: string; conceptId: string; pend: Question | null; mode: Mode; img: { url: string } | null; busy: boolean; seen: string[]; last: LastAnswer | null }
+interface Run { chat: Msg[]; id: string | null; topic: string; conceptId: string; pend: Question | null; mode: Mode; img: { url: string; file: File } | null; busy: boolean; seen: string[]; last: LastAnswer | null }
 const R: Run = { chat: [], id: null, topic: '', conceptId: '', pend: null, mode: '', img: null, busy: false, seen: [], last: null };
 
 const ST: Array<[string, string, string]> = [['worst', 'target', 'Help me practice my worst topics'], ['test', 'flag', 'Help me practice for my test'], ['working', 'camera', 'Explain this working']];
@@ -22,6 +23,7 @@ const ST: Array<[string, string, string]> = [['worst', 'target', 'Help me practi
 function say(role: 'me' | 'ai', text: string, extra: Partial<Msg> = {}): void {
   R.chat.push({ role, text, ts: Date.now(), ...extra });
   R.id = upsertChat(R.id, R.chat, R.topic);
+  if (role === 'ai' && text.trim() && isVoiceOn()) void speakText(text);
 }
 
 /** Concepts to practise: ones the learner struggled with, then this week's module. */
@@ -77,6 +79,54 @@ async function freeReply(t: string): Promise<void> {
   else say('ai', failMessage(r.error) + offlineHelp());
   redraw();
   
+}
+
+/** Encode a photo for multimodal Gemini, shrinking large phone camera shots so uploads stay light on mobile data. */
+function readPhoto(file: File): Promise<{ data: string; mimeType: string }> {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onerror = () => rej(new Error('read-failed'));
+    reader.onload = () => {
+      const url = String(reader.result ?? '');
+      const img = new Image();
+      img.onload = () => {
+        const max = 1280;
+        const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx2d = cv.getContext('2d');
+        if (ctx2d) {
+          ctx2d.drawImage(img, 0, 0, w, h);
+          const out = cv.toDataURL('image/jpeg', 0.82);
+          res({ data: out.split(',')[1] ?? '', mimeType: 'image/jpeg' });
+          return;
+        }
+        res({ data: url.split(',')[1] ?? '', mimeType: file.type || 'image/jpeg' });
+      };
+      img.onerror = () => res({ data: url.split(',')[1] ?? '', mimeType: file.type || 'image/jpeg' });
+      img.src = url;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function photoReply(t: string, file: File): Promise<void> {
+  const subject = R.conceptId ? concept(R.conceptId)?.subject ?? null : null;
+  R.busy = true;
+  redraw();
+  try {
+    const { data, mimeType } = await readPhoto(file);
+    const r = await tutorPhotoReply(subject, t, data, mimeType, buildTutorCtx({ chat: R.chat, conceptId: R.conceptId, mastery: S.mastery, subjects: mySubjects(), last: R.last, pend: R.pend }));
+    R.busy = false;
+    if (r.text) say('ai', r.text.trim(), r.source ? { src: r.source } : {});
+    else { R.mode = 'working'; say('ai', failMessage(r.error) + ' You can also type your steps in the box above and I will check them offline.'); }
+  } catch {
+    R.busy = false;
+    R.mode = 'working';
+    say('ai', 'I could not read that photo. Type your final answer and steps in the box above and I will check them.');
+  }
+  redraw();
 }
 
 function reply(kind: string, text: string): string | null {
@@ -157,10 +207,15 @@ function send(): void {
   if (!t && !im) return;
   say('me', t || 'Here is a photo of my working.', im ? { photo: true } : {});
   if (im) {
-    // Photos stay on this device and are not read: only typed answers are checked.
-    if (R.pend && t && looksLikeAnswer(R.pend, t)) say('ai', grade(t) + '\nLook at your photo again and find the line where your steps first differ.');
-    else { R.mode = 'working'; say('ai', 'Your photo stays on this device. I cannot read handwriting here yet. To check it, type your final answer and the steps from your photo, one per line, in the box above. I will read them back so you can confirm, then tell you if it is right and explain why.'); }
     R.img = null;
+    if (R.pend && t && looksLikeAnswer(R.pend, t)) {
+      say('ai', grade(t) + '\nLook at your photo again and find the line where your steps first differ.');
+      redraw();
+      return;
+    }
+    if (aiEnabled()) { void photoReply(t, im.file); return; }
+    R.mode = 'working';
+    say('ai', 'Your photo stays on this device. I cannot read handwriting offline without keys. To check it, type your final answer and the steps from your photo, one per line, in the box above. I will read them back so you can confirm, then tell you if it is right and explain why.');
     redraw();
     return;
   }
@@ -249,7 +304,7 @@ defineScreen('tutor', () => {
   const starters = em ? `<div class="opts">${ST.map(([k, ic, t]) => `<button class="pick" data-a="chat-start" data-k="${k}"><span class="tico">${I(ic)}</span><b>${t}</b></button>`).join('')}</div>` : '';
   const thread = em ? '' : `<div class="chat" role="log" aria-live="polite">${R.chat.map((m) => bubble(m)).join('')}${R.busy ? `<div class="bub msg ai"><small class="mut">KOVA AI is thinking…</small></div>` : ''}</div>`;
   const work = R.mode === 'working' ? `<div class="card"><h3>Your working</h3><label>Paste or type each step on its own line<textarea id="wtxt" rows="4"></textarea></label><small>Keep faces, names and addresses out of photos. Photos stay on this device. I read your typed steps back to you so you can confirm them before I check anything.</small><button class="btn" data-a="chat-work">Check my working</button></div>` : '';
-  const img = R.img ? `<div class="row" style="flex-wrap:nowrap"><img class="thm" src="${esc(R.img.url)}" alt="Photo of your working"><small style="flex:1">Photo added · stays on this device</small><button class="ib" data-a="chat-noimg" aria-label="Remove photo">${I('x', 'sm')}</button></div>` : '';
+  const img = R.img ? `<div class="row" style="flex-wrap:nowrap"><img class="thm" src="${esc(R.img.url)}" alt="Photo of your working"><small style="flex:1">${aiEnabled() ? 'Tapping Send shares this photo with KOVA Cloud AI. Keep faces and names out.' : 'Photo added · stays on this device'}</small><button class="ib" data-a="chat-noimg" aria-label="Remove photo">${I('x', 'sm')}</button></div>` : '';
   return `<div class="mcol" style="max-width:720px;width:100%;margin:0 auto"><div class="row" style="flex-wrap:nowrap;gap:12px">${K('masc" style="width:64px;height:64px;animation:none')}<div style="flex:1;min-width:0"><h1 style="font-size:32px">What would you like to study today?</h1><p class="mut">Pick a starting point or ask your own question.</p></div><div class="row" style="flex-wrap:nowrap;gap:8px"><button class="ib" data-a="chat-arch" aria-label="Archived chats" title="Archived chats">${I('file')}</button>${em ? '' : `<button class="ib" data-a="chat-new" aria-label="New chat" title="New chat">${I('plus')}</button>`}</div></div>${thread}${work}${starters}
 ${img}
 <div class="comp"><input type="text" id="cmsg" placeholder="${em ? '' : 'Type your question or take a picture'}" ${em ? 'data-anim="1"' : ''} aria-label="Message to KOVA AI"><input type="file" id="cimg" accept="image/*" capture="environment" hidden data-change="chat-img"><button class="btn ghost sqb" data-a="chat-pickimg" aria-label="Add a photo of your working" title="Add a photo">${I('camera')}</button><button class="btn" data-a="chat-send" aria-label="Send message">${I('arrow')}</button></div>
@@ -271,10 +326,12 @@ defineAction('chat-send', send);
 defineAction('chat-work', checkWork);
 defineAction('chat-pickimg', () => $('#cimg')?.click());
 defineAction('chat-img', (el) => {
-  const f = (el as HTMLInputElement).files?.[0];
+  const inp = el as HTMLInputElement;
+  const f = inp.files?.[0];
   if (!f) return;
   if (!/^image\//.test(f.type)) { toast('Please choose an image'); return; }
-  keepText(() => { R.img = { url: URL.createObjectURL(f) }; render(); });
+  keepText(() => { R.img = { url: URL.createObjectURL(f), file: f }; render(); });
+  inp.value = '';
   keepFocus();
 });
 defineAction('chat-noimg', () => { keepText(() => { R.img = null; render(); }); });
