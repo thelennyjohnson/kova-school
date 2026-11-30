@@ -11,6 +11,7 @@ import { defineAction, defineScreen, go, onRender, render } from '../core/router
 import { explainButton, setExplain } from './explain';
 import { footer, startFooter } from './footer';
 import { S } from '../core/state';
+import { playSfx } from '../core/sfx';
 import { concept, conceptsOf, TRACK_IDS, type TrackSubject } from '../data/concepts';
 import { TRACKS } from '../data/curriculum';
 import { lessonCount } from '../data/lessons';
@@ -71,6 +72,8 @@ interface Run {
   cur: Question | null;
   /** The option picked, or IDK when the learner chose "I don't know yet". */
   pick: string | null;
+  /** Diagnosis before the current answer, so changing a pick replaces rather than double-counts it. */
+  baseline: Diag | null;
   used: string[];
   /** Showing the "less accurate" warning after Skip. */
   warn: boolean;
@@ -79,6 +82,10 @@ interface Run {
 
 const IDK = '\u0000idk';
 let run: Run | null = null;
+
+function cloneDiag(d: Diag): Diag {
+  return { ...d, status: { ...d.status }, log: d.log.map((e) => ({ ...e })), pending: d.pending ? { ...d.pending } : null };
+}
 
 const queueFromChoice = (): TrackSubject[] => (S.auto ? [...TRACK_IDS] : TRACK_IDS.filter((s) => S.subj.includes(s)));
 const subjectNow = (r: Run): TrackSubject => r.queue[r.idx] as TrackSubject;
@@ -102,6 +109,7 @@ function advance(): void {
   const q = pickConceptQuestion(r.probe.concept, r.probe.diff, r.used);
   if (!q) { finishSubject(false); return; }
   r.cur = q;
+  r.baseline = cloneDiag(r.diag);
   const c = concept(r.probe.concept);
   // Background only: more AI questions for this idea, tuned to what the learner has shown so far.
   if (c) void topUp(c, r.probe.diff, ctxOf(r.diag));
@@ -127,7 +135,7 @@ function finishSubject(skipped: boolean): void {
 
 function startPlacement(queue: TrackSubject[]): void {
   if (!queue.length) return;
-  run = { queue, idx: 0, diag: newDiag(queue[0] as TrackSubject), probe: null, cur: null, pick: null, used: [], warn: false, results: [] };
+  run = { queue, idx: 0, diag: newDiag(queue[0] as TrackSubject), probe: null, cur: null, pick: null, baseline: null, used: [], warn: false, results: [] };
   beginSubject();
 }
 
@@ -159,12 +167,14 @@ defineAction('retake-go', (el) => {
 
 function answer(pick: string): void {
   const r = run;
-  if (!r || !r.cur || !r.probe || r.pick !== null) return;
+  if (!r || !r.cur || !r.probe || !r.baseline || r.pick === pick) return;
   const idk = pick === IDK;
+  r.diag = cloneDiag(r.baseline);
   record(r.diag, r.probe, !idk && pick === r.cur.answer, idk);
   setExplain({ title: r.cur.topic, conceptId: r.cur.concept, q: r.cur, picked: idk ? '' : pick, ok: !idk && pick === r.cur.answer });
-  r.used.push(r.cur.id);
+  if (!r.used.includes(r.cur.id)) r.used.push(r.cur.id);
   r.pick = pick;
+  if (!idk) playSfx(pick === r.cur.answer ? 'answer-correct' : 'answer-wrong');
   render();
 }
 
@@ -215,11 +225,11 @@ defineScreen('place', () => {
   const q = r.cur;
   if (!q) return `<section ${wrap}>${meter}<p class="mut">Getting your next question…</p></section>`;
   const p = r.pick;
-  const opts = (q.options ?? []).map((o, i) => `<button class="opt ${p !== null ? (o === q.answer ? 'ok' : o === p ? 'no' : '') : ''}" ${p !== null ? 'disabled' : ''} data-a="pl-pick" data-i="${i}"><span>${rich(o)}</span></button>`).join('');
+  const opts = (q.options ?? []).map((o, i) => `<button class="opt ${p !== null ? `${o === q.answer ? 'ok ' : ''}${o === p ? 'sel' : ''}${o !== q.answer && o === p ? ' no' : ''}` : ''}" aria-pressed="${p === o}" data-a="pl-pick" data-i="${i}"><span>${rich(o)}</span></button>`).join('');
   const last = p !== null && isDone(r.diag);
   const more = r.idx < r.queue.length - 1;
   const fb = p !== null
-    ? `<p class="mut"><b>${p === IDK ? 'No problem, that helps us. ' : p === q.answer ? 'Correct. ' : 'Not quite. '}</b>${p === IDK ? `The answer is ${rich(q.answer)}. ` : ''}${rich(q.why)}</p>${explainButton()}<button class="btn lg" data-a="pl-next">${last ? (more ? 'Continue' : 'See my results') : 'Next'}</button>`
+    ? `<p class="mut"><b>${p === IDK ? 'No problem, that helps us. ' : p === q.answer ? 'Correct. ' : 'Not quite. '}</b>${p === IDK ? `The answer is ${rich(q.answer)}. ` : ''}${rich(q.why)}<br><small>You can still change your answer before continuing.</small></p>${explainButton()}<div class="row"><button class="btn ghost" data-a="pl-idk" aria-pressed="${p === IDK}">I don’t know yet</button><button class="btn lg" data-a="pl-next">${last ? (more ? 'Continue' : 'See my results') : 'Next'}</button></div>`
     : `<button class="btn ghost" data-a="pl-idk">I don’t know yet</button>`;
   const src = q.source === 'ai' && q.inference ? `<span class="chip">${q.inference === 'on_device' ? I('shield', 'sm') + ' On device' : I('globe', 'sm') + ' Cloud'}</span>` : '';
   const topic = `<div class="row"><span class="chip">${esc(q.topic)}</span>${src}</div>`;

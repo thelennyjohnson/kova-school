@@ -1,5 +1,6 @@
 import { concept } from './concepts';
 import { isVideoId, searchUrl, TOPIC, VIDEO_IDS, type VideoId } from './videos';
+import { normalizeLocale, languageFor, youtubeLanguageCode, type Locale } from '../core/languages';
 
 /**
  * Finds videos for a topic. Order: ids we stored by hand (VIDEO_IDS), the 30-day cache, then the
@@ -12,6 +13,8 @@ export interface Spec {
   conceptId?: string;
   /** Text to search for when no concept is known. */
   topic: string;
+  /** Selected language: used in the query, API relevance setting and cache key. */
+  locale?: Locale;
 }
 
 export interface Found extends VideoId { channel?: string }
@@ -28,18 +31,20 @@ const readCache = (st: Store | null): Record<string, Entry> => {
   try { const d = JSON.parse(st?.getItem(VCACHE_KEY) ?? '{}') as Record<string, Entry>; return d && typeof d === 'object' ? d : {}; } catch { return {}; }
 };
 
-export const keyOf = (s: Spec): string => (s.conceptId ?? s.topic).toLowerCase();
+export const keyOf = (s: Spec): string => `${normalizeLocale(s.locale)}:${(s.conceptId ?? s.topic).toLowerCase()}`;
 
 /** Plain-text query for the general search. */
 export function genericQuery(s: Spec): string {
+  const language = languageFor(s.locale).searchName;
   const c = s.conceptId ? concept(s.conceptId) : undefined;
-  return c ? `${c.name} ${c.subject} explained for students` : `${s.topic} explained for students`;
+  const topic = c ? `${c.name} ${c.subject}` : s.topic;
+  return `${topic} explained for students in ${language}`;
 }
 
 /** Where the learner can search by hand: TLMaths' own channel for topics it covers, else YouTube. */
 export function fallbackUrl(s: Spec): string {
-  const t = s.conceptId ? TOPIC[s.conceptId] : undefined;
-  return t ? searchUrl(t) : `https://www.youtube.com/results?search_query=${encodeURIComponent(genericQuery(s))}`;
+  const t = normalizeLocale(s.locale) === 'en' && s.conceptId ? TOPIC[s.conceptId] : undefined;
+  return t ? searchUrl(`${t} in English`) : `https://www.youtube.com/results?search_query=${encodeURIComponent(genericQuery(s))}`;
 }
 
 interface ApiItem { id?: { videoId?: unknown }; snippet?: { title?: unknown; channelTitle?: unknown } }
@@ -57,8 +62,8 @@ export function parseSearch(json: unknown): Found[] {
   return out;
 }
 
-async function search(q: string, key: string, f: typeof fetch): Promise<Found[]> {
-  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&safeSearch=strict&relevanceLanguage=en&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+async function search(q: string, key: string, f: typeof fetch, locale: Locale): Promise<Found[]> {
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&safeSearch=strict&relevanceLanguage=${encodeURIComponent(youtubeLanguageCode(locale))}&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 6000);
   try {
@@ -75,19 +80,21 @@ const apiKey = (): string | undefined => {
 };
 
 export async function resolveVideos(s: Spec, o: Opts = {}): Promise<Found[]> {
-  const hand = s.conceptId ? (VIDEO_IDS[s.conceptId] ?? []).filter((v) => isVideoId(v.id)) : [];
+  const locale = normalizeLocale(s.locale);
+  const spec: Spec = { ...s, locale };
+  const hand = locale === 'en' && s.conceptId ? (VIDEO_IDS[s.conceptId] ?? []).filter((v) => isVideoId(v.id)) : [];
   if (hand.length) return [...hand];
   const st = o.store === undefined ? defaultStore() : o.store;
   const now = o.now ?? Date.now();
-  const k = keyOf(s);
+  const k = keyOf(spec);
   const cached = readCache(st)[k];
   if (cached && now - cached.t < TTL && cached.v.length) return cached.v;
   const key = o.key ?? apiKey();
   if (!key) return [];
   const f = o.fetch ?? globalThis.fetch.bind(globalThis);
-  const tl = s.conceptId ? TOPIC[s.conceptId] : undefined;
-  const mine = tl ? (await search(`TLMaths ${tl}`, key, f)).filter((v) => /tlmaths/i.test(v.channel ?? '')) : [];
-  const rest = mine.length >= 3 ? [] : await search(genericQuery(s), key, f);
+  const tl = locale === 'en' && s.conceptId ? TOPIC[s.conceptId] : undefined;
+  const mine = tl ? (await search(`TLMaths ${tl} in English`, key, f, locale)).filter((v) => /tlmaths/i.test(v.channel ?? '')) : [];
+  const rest = mine.length >= 3 ? [] : await search(genericQuery(spec), key, f, locale);
   const seen = new Set<string>();
   const all = [...mine, ...rest].filter((v) => (seen.has(v.id) ? false : (seen.add(v.id), true))).slice(0, 6);
   if (all.length && st) {

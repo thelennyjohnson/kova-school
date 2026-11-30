@@ -1,10 +1,9 @@
-import { today, yest } from './dom';
 import type { Placement, Status } from './diagnose';
 import type { Subject } from '../data/types';
 
 export type Route =
   | 'welcome' | 'onb' | 'place' | 'res' | 'menu' | 'tracks' | 'course' | 'lesson'
-  | 'tutor' | 'chatview' | 'report' | 'privacy' | 'parent' | 'cert' | 'schools' | 'guide' | 'game';
+  | 'tutor' | 'chatview' | 'report' | 'privacy' | 'parent' | 'cert' | 'schools' | 'guide' | 'game' | 'park';
 
 export interface Awards {
   best: number; perfect: number; explain: number; comeback: number; placed: number;
@@ -18,6 +17,8 @@ export interface Profile { country: string; level: string; year: string; exam: s
 /** Everything the v4 prototype kept in `S`, typed. Persisted keys are listed in SAVE. */
 export interface State {
   r: Route; ob: number; goal: '' | 'personal' | 'school' | 'exam'; subj: string[]; auto: number;
+  /** Selected interface/content locale. Empty only until the first-run language choice is made. */
+  lang: string;
   f: Profile; xp: number; streak: number; aw: Awards;
   tab: 'w' | 'r'; rate: number; li: number; cfm: string; cv: string | null;
   /** Latest placement result per subject (gap-tracing placement). */
@@ -40,13 +41,13 @@ export interface State {
 }
 
 export const KEY = 'kova.progress.v1';
-export const SAVE = ['xp', 'streak', 'goal', 'subj', 'f', 'pl', 'mastery', 'lp', 'mins', 'gp', 'gxp', 'prof'] as const;
+export const SAVE = ['xp', 'streak', 'goal', 'subj', 'lang', 'f', 'pl', 'mastery', 'lp', 'mins', 'gp', 'gxp', 'prof'] as const;
 
 export const S: State = {
-  r: 'welcome', ob: 0, goal: '', subj: [], auto: 0,
+  r: 'welcome', ob: 0, goal: '', subj: [], auto: 0, lang: '',
   f: { country: 'Nigeria', level: 'Primary', year: 'Primary 5', exam: 'WAEC', date: '' },
-  xp: 0, streak: 1,
-  aw: { best: 1, perfect: 0, explain: 0, comeback: 0, placed: 0, passed: [], fails: {}, dates: {}, fresh: [], last: '', latest: null },
+  xp: 0, streak: 0,
+  aw: { best: 0, perfect: 0, explain: 0, comeback: 0, placed: 0, passed: [], fails: {}, dates: {}, fresh: [], last: '', latest: null },
   tab: 'w', rate: 0, li: 1, cfm: '', cv: null, pl: {}, mastery: {}, lp: {}, mins: 30, gp: 0, gxp: { d: '', n: 0 }, prof: { name: '', av: 0 }, cm: '', sj: 'Mathematics',
 };
 
@@ -68,12 +69,5 @@ export function load(): void {
     for (const k of Object.keys(S.pl)) if (typeof (S.pl[k] as Partial<Placement>).confidence !== 'number') delete S.pl[k];
     if (![15, 30, 45, 60].includes(S.mins)) S.mins = 30;
     S.aw.fresh = [];
-    if (S.aw.last && S.aw.last < yest()) S.streak = 1;
   } catch { /* corrupt storage: start fresh */ }
-}
-
-export function bump(): void {
-  const t = today();
-  if (S.aw.last !== t) { S.streak = S.aw.last === yest() ? S.streak + 1 : 1; S.aw.last = t; }
-  S.aw.best = Math.max(S.aw.best, S.streak);
 }

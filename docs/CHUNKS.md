@@ -60,3 +60,5 @@ The live chunk plan (6a to 17) is kept in the founder's Docs file "KOVA SCHOOL: 
 
 - 7b (done): home link and leave-warning on every page, including quizzes and placement.
 - 7c (done, needs `npm test` on your machine): maths notation. Stacked fractions, powers, roots and a `$...$` LaTeX subset via `src/core/math.ts` (`rich()`).
+- 7h (done): replace fire streaks with planting streaks and activity-grown trees in KOVA Park; preserve the supplied game design, count only visible/recently active app time, and add icon-only social sharing from the park photo.
+- 7i (done): compact the language picker to centered, one-row language names with right-aligned country flag icons; keep incomplete translations disabled and group Spanish, Chinese and Hindi under "Coming soon".

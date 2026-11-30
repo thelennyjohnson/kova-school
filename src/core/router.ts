@@ -13,8 +13,17 @@ export const defineScreen = (r: Route, fn: Screen): void => { screens.set(r, fn)
 export const defineAction = (name: string, fn: Action): void => { actions.set(name, fn); };
 export const onRender = (fn: () => void): void => { afterRender.push(fn); };
 
+if (typeof document !== 'undefined') {
+  document.addEventListener('load', (event) => {
+    const frame = event.target;
+    if (!(frame instanceof HTMLIFrameElement) || !frame.classList.contains('yt-player')) return;
+    const box = frame.closest<HTMLElement>('.yt-frame');
+    if (box) { box.classList.add('ready'); box.setAttribute('aria-busy', 'false'); }
+  }, true);
+}
+
 export const NAV: Array<[Route, string, string]> = [['menu', 'home', 'Menu'], ['tracks', 'tracks', 'Tracks'], ['tutor', 'bot', 'KOVA AI'], ['report', 'chart', 'Report']];
-const BARE: Route[] = ['welcome', 'onb', 'place', 'res'];
+const BARE: Route[] = ['welcome', 'onb', 'place', 'res', 'park'];
 
 export function go(r: Route, x?: number): void {
   S.cfm = '';
@@ -26,14 +35,20 @@ export function go(r: Route, x?: number): void {
 export function render(): void {
   save();
   const bare = BARE.includes(S.r);
+  const park = S.r === 'park';
   const nav = $('#nav'), bb = $('#bb'), vmicw = $('#vmicw');
   // `.nav{display:flex}` in the v4 CSS beats the hidden attribute, so hide explicitly too.
   if (nav) { nav.hidden = bare; nav.style.display = bare ? 'none' : ''; }
+  const gardenLink = $('#garden-quick');
+  if (gardenLink) { gardenLink.hidden = bare; gardenLink.style.display = bare ? 'none' : ''; }
   if (vmicw) vmicw.hidden = bare;
   if (bb) { bb.hidden = bare; bb.style.display = bare ? 'none' : ''; }
+  const aiFooter = $('#aif');
+  if (aiFooter) { aiFooter.hidden = park; aiFooter.style.display = park ? 'none' : ''; }
+  document.body.classList.toggle('park-open', park);
   // Onboarding and placement have no full nav, but still get a slim bar with the logo (not on the welcome page itself).
   const tb = $('#tb');
-  if (tb) { const show = bare && S.r !== 'welcome'; tb.hidden = !show; tb.style.display = show ? '' : 'none'; }
+  if (tb) { const show = bare && S.r !== 'welcome' && !park; tb.hidden = !show; tb.style.display = show ? '' : 'none'; }
   const lk = NAV.map(([k, i, l]) => `<button class="${S.r === k || (k === 'tutor' && S.r === 'chatview') ? 'on' : ''}" data-go="${k}">${I(i, 'sm')}${l}</button>`).join('');
   const lkEl = $('#lk');
   if (lkEl) lkEl.innerHTML = lk;

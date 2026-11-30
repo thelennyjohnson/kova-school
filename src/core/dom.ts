@@ -4,7 +4,7 @@ export const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode
 const PNG_ICONS: Record<string, string> = {
   home: 'home', tracks: 'tracks', bot: 'kova-ai', 'kova-ai': 'kova-ai', chart: 'report', report: 'report',
   users: 'community', community: 'community', shield: 'privacy', privacy: 'privacy', school: 'schools', schools: 'schools',
-  flame: 'streak', bolt: 'xp', star: 'level', award: 'award', medal: 'medal', trophy: 'trophy',
+  tree: 'tree', bolt: 'xp', star: 'level', award: 'award', medal: 'medal', trophy: 'trophy',
   target: 'placement', bulb: 'explain', camera: 'photo',
   'track-math': 'track-math', 'track-physics': 'track-physics', 'track-english': 'track-english',
 };

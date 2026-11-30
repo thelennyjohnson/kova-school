@@ -19,11 +19,16 @@ import { initTheme, mountProfile } from './screens/profile';
 import { armMusic } from './core/music';
 import { mountVoice } from './core/voice';
 import { setAskHandler } from './screens/explain';
+import { applySavedLanguage, openFirstRunLanguageModal } from './screens/languagePicker';
 import { leaveQuizThen, quizOpen } from './screens/quiz';
 import { seedChat } from './screens/tutor';
+import { startGardenTracking } from './core/garden';
+import './screens/park';
 
 setAskHandler((q, picked) => { const go_ = (): void => seedChat(q, picked); if (quizOpen()) leaveQuizThen(go_); else go_(); });
 load();
+applySavedLanguage();
+startGardenTracking();
 wire();
 mountAiStatus();
 mountInstall();
@@ -39,5 +44,6 @@ armMusic();
 $('#search')?.addEventListener('focus', () => toast('Search is coming soon'));
 
 render();
+openFirstRunLanguageModal();
 // Dev-only hook for browser tests: lets a test plug in a fake AI backend. Stripped from production builds (only `dev` and `--mode preview` keep it).
 if (import.meta.env.DEV || import.meta.env.MODE === 'preview') (window as unknown as { __kovaAI?: unknown }).__kovaAI = setBackend;

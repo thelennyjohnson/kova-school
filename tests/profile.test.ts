@@ -3,10 +3,10 @@ import { streakText, xpText, LOGOUT_COPY } from '../src/screens/profile';
 import { midiToHz, nextOf, parseRepeat, parseTrack, PLAYLIST, savedTrack, TRACKS } from '../src/core/music';
 
 describe('profile menu text', () => {
-  it('says streaks in plain words', () => {
-    expect(streakText(0)).toBe('Start a streak today');
-    expect(streakText(1)).toBe('1 day in a row');
-    expect(streakText(4)).toBe('4 days in a row');
+  it('uses planting-streak language', () => {
+    expect(streakText(0)).toBe('Start planting today');
+    expect(streakText(1)).toBe('1 day planting streak');
+    expect(streakText(4)).toBe('4 days planting streak');
   });
   it('formats XP and never shows negative or fractional numbers', () => {
     expect(xpText(340)).toBe('340 XP');

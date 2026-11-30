@@ -8,7 +8,7 @@ export interface Award { id: string; ic: string; n: string; d: string; t: number
 export const AW: Award[] = [
   { id: 'first', ic: 'medal', n: 'First module mastered', d: 'Pass your first module check', t: [1], v: () => S.aw.passed.length },
   { id: 'lessons', ic: 'book', n: 'Modules mastered', d: 'Pass module checks', t: [2, 4, 6], v: () => S.aw.passed.length },
-  { id: 'streak', ic: 'flame', n: 'Longest streak', d: 'Learn on consecutive days', t: [3, 7, 30], v: () => S.aw.best },
+  { id: 'planting', ic: 'tree', n: 'Longest planting streak', d: 'Grow trees on consecutive days', t: [3, 7, 30], v: () => S.aw.best },
   { id: 'perfect', ic: 'star', n: 'Perfect score', d: 'Score 5 out of 5 on a quiz', t: [1], v: () => S.aw.perfect },
   { id: 'comeback', ic: 'refresh', n: 'Comeback', d: 'Pass a module after an earlier miss', t: [1], v: () => S.aw.comeback },
   { id: 'curious', ic: 'bulb', n: 'Curious mind', d: 'Use Kova Explain 5 times', t: [5], v: () => S.aw.explain },

@@ -3,6 +3,8 @@ import { trapFor } from '../ai/schemas';
 import { I, esc } from '../core/dom';
 import { rich } from '../core/math';
 import { defineAction } from '../core/router';
+import { S } from '../core/state';
+import { normalizeLocale } from '../core/languages';
 import { concept } from '../data/concepts';
 import type { Question } from '../data/types';
 import { fallbackUrl, resolveVideos, type Found, type Spec } from '../data/videoSearch';
@@ -50,7 +52,7 @@ export function explainParts(c: ExplainCtx): Parts {
   return { heading: c.title, rows, body, builtOn, trap };
 }
 
-const specOf = (c: ExplainCtx): Spec => ({ conceptId: c.conceptId, topic: c.q?.topic ?? c.title });
+const specOf = (c: ExplainCtx): Spec => ({ conceptId: c.conceptId, topic: c.q?.topic ?? c.title, locale: normalizeLocale(S.lang || 'en') });
 
 let videos: Found[] = [];
 let vi = 0;
@@ -61,7 +63,7 @@ function videoHtml(spec: Spec, loading: boolean): string {
   if (loading) return `<p class="mut">Finding a video…</p>${link}`;
   const v = videos[vi];
   if (!v) return `<p class="mut">No video could be loaded right now. You can search for one yourself.</p>${link}`;
-  return `<iframe title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''}</small><div class="xb">${videos.length > 1 ? `<button class="btn sm" data-a="x-next">${I('arrow', 'sm')} Next video</button>` : ''}<a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>${link}`;
+  return `<div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''}</small><div class="xb">${videos.length > 1 ? `<button class="btn sm" data-a="x-next">${I('arrow', 'sm')} Next video</button>` : ''}<a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>${link}`;
 }
 
 const $x = (s: string): HTMLElement | null => document.querySelector<HTMLElement>(`#xm ${s}`);

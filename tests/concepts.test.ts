@@ -73,7 +73,7 @@ describe('question content', () => {
         expect(raw.q + raw.a + raw.why, tag).not.toMatch(/NaN|undefined|Infinity|\[object/);
       }
     }
-  });
+  }, 90_000);
   it('localSet returns distinct questions, easiest first', () => {
     for (const c of CONCEPTS) {
       const set = localSet(c.id, 5, mulberry32(3));

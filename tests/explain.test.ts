@@ -44,7 +44,7 @@ describe('video lookup', () => {
   });
   it('without a key: no network, a search link instead', async () => {
     let called = 0;
-    const r = await resolveVideos({ conceptId: 'a-quad', topic: 'x' }, { key: undefined, fetch: (async () => { called++; return new Response('{}'); }) as typeof fetch, store: mem() });
+    const r = await resolveVideos({ conceptId: 'a-quad', topic: 'x' }, { key: '', fetch: (async () => { called++; return new Response('{}'); }) as typeof fetch, store: mem() });
     expect(r).toEqual([]); expect(called).toBe(0);
     expect(fallbackUrl({ conceptId: 'a-quad', topic: 'x' })).toContain('/@TLMaths/search?query=quadratic');
     expect(fallbackUrl({ conceptId: 'e-nouns', topic: 'x' })).toContain('youtube.com/results?search_query=Nouns');

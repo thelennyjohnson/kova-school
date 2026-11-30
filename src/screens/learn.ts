@@ -5,9 +5,10 @@ import { rich } from '../core/math';
 import { chainFor, daysText, lessonsToday, moduleDays, planWindow, unlocks, type PlanItem } from '../core/plan';
 import { completeLesson, lessonsDone, mySubjects, nextLesson, passModule, planOf, remaining, subjectOf, trackDone } from '../core/progress';
 import { defineAction, defineScreen, go } from '../core/router';
-import { bump, S } from '../core/state';
+import { S } from '../core/state';
 import { concept, conceptsOf, TRACK_IDS, type TrackSubject } from '../data/concepts';
 import { embedUrl, watchUrl } from '../data/videos';
+import { normalizeLocale } from '../core/languages';
 import { fallbackUrl, resolveVideos, type Found } from '../data/videoSearch';
 import { resourcesFor } from '../data/resources';
 import { TRACKS } from '../data/curriculum';
@@ -109,28 +110,30 @@ const pending = new Set<string>();
 const vidAt: Record<string, number> = {};
 
 function videoBlock(id: string): string {
-  const spec = { conceptId: id, topic: name(id) };
-  const list = found[id];
+  const locale = normalizeLocale(S.lang || 'en');
+  const key = `${locale}:${id}`;
+  const spec = { conceptId: id, topic: name(id), locale };
+  const list = found[key];
   if (!list) {
-    if (!pending.has(id)) {
-      pending.add(id);
+    if (!pending.has(key)) {
+      pending.add(key);
       void resolveVideos(spec).then((v) => {
-        found[id] = v;
-        pending.delete(id);
-        if (S.r === 'lesson' && S.cm === id) go('lesson', S.li);
+        found[key] = v;
+        pending.delete(key);
+        if (S.r === 'lesson' && S.cm === id && normalizeLocale(S.lang || 'en') === locale) go('lesson', S.li);
       });
     }
     return `<div class="vid">${I('play')}<small>Finding a video…</small></div>`;
   }
   const search = fallbackUrl(spec);
-  const n = list.length, i = ((vidAt[id] ?? 0) % Math.max(1, n) + n) % Math.max(1, n);
+  const n = list.length, i = ((vidAt[key] ?? 0) % Math.max(1, n) + n) % Math.max(1, n);
   const v = list[i];
   if (!v) return `<div class="vid">${I('play')}<small>No video loaded yet</small></div><div class="xb"><a class="btn sm ghost" href="${esc(search)}" target="_blank" rel="noopener noreferrer">${I('globe', 'sm')} Watch another video</a></div>`;
-  return `<div class="xv"><iframe title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''} · video ${i + 1} of ${n}</small><div class="xb">${n > 1 ? `<button class="btn sm ghost" data-a="vid-prev" data-c="${esc(id)}">${I('arrow', 'sm" style="transform:scaleX(-1)')} Previous</button>` : ''}<button class="btn sm" data-a="vid-next" data-c="${esc(id)}">${I('play', 'sm')} Watch another video</button><a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div></div>`;
+  return `<div class="xv"><div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''} · video ${i + 1} of ${n}</small><div class="xb">${n > 1 ? `<button class="btn sm ghost" data-a="vid-prev" data-c="${esc(id)}">${I('arrow', 'sm" style="transform:scaleX(-1)')} Previous</button>` : ''}<button class="btn sm" data-a="vid-next" data-c="${esc(id)}">${I('play', 'sm')} Watch another video</button><a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div></div>`;
 }
 
-defineAction('vid-next', (el) => { const id = el.dataset.c as string; vidAt[id] = (vidAt[id] ?? 0) + 1; go('lesson', S.li); });
-defineAction('vid-prev', (el) => { const id = el.dataset.c as string; vidAt[id] = (vidAt[id] ?? 0) - 1; go('lesson', S.li); });
+defineAction('vid-next', (el) => { const id = el.dataset.c as string, key = `${normalizeLocale(S.lang || 'en')}:${id}`; vidAt[key] = (vidAt[key] ?? 0) + 1; go('lesson', S.li); });
+defineAction('vid-prev', (el) => { const id = el.dataset.c as string, key = `${normalizeLocale(S.lang || 'en')}:${id}`; vidAt[key] = (vidAt[key] ?? 0) - 1; go('lesson', S.li); });
 
 /** Drop-down cards (Resources, In this module): closed by default, open state survives a redraw. */
 const openBoxes = new Set<string>();
@@ -210,7 +213,6 @@ defineAction('lesson-test', (el) => {
       const firstTime = n > lessonsDone(id);
       completeLesson(id, n);
       if (firstTime) S.xp += 5;
-      bump();
       return { xp: firstTime ? 5 : 0, note: `You got ${score} of ${total}. The next lesson is unlocked.` };
     },
     onRetry: () => go('lesson', n),
@@ -256,7 +258,6 @@ defineAction('lesson-quiz', (el) => {
       }
       const firstTime = n > lessonsDone(id);
       completeLesson(id, n);
-      bump();
       if (kind === 'check') {
         const gained = passModule(id);
         if (S.aw.fails[failKey]) { S.aw.comeback++; S.aw.fails[failKey] = 0; }

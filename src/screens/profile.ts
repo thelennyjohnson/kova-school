@@ -3,16 +3,19 @@ import { avatarSvg } from '../core/avatar';
 import { confirmLeave, type LeaveCopy } from '../core/leave';
 import { defineAction, go, onRender } from '../core/router';
 import { S } from '../core/state';
+import { languageFor, normalizeLocale } from '../core/languages';
+import { openLanguageModal } from './languagePicker';
+import { plantingStreakText } from '../core/garden';
 import { chosenTrack, getRepeat, isPlaying, nextTrack, onMusic, silence, toggleMusic, toggleRepeat, TRACKS } from '../core/music';
 
 /**
- * Header profile menu (replaces the separate streak, XP and theme controls).
- * Avatar button shows a little XP; the drop-down shows XP, streak, light/dark switch, a music picker and Log out.
+ * Header profile menu (replaces the separate planting streak, XP and theme controls).
+ * Avatar button shows a little XP; the drop-down shows XP, planting streak, light/dark switch, a music picker and Log out.
  * Uses existing tokens; the few new rules are the `.pm*` block at the end of kova.css.
  */
 const THEME_KEY = 'kova.theme.v1';
 
-export const streakText = (n: number): string => (n > 0 ? `${n} ${n === 1 ? 'day' : 'days'} in a row` : 'Start a streak today');
+export const streakText = plantingStreakText;
 export const xpText = (n: number): string => `${Math.max(0, Math.round(n))} XP`;
 
 export const LOGOUT_COPY: LeaveCopy = {
@@ -62,10 +65,12 @@ function redrawMusic(action?: string): void {
 
 function panelHtml(): string {
   const dark = isDark();
+  const lang = languageFor(normalizeLocale(S.lang || 'en'));
   return `<div class="pmd" id="pmd" role="dialog" aria-label="Profile and settings">
 <div class="pmh"><span class="pma lg">${avatarSvg(S.prof.av || 1)}</span><div><b>${esc(S.prof.name || 'Guest learner')}</b><small>Guest account, saved on this device</small></div></div>
-<div class="pms"><div class="pmt"><span class="pmi x">${I('bolt', 'sm')}</span><div><b id="pm-xp">${esc(xpText(S.xp))}</b><small>Experience</small></div></div><div class="pmt"><span class="pmi f">${I('flame', 'sm')}</span><div><b id="pm-streak">${esc(streakText(S.streak))}</b><small>Streak</small></div></div></div>
+<div class="pms"><div class="pmt"><span class="pmi x">${I('bolt', 'sm')}</span><div><b id="pm-xp">${esc(xpText(S.xp))}</b><small>Experience</small></div></div><button class="pmt pmt-button" data-go="park" data-garden-flash aria-label="${esc(streakText(S.streak))}. Open KOVA School Park"><span class="pmi tree">${I('tree', 'sm')}</span><span><b id="pm-streak" data-garden-streak>${esc(streakText(S.streak))}</b><small>Planting streak</small></span></button></div>
 <div class="pmr"><span class="pml">${I(dark ? 'moon' : 'sun', 'sm')} <b>Dark mode</b></span><button class="pmw" role="switch" aria-checked="${dark}" aria-label="Dark mode" data-a="pm-theme"><i></i></button></div>
+<button class="pm-lang" type="button" data-a="pm-language" aria-haspopup="dialog"><span class="pm-lang-left"><span class="pm-lang-flag" aria-hidden="true">${lang.flag}</span><span><b>Language</b><small>${esc(lang.nativeName)}</small></span></span><span class="pm-lang-change">Change ${I('chev', 'sm')}</span></button>
 <div class="pmg"><span class="pml lbl">${I('music', 'sm')} Music</span><div class="pmos">${trackRows()}</div></div>
 <button class="pmout" data-a="pm-logout">${I('logout', 'sm')} Log out</button></div>`;
 }
@@ -122,6 +127,7 @@ defineAction('pm-theme', (el) => {
   const lab = el.closest('.pmr')?.querySelector('.pml');
   if (lab) lab.firstElementChild?.replaceWith(Object.assign(document.createElement('span'), { innerHTML: I(dark ? 'moon' : 'sun', 'sm') }).firstElementChild as Element);
 });
+defineAction('pm-language', () => { const trigger = mount()?.querySelector<HTMLElement>('.pmb') ?? undefined; close(false); openLanguageModal(false, trigger); });
 defineAction('pm-play', () => { toggleMusic(); redrawMusic('pm-play'); });
 defineAction('pm-next', () => { nextTrack(); redrawMusic('pm-next'); });
 defineAction('pm-loop', () => { toggleRepeat(); redrawMusic('pm-loop'); });

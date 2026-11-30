@@ -3,7 +3,7 @@ import { getQuestions, pickFromBank } from '../ai/questions';
 import { $, I, K, esc, toast, today } from '../core/dom';
 import { qLen, rich } from '../core/math';
 import { defineAction, defineScreen, render } from '../core/router';
-import { bump, S } from '../core/state';
+import { S } from '../core/state';
 import { failMessage } from '../core/tutorLogic';
 import type { Level, Question, Subject } from '../data/types';
 import { advance, canUse, current, fifty, LADDER, levelOf, lockIn, markAsk, newGame, prizeAfter, safePrize, SAFE, skip, TOTAL, walkAway, xpFor, type Game } from '../game/millionaire';
@@ -49,7 +49,6 @@ function bank(g: Game): void {
   gained = xpFor(g.points, done);
   S.gxp = { d: today(), n: done + gained };
   S.xp += gained;
-  if (g.points > 0) bump();
 }
 
 const rung = (i: number, g: Game): string => {

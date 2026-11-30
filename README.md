@@ -2,9 +2,9 @@
 
 Free, adaptive learning that works on any device. Built for **#BuildHybridAI 2026** with **Firebase AI Logic hybrid inference**: prompts run on-device (Gemini Nano in Chrome) when available and fall back to the cloud when not. The app also works offline from a built-in question bank.
 
-**Live app:** [ADD hosted URL after deploy]
+**Live app:** [kovaschool.vercel.app](https://kovaschool.vercel.app/)
 
-**Status:** feature complete for the hackathon build (placement, lessons, KOVA AI tutor that knows the learner's gaps, Millionaire, report card, AI status panel, offline PWA). Remaining: real-key check (N2), deploy, demo. See `docs/NEXT_CHUNK.md` and `docs/AI_HANDOFF.md`.
+**Status:** feature complete for the hackathon build (placement, lessons, KOVA AI tutor that knows the learner's gaps, Millionaire, report card, AI status panel, offline PWA). Remaining: real-key check (N2) and demo. See `docs/NEXT_CHUNK.md` and `docs/AI_HANDOFF.md`.
 
 ## Run it
 Needs Node 22 LTS (20.19+ works).
