@@ -199,3 +199,13 @@ body.park-open{overflow:hidden}body.park-open #app{position:fixed;inset:0;z-inde
 @keyframes yt-spin{to{transform:rotate(360deg)}}
 @keyframes yt-shimmer{to{background-position-x:-220%}}
 @media(prefers-reduced-motion:reduce){.yt-skeleton{animation:none;background:#153522}.yt-spinner{animation:none;border-top-color:#bfe5cd}.yt-player{transition:none}}
+
+
+/* Timed hint prompt on placement questions. */
+.pl-question-box{position:relative;width:100%;padding-right:44px}
+.pl-question-box h2{padding-right:4px}
+.pl-question-box .placement-hint{position:absolute;top:0;right:0;z-index:1}
+.pl-hint-box{width:100%;line-height:1.45}
+
+.q-head{position:relative;display:grid;gap:var(--s3);padding-right:44px}
+.q-head .qhint{position:absolute;top:0;right:0;z-index:1}

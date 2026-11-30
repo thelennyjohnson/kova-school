@@ -33,11 +33,13 @@ export interface QuizSpec {
 
 interface Quiz { spec: QuizSpec; qs: Question[]; qi: number; sc: number; sel: number; touched: boolean; done: boolean; hinted: boolean }
 let Qz: Quiz | null = null;
+const qhintButton = $<HTMLButtonElement>('#qhint');
+if (qhintButton) qhintButton.innerHTML = I('bulb', 'sm');
 /** The last question missed in the current quiz (handed to KOVA AI). */
 export let lastMiss: { q: string; a: string; w: string; p: string } | null = null;
 
 const HINT_WAIT_MS = 60_000;
-const HINT_SHOW_MS = 60_000;
+const HINT_SHOW_MS = 5_000;
 let hintTimer: number | null = null;
 
 function stopHintTimer(): void {
@@ -144,7 +146,11 @@ function ques(): void {
     ? `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-a="qopt" data-i="${i}"><span>${rich(o)}</span></button>`).join('')}</div>`
     : `<div class="form"><input type="text" id="ans" placeholder="Final answer" aria-label="Final answer"></div>`;
   const qb = $('#qb');
-  if (qb) qb.innerHTML = `<small>${esc(z.spec.title)} · question ${z.qi + 1} of ${n}${q.work ? ' · work it out first' : ''}</small><div class="q" data-len="${qLen(q.q)}">${rich(q.q)}</div>${body}`;
+  if (qb) {
+    qb.innerHTML = `<div class="q-head"><small>${esc(z.spec.title)} · question ${z.qi + 1} of ${n}${q.work ? ' · work it out first' : ''}</small><div class="q" data-len="${qLen(q.q)}">${rich(q.q)}</div></div>${body}`;
+    const head = $('.q-head', qb);
+    if (head && qhintButton) head.append(qhintButton);
+  }
   const ans = $<HTMLInputElement>('#ans');
   if (ans) ans.oninput = () => { c.disabled = !ans.value.trim(); };
   (ans ?? $('.opt'))?.focus({ preventScroll: true });

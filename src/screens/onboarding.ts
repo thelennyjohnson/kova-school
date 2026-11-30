@@ -1,4 +1,5 @@
 import { pickConceptQuestion, topUp } from '../ai/conceptQuestions';
+import { hint as aiHint } from '../ai/hybrid';
 import { I, K, esc } from '../core/dom';
 import { avatarSvg } from '../core/avatar';
 import { rich, qLen } from '../core/math';
@@ -74,6 +75,9 @@ interface Run {
   pick: string | null;
   /** Diagnosis before the current answer, so changing a pick replaces rather than double-counts it. */
   baseline: Diag | null;
+  hintText: string | null;
+  hintLoading: boolean;
+  hintUsed: boolean;
   used: string[];
   /** Showing the "less accurate" warning after Skip. */
   warn: boolean;
@@ -81,7 +85,38 @@ interface Run {
 }
 
 const IDK = '\u0000idk';
+const PLACEMENT_HINT_WAIT_MS = 60_000;
+const PLACEMENT_HINT_WINDOW_MS = 5_000;
 let run: Run | null = null;
+let placementHintTimer: number | null = null;
+let placementHintWindowTimer: number | null = null;
+
+function clearPlacementHintTimers(): void {
+  if (placementHintTimer !== null) { clearTimeout(placementHintTimer); placementHintTimer = null; }
+  if (placementHintWindowTimer !== null) { clearTimeout(placementHintWindowTimer); placementHintWindowTimer = null; }
+  const button = document.getElementById('pl-hint');
+  if (button) { button.hidden = true; button.classList.remove('wiggle'); }
+}
+
+function schedulePlacementHint(r: Run, q: Question): void {
+  clearPlacementHintTimers();
+  if (r.hintUsed || r.pick !== null) return;
+  placementHintTimer = window.setTimeout(() => {
+    if (run !== r || r.cur !== q || r.pick !== null || r.hintUsed) return;
+    const button = document.getElementById('pl-hint');
+    if (!button) return;
+    button.hidden = false;
+    button.classList.add('wiggle');
+    placementHintWindowTimer = window.setTimeout(() => {
+      if (run !== r || r.cur !== q || r.pick !== null || r.hintUsed) return;
+      button.hidden = true;
+      button.classList.remove('wiggle');
+      placementHintTimer = null;
+      placementHintWindowTimer = null;
+      schedulePlacementHint(r, q);
+    }, PLACEMENT_HINT_WINDOW_MS);
+  }, PLACEMENT_HINT_WAIT_MS);
+}
 
 function cloneDiag(d: Diag): Diag {
   return { ...d, status: { ...d.status }, log: d.log.map((e) => ({ ...e })), pending: d.pending ? { ...d.pending } : null };
@@ -102,8 +137,12 @@ function ctxOf(d: Diag): { knows: string[]; struggles: string[] } {
 /** Pick the next probe from the live diagnosis and show its question (or finish). */
 function advance(): void {
   const r = run as Run;
+  clearPlacementHintTimers();
   r.pick = null;
   r.cur = null;
+  r.hintText = null;
+  r.hintLoading = false;
+  r.hintUsed = false;
   r.probe = nextProbe(r.diag);
   if (!r.probe) { finishSubject(false); return; }
   const q = pickConceptQuestion(r.probe.concept, r.probe.diff, r.used);
@@ -114,6 +153,7 @@ function advance(): void {
   // Background only: more AI questions for this idea, tuned to what the learner has shown so far.
   if (c) void topUp(c, r.probe.diff, ctxOf(r.diag));
   render();
+  schedulePlacementHint(r, q);
 }
 
 function beginSubject(): void {
@@ -126,6 +166,7 @@ function beginSubject(): void {
 }
 
 function finishSubject(skipped: boolean): void {
+  clearPlacementHintTimers();
   const r = run as Run;
   const result = summarize(r.diag, skipped);
   r.results = [...r.results.filter((x) => x.subject !== result.subject), result];
@@ -135,7 +176,8 @@ function finishSubject(skipped: boolean): void {
 
 function startPlacement(queue: TrackSubject[]): void {
   if (!queue.length) return;
-  run = { queue, idx: 0, diag: newDiag(queue[0] as TrackSubject), probe: null, cur: null, pick: null, baseline: null, used: [], warn: false, results: [] };
+  clearPlacementHintTimers();
+  run = { queue, idx: 0, diag: newDiag(queue[0] as TrackSubject), probe: null, cur: null, pick: null, baseline: null, hintText: null, hintLoading: false, hintUsed: false, used: [], warn: false, results: [] };
   beginSubject();
 }
 
@@ -168,6 +210,7 @@ defineAction('retake-go', (el) => {
 function answer(pick: string): void {
   const r = run;
   if (!r || !r.cur || !r.probe || !r.baseline || r.pick === pick) return;
+  clearPlacementHintTimers();
   const idk = pick === IDK;
   r.diag = cloneDiag(r.baseline);
   record(r.diag, r.probe, !idk && pick === r.cur.answer, idk);
@@ -178,11 +221,28 @@ function answer(pick: string): void {
   render();
 }
 
+async function revealPlacementHint(): Promise<void> {
+  const r = run, q = r?.cur, button = document.getElementById('pl-hint');
+  if (!r || !q || r.pick !== null || r.hintUsed || !button || button.hidden || !button.classList.contains('wiggle')) return;
+  clearPlacementHintTimers();
+  r.hintUsed = true;
+  r.hintLoading = true;
+  r.hintText = null;
+  render();
+  const result = await aiHint(q);
+  if (run !== r || r.cur !== q) return;
+  const fallback = (r.probe ? concept(r.probe.concept)?.idea : '') || `Think about the key idea in ${q.topic}.`;
+  r.hintText = (result.text?.trim() || fallback).split(/\s+/).slice(0, 25).join(' ');
+  r.hintLoading = false;
+  render();
+}
+
 defineAction('pl-pick', (el) => {
   const o = run?.cur?.options?.[Number(el.dataset.i)];
   if (o !== undefined) answer(o);
 });
 defineAction('pl-idk', () => answer(IDK));
+defineAction('pl-hint', () => { void revealPlacementHint(); });
 defineAction('pl-next', () => {
   const r = run;
   if (!r || r.pick === null) return;
@@ -192,10 +252,10 @@ defineAction('pl-next', () => {
 defineAction('pl-skip', () => {
   const r = run;
   if (!r || !canSkip(r.diag)) return;
-  if (accuracy(r.diag) !== 'high' && !r.warn) { r.warn = true; render(); return; }
+  if (accuracy(r.diag) !== 'high' && !r.warn) { clearPlacementHintTimers(); r.warn = true; render(); return; }
   finishSubject(true);
 });
-defineAction('pl-keep', () => { if (run) { run.warn = false; render(); } });
+defineAction('pl-keep', () => { if (run) { run.warn = false; render(); if (run.cur) schedulePlacementHint(run, run.cur); } });
 defineAction('pl-skip-anyway', () => { if (run) finishSubject(true); });
 /** From the results: carry on with the same diagnosis to improve accuracy. */
 defineAction('pl-more', () => {
@@ -225,6 +285,7 @@ defineScreen('place', () => {
   const q = r.cur;
   if (!q) return `<section ${wrap}>${meter}<p class="mut">Getting your next question…</p></section>`;
   const p = r.pick;
+  const hintBox = r.hintLoading ? '<div class="qhb pl-hint-box" role="status">Thinking of a small hint…</div>' : r.hintText ? `<div class="qhb pl-hint-box" role="status"><b>Hint:</b> ${rich(r.hintText)}</div>` : '';
   const opts = (q.options ?? []).map((o, i) => `<button class="opt ${p !== null ? `${o === q.answer ? 'ok ' : ''}${o === p ? 'sel' : ''}${o !== q.answer && o === p ? ' no' : ''}` : ''}" aria-pressed="${p === o}" data-a="pl-pick" data-i="${i}"><span>${rich(o)}</span></button>`).join('');
   const last = p !== null && isDone(r.diag);
   const more = r.idx < r.queue.length - 1;
@@ -236,7 +297,7 @@ defineScreen('place', () => {
   const skip = canSkip(r.diag)
     ? `<button class="btn ghost" data-a="pl-skip">Skip the rest</button>`
     : `<small class="mut">You can skip after ${MIN_Q} questions. More questions give a more accurate start.</small>`;
-  return `<div class="qpage"><section ${wrap}>${meter}${topic}<h2 data-len="${qLen(q.q)}">${rich(q.q)}</h2><div class="opts">${opts}</div>${fb}${skip}</section>${footer()}</div>`;
+  return `<div class="qpage"><section ${wrap}>${meter}${topic}<div class="pl-question-box"><button class="ib micro qhint placement-hint" id="pl-hint" data-a="pl-hint" aria-label="Show a hint" title="Hint" hidden>${I('bulb', 'sm')}</button><h2 data-len="${qLen(q.q)}">${rich(q.q)}</h2></div>${hintBox}<div class="opts">${opts}</div>${fb}${skip}</section>${footer()}</div>`;
 });
 
 /* ---------- results (res) ---------- */
