@@ -4,7 +4,7 @@ Free, adaptive learning that works on any device. Built for **#BuildHybridAI 202
 
 **Live app:** [kovaschool.vercel.app](https://kovaschool.vercel.app/)
 
-**Status:** feature complete for the hackathon build (placement, lessons, KOVA AI tutor that knows the learner's gaps, Millionaire, report card, AI status panel, offline PWA). Remaining: real-key check (N2) and demo. See `docs/NEXT_CHUNK.md` and `docs/AI_HANDOFF.md`.
+**Status:** feature complete for the hackathon build (placement, lessons, KOVA AI tutor that knows the learner's gaps, Millionaire, report card, AI status panel, offline PWA). Production Cloud AI and on-device offline AI responses were verified on 2026-11-30. See `docs/NEXT_CHUNK.md` and `docs/AI_HANDOFF.md`.
 
 ## Run it
 Needs Node 22 LTS (20.19+ works).
@@ -27,12 +27,16 @@ Checks: `npm run doctor`, `npm run build`, `npm test`.
 Open KOVA once with internet and it is saved on the device: it then opens without internet, and on Android or desktop Chrome a dismissible card on the Menu offers to install it (on iPhone it says "Tap Share, then Add to Home Screen"). The footer AI panel shows **Offline: ready / installed / not yet** from what is really in the browser's cache. Limits, stated plainly: YouTube videos and cloud AI still need internet, and the on-device AI works offline only if Chrome has already downloaded the model (Chrome keeps the model itself; KOVA saves the app code that starts it). The service worker is registered in production builds only, so `npm run dev` never caches. It never touches Firebase, Gemini or YouTube requests.
 
 ## Verified by automated checks (no API keys needed)
-`npm ci && npm run build && npm test` pass on Node 22 (187 tests). In headless Chromium on the production build: the service worker saves all 12 build files, the app reloads and runs with the network off, and 9 screens show no horizontal overflow at 360px and 1280px in light and dark. Script: `docs/qa/final_qa.py`. Demo script: `docs/DEMO_SCRIPT.md`.
+`npm ci && npm run build && npm test` pass on Node 22. In headless Chromium on the production build: the service worker saves all build files, the app reloads and runs with the network off, and 9 screens show no horizontal overflow at 360px and 1280px in light and dark. Script: `docs/qa/final_qa.py`. Demo script: `docs/DEMO_SCRIPT.md`.
 
-## Verified (N2: fill in only what you saw)
-Not run yet. After running N2 with real keys, list here, with the date and Chrome version: a tutor reply, an Explain and a placement question each showing a real "On device" or "Cloud" chip; the footer counts matching; one forced Cloud run.
-- Date / Chrome version: [ADD]
-- Seen: [ADD]
+## Verified with Firebase AI Logic
+- 2026-11-30: a production tutor request returned a real **Cloud** response through Firebase AI Logic.
+- 2026-11-30: on-device inference was verified offline on a supported desktop Chrome device.
+- The app's source labels are read from the SDK's `inferenceSource` response metadata.
+
+## Demo
+
+[Watch the 3-minute KOVA School demo on YouTube](https://youtu.be/-nCg4GgBWgI)
 
 ## Deploy (Firebase Hosting)
 1. Fill `.env` from `.env.example` (never commit it or put it in a zip).

@@ -1,38 +1,35 @@
-<!--
-DEVPOST DRAFT. Paste each section into the matching Devpost field.
-Before you submit, search this file for "[CONFIRM]" and "[ADD]" and resolve every one.
-Rule: only claim what you actually saw run. Remove any sentence you did not verify.
--->
+# Devpost submission copy: KOVA SCHOOL
 
 # KOVA SCHOOL
 
 **Free learning that finds the one gap behind your wrong answers, then teaches it. It keeps working when the internet does not.**
 
-## Inspiration (the problem)
+## Inspiration
 
-Many learners in Nigeria are not stuck on today's lesson. They are stuck on an idea from two years ago that nobody noticed they missed. A student who gets a decimals question wrong may really have a gap in place value, and a tutor, a video or a quiz that only repeats decimals will never fix that.
+I dropped out of university in Nigeria when I was 17. Long lectures in cramped, hot, noisy halls made learning feel like something to endure rather than something to love. But leaving school did not mean giving up on education. Before university, I had discovered free online courses, and they showed me that learning could be flexible, clear, practical, and free.
 
-Two other things make it harder. Data is expensive and unreliable, so cloud-only tutors are out of reach for many families. And a child's questions to an AI are personal: a shared family phone is not a place to send every confused thought to a server.
+I wrote about choosing self-education at the time in [A Dropout's Guide to Self Education](https://thelennyjohnson.medium.com/a-dropouts-guide-to-self-education-632d2fbb22?source=user_profile_page---------1-------------f994a8d676aa-------------------------). More than seven years later, learning online has changed my life. I have worked with global companies including HubSpot, monday.com, and the Ethereum Foundation alongside people with many different educational paths. It increased my income and changed the course of my life and my family's life.
 
-**Who it is for:** a primary or secondary school learner in Nigeria, studying for school or for exams such as WAEC, often on a limited data plan and a shared device. [CONFIRM: wording of audience. Add one real quote from a real learner here if you get one: [ADD]]
+Talent is everywhere, but access to opportunity is not. In Nigeria, too many children and adults are out of school or cannot learn consistently because of cost, distance, unreliable internet, or classrooms that cannot meet every learner where they are. If free online learning could change my life, I believe it can create new possibilities for learners around the world. That is why KOVA School matters to me.
 
 ## What it does
 
-KOVA SCHOOL is a free, mobile-first adaptive learning app. It runs in the browser; nothing to install and no sign-up (guests collect no personal data).
+KOVA School is an adaptive, AI-powered STEM learning app built for learners who need education to fit around real life. Learners can study at their own pace, follow school subjects, prepare for WAEC and JAMB, practise Mathematics, Physics, and English, and receive explanations when they get stuck.
 
-1. **Placement that finds the root gap.** A short adaptive test walks a prerequisite map of 62 concepts (32 Mathematics, 16 Physics, 14 English). A correct answer lets KOVA infer the prerequisites are understood. A wrong answer triggers one confirming question, then KOVA searches downward to the earliest concept where the chain breaks. The learner sees their strengths and the root gap, not just a score.
-2. **A personal track.** Each concept is a short module (lessons, a worked example, curated video, a quiz). The track starts at the root gap.
-3. **KOVA AI, the tutor.** Explains why an answer is right and the most likely mistake, answers free questions in a guiding style (it does not just hand over homework answers), and writes extra worked examples.
-4. **Millionaire-style game.** Practice with AI-written questions and an "Ask KOVA AI" lifeline, with points on the report card.
-5. **Works offline.** A built-in bank of 470 questions and stored lesson text means the app is fully usable with no keys and no connection. AI is an upgrade, never a requirement.
-6. **Focus music, no downloads.** A profile menu lets learners pick House, Classical (Pachelbel's Canon) or Nature sound, or mute. All three are generated in the browser, so they cost no data and work offline.
-7. **Install it and learn offline.** KOVA is a PWA: after one visit it opens without internet, can be added to the home screen, and the AI status panel shows "Offline: ready / installed / not yet" from what is really saved on the device. Honest limits: YouTube videos and cloud AI still need internet, and the on-device model works offline only if Chrome has already downloaded it.
+KOVA begins with placement questions to understand what a learner knows, then helps them focus on gaps instead of repeating everything. Core lessons, practice questions, learner progress, and the app shell work offline as a PWA. When AI is available, KOVA can explain concepts, generate support, answer questions, and help learners understand maths working through text or an image.
+
+## How we built it
+
+I built KOVA School as a lightweight TypeScript and Vite web app designed to run well on everyday devices. It combines an offline question bank and adaptive placement engine; personalised Mathematics, Physics, and English tracks; lessons, quizzes, progress tracking, awards, and a learner profile; a PWA with local progress storage; and KOVA AI tutor support through Firebase AI Logic.
+
+I also built features that make learning feel encouraging rather than intimidating: a friendly KOVA octopus mascot, short explanations, a Millionaire-style revision game, and a nature park that grows as the learner progresses. KOVA is designed to support multilingual learning choices, including Nigerian languages.
 
 ## How we use Firebase AI Logic
 
 Every model call goes through one file, `src/ai/hybrid.ts`, using the Firebase AI Logic web SDK (`firebase/ai`) with `InferenceMode.PREFER_ON_DEVICE`:
 
-- **Hybrid inference.** When Chrome has Gemini Nano available, KOVA's prompts run on the device. When it does not (most phones, older browsers, model not downloaded), the same call falls back to the cloud (Gemini 2.5 Flash Lite). The learner does not have to choose.
+- **Hybrid inference.** When Chrome has Gemini Nano available, KOVA's prompts run on the device. When it does not, the same request can fall back to the cloud (Gemini 3.5 Flash Lite). The learner does not have to choose.
+- **Verified paths.** A real Cloud response and an on-device response while offline were both verified in the production app on 2026-11-30.
 - **Honest source labels.** Each AI answer shows an "On device" or "Cloud" chip read from `result.response.inferenceSource`. We never guess or hardcode it.
 - **AI status panel (footer).** A button at the bottom of every screen opens a panel with the active source, the on-device model download progress, a live count of answers written on the device versus in the cloud, average speed for each, a per-feature breakdown, and how often KOVA had to use its offline bank. It is a visible, measurable view of hybrid inference.
 - **Structured output on both paths.** Question and lesson generation use a JSON schema: `responseConstraint` for the on-device model and `responseJsonSchema` for the cloud model, so both paths return the same shape.
@@ -43,41 +40,41 @@ Every model call goes through one file, `src/ai/hybrid.ts`, using the Firebase A
 
 Where AI is used: placement and practice question generation, lesson wording, "explain more", the tutor chat, and the game helper. Each is labelled with its real source and counted in the status panel.
 
-## Impact
+## Challenges we ran into
 
-KOVA is built for learners who are priced out of cloud-only AI tutoring.
+Activating AI was harder than expected. I did not initially realise billing had to be enabled for the API flow I was testing, and the setup spans several dashboards. Clearer billing and quota guidance at the start would have helped.
 
-- **Cost of data.** An answer written on the device uses no data. [CONFIRM after testing: state the real number of on-device answers you saw in the demo.] On a phone or older browser, KOVA still works, using the cloud or the offline bank.
-- **Privacy.** For on-device answers, what the learner typed is not sent to a server. The status panel shows how many answers that applies to.
-- **Right help, first.** Finding the root gap avoids the common trap of repeating the topic that was failed instead of the topic that was missed.
-- **Free and guest-first.** No account, no personal data from guests.
+The deeper product challenge was designing for low-connectivity learning without pretending AI is always available. On-device models need to download, cloud models can face rate limits, and not every learner has a reliable connection. KOVA therefore keeps the curriculum, practice bank, progress, and lessons usable offline. I also had to balance personalisation with simplicity, so learners feel guided rather than overwhelmed by dashboards or technical language.
 
-We have **not** run a pilot and we do not claim measured learning gains. [ADD: if you test with 2 or 3 real learners before the deadline, add what they did and one quote here. Do not invent numbers.]
+## Accomplishments that we're proud of
+
+I am proud that KOVA School is more than an AI chat interface. It is the app I wanted when I left school confused about what my future held.
+
+KOVA combines adaptive placement, structured lessons, quizzes, personalised progress, offline support, learner profiles, revision games, and supportive explanations. Most importantly, it is built around the belief that education should continue even when data is expensive or the internet disappears.
+
+## What we learned
+
+Offline-first is not a backup feature. For many learners, it is the difference between being able to learn and being left behind.
+
+I also learned that AI is most useful when it supports a real learning system. A good answer is not enough: learners need practice, feedback, repetition, confidence, and a gentle path forward after mistakes. Personally, building KOVA School reminded me that access to free education did not just teach me skills; it gave me options. I want to help give those options to other people.
 
 ## What we built during the submission period
 
-[CONFIRM: replace with the exact dates of the submission period. State anything that existed before it, for example the early UI prototype `design/kova-ui-v4.html`, so the claim is honest.]
+During the hackathon, I substantially developed KOVA School into a working web application: its hybrid Firebase AI Logic layer and AI-status panel; adaptive placement and prerequisite maps; offline question bank and lesson tracks; tutor chat with saved conversations; the Millionaire-style game; PWA and offline support; a report card; accessibility and dark-mode support; the KOVA Park progress experience; and automated tests. The repository includes an earlier UI prototype in `design/`; the working application and the features described above were developed and integrated for this submission.
 
-Built for this hackathon: the Vite + TypeScript app (no UI framework, 4 dependencies), the hybrid AI layer and AI status panel, the adaptive placement engine and prerequisite maps, the question bank and generators, lessons and tracks, the tutor chat with saved conversations, the Millionaire-style game, the report card, accessibility and dark mode, and 187 automated tests.
+## What's next for KOVA School
 
-## Challenges
+I want KOVA School to become a learning companion and community for students and out-of-school learners around the world. Next priorities are reliable AI tutoring, more WAEC, JAMB, SAT, and standardised-test content, additional subjects, full local-language support for Hausa, Igbo, and Yoruba, teacher and parent tools, deeper offline content packs, and partnerships with schools, community centres, and organisations serving out-of-school children.
 
-- Getting on-device and cloud models to return the same structured output.
-- Handling the case where the device model reports "available" and then fails.
-- Making AI useful without trusting it: all correctness checks live in code.
-- Keeping the app fully usable with no keys and no network.
-
-## What's next
-
-Tag wrong answers with the misconception behind them, and grow the offline question bank with more subjects and local languages.
+KOVA School began with a personal question: what if every learner could access the kind of free, flexible education that changed my life? KOVA School is building that future.
 
 ## Built with
 
-Firebase AI Logic (hybrid inference, Gemini Nano via Chrome Prompt API, Gemini 2.5 Flash Lite), Firebase App Check, Firebase Hosting, TypeScript, Vite, Vitest. Licence: Apache-2.0.
+Firebase AI Logic, Gemini Nano via Chrome Prompt API, Gemini 3.5 Flash Lite, Firebase App Check, TypeScript, Vite, Vercel, HTML, CSS, and Vitest. Licence: Apache-2.0.
 
 ## Try it
 
-- Live demo: [ADD hosted URL]
-- Code: [ADD public GitHub URL]
-- Demo video (3 minutes max, public on YouTube): [ADD]
+- Live demo: [kovaschool.vercel.app](https://kovaschool.vercel.app/)
+- Code: [github.com/thelennyjohnson/kova-school](https://github.com/thelennyjohnson/kova-school)
+- Demo video: [Watch on YouTube](https://youtu.be/-nCg4GgBWgI)
 - Best on desktop Chrome with the on-device model downloaded. On other browsers KOVA uses the cloud or the offline bank.
