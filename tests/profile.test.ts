@@ -4,7 +4,7 @@ import { midiToHz, nextOf, parseRepeat, parseTrack, PLAYLIST, savedTrack, TRACKS
 
 describe('profile menu text', () => {
   it('uses planting-streak language', () => {
-    expect(streakText(0)).toBe('Start planting today');
+    expect(streakText(0)).toBe('Tree planting');
     expect(streakText(1)).toBe('1 day planting streak');
     expect(streakText(4)).toBe('4 days planting streak');
   });

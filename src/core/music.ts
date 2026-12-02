@@ -213,6 +213,8 @@ let audio: HTMLAudioElement | null = null; // set while a real audio file is pla
 let advance: number | undefined; // 'all' mode: moves a synthesised song on
 let repeat: Repeat = 'one';
 let last: Playable = 'house'; // the song to resume when music is switched back on
+let parkMusicSuspended = false;
+let parkMusicWasPlaying = false;
 const missing = new Set<TrackId>(); // files that failed to load this session: use the synthesised song
 const listeners = new Set<() => void>();
 const ping = (): void => listeners.forEach((f) => f());
@@ -292,6 +294,22 @@ export function setTrack(id: TrackId): void {
 }
 
 /** Stop the sound without remembering it as the learner's choice (used by Log out; the next visit starts with House again). */
+export function pauseMusicForPark(): void {
+  if (parkMusicSuspended) return;
+  parkMusicSuspended = true;
+  parkMusicWasPlaying = current !== 'mute';
+  if (parkMusicWasPlaying) { stopPlayback(); ping(); }
+}
+
+/** Resume only if KOVA music was actually playing before the park opened, without changing the saved preference. */
+export function resumeMusicAfterPark(): void {
+  if (!parkMusicSuspended) return;
+  const shouldResume = parkMusicWasPlaying && wanted !== 'mute';
+  parkMusicSuspended = false;
+  parkMusicWasPlaying = false;
+  if (shouldResume) { startPlayback(wanted as Playable); ping(); }
+}
+
 export function silence(): void { wanted = 'mute'; stopPlayback(); ping(); }
 
 /** The next song (House, Classical, Nature, then House again). If music is off, it starts the one after the last song played. */

@@ -18,6 +18,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #1cb0f6;outline-offset
 button:disabled{cursor:default}button:disabled:active{border-bottom-width:4px;transform:none}
 .pri{background:var(--g);border-color:var(--g);border-bottom-color:var(--gd);color:#fff}
 .ic{width:46px;padding:0}
+.exit{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:11;width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:0 3px 12px #18301955;color:var(--ink)}
 .hd{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .hd>*{pointer-events:auto}
 .bar{display:flex;gap:8px;width:100%;max-width:560px;align-items:center}
@@ -88,10 +89,11 @@ body.noui .hd,body.noui #pal,body.noui .row,body.noui #toast{display:none}body.n
  <div class="date"><div class="mh"><button id="pv" aria-label="Previous"></button><b id="ml"></b><button id="nx" aria-label="Next"></button></div><div id="strip"></div></div>
  <div class="pill" id="inf"></div><div class="pill" id="ret"></div>
 </div>
+<button class="exit ic" id="exit" aria-label="Return to KOVA SCHOOL" title="Return to KOVA SCHOOL"></button>
 <div id="zb"><button class="ic" id="eye" aria-label="Hide interface"></button><button class="ic" id="zi" aria-label="Zoom in"></button><button class="ic" id="zo" aria-label="Zoom out"></button><button class="ic" id="hm" aria-label="Back to my plot"></button><button class="ic" id="cam" aria-label="Photo"></button></div>
 <div class="dock"><div id="pal"></div><div class="row"><button class="tb pri" id="mv" aria-label="Plant"></button><div class="seg"><button id="bd">Days</button><button id="bm">Months</button></div><span class="sp"></span></div></div>
 <div id="toast" role="status"></div>
-<div class="ov" id="pm" role="dialog" aria-label="Paused"><div class="card"><h3>Paused</h3><p>Your forest will wait for you.</p><button class="pri" id="res">Keep growing</button><button id="pms"></button><a class="btn" id="back" href="https://kovaschool.vercel.app" target="_top">Back to Kova School</a></div></div>
+<div class="ov" id="pm" role="dialog" aria-label="Paused"><div class="card"><h3>Paused</h3><p>Your forest will wait for you.</p><button class="pri" id="res">Keep growing</button><button id="pms"></button><button class="btn" id="back">Back to Kova School</button></div></div>
 <div class="ov" id="ph" role="dialog" aria-modal="true" aria-label="Share your park"><div class="card"><h3>Kova School Park</h3><img id="pi" alt="My forest"><div class="bt"><button id="psv">Save</button><button id="psh" class="pri" aria-expanded="false" aria-controls="socials">Share</button><button id="pcl">Close</button></div><div id="socials" role="group" aria-label="Share to social media" hidden>
  <button type="button" data-share="whatsapp" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5z"/><path d="M8.2 7.8c.3-.6.7-.6 1-.2l1.1 1.7c.2.3.1.6-.2.9l-.6.6c.6 1.2 1.5 2.1 2.8 2.7l.6-.7c.3-.3.6-.3.9-.1l1.7 1c.4.3.4.7.1 1-.4.6-1.1 1-1.9.9-2.9-.5-5.8-3.3-6.2-6.1-.1-.7.2-1.3.7-1.7z"/></svg></button>
  <button type="button" data-share="x" aria-label="Share on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg></button>
@@ -143,12 +145,12 @@ function totalUnits(){return Object.keys(S.time).reduce((n,k)=>n+treeUnits(k),0)
 function syncGarden(redraw=true){const d=readGarden();if(!d)return false;const stamp=Number(d.updatedAt)||Date.now();if(stamp===gardenStamp)return false;const start=localDate(d.startDate);if(!Number.isFinite(+start))return false;
   const fresh=gardenStamp<0;gardenStamp=stamp;S.first=+start;S.time={};S.act={};S.hrs={};S.aw={};S.trees=[];if(fresh)S.own={};let id=0;
   for(const[k,value]of Object.entries(d.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const ms=Math.min(43200000,Math.max(0,Number(value)||0)),units=Math.min(24,Math.floor(ms/1800000));S.time[k]=ms/1000;if(!units)continue;for(let j=0;j<Math.ceil(units/2);j++)S.trees.push({k,nx:.5,ny:.7,t:S.sel,st:1,b:Date.now(),id:++id,half:j>=Math.floor(units/2)})}
-  idxT();const activeDays=Object.keys(S.time).filter(k=>treeUnits(k)>0).sort();let run=0,best=0,prev=-2;for(const k of activeDays){const n=Date.UTC(...k.split('-').map(Number).map((v,i)=>i===1?v-1:v))/864e5;run=n===prev+1?run+1:1;best=Math.max(best,run);prev=n;if(run%7===0)S.aw[k]=1}S.own={flower:best>=3?1:0,butterfly:best>=7?1:0};
+  idxT();const activeDays=Object.keys(S.time).filter(k=>secs(k)>0).sort();let run=0,best=0,prev=-2;for(const k of activeDays){const n=Date.UTC(...k.split('-').map(Number).map((v,i)=>i===1?v-1:v))/864e5;run=n===prev+1?run+1:1;best=Math.max(best,run);prev=n;if(run%7===0)S.aw[k]=1}S.own={flower:best>=3?1:0,butterfly:best>=7?1:0};
   foc.day=dIdx(TD);foc.month=mIdx(TD);if(redraw)ui();return true}
 let TK={};const idxT=()=>{TK={};S.trees.forEach(t=>(TK[t.k]=TK[t.k]||[]).push(t))};
-/* streak = days in a row with a planted tree */
-const planted=d=>!!TK[kk(d)],prevDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
-function streak(){let d=planted(TD)?TD:prevDay(TD),n=0;while(planted(d)){n++;d=prevDay(d)}return n}
+/* A streak day is any calendar date with active KOVA app time. */
+const activeDay=d=>secs(kk(d))>0,prevDay=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-1);
+function streak(){let d=activeDay(TD)?TD:prevDay(TD),n=0;while(activeDay(d)){n++;d=prevDay(d)}return n}
 const boost=t=>Math.min((t.st||1)-1,30)/30;
 let NOUI=false,PAUSED=false,toastT;
 function toast(t){if(NOUI)return;const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,2400)}
@@ -339,7 +341,7 @@ function dayPlot(c,i,gx,gy,items){const C=128,x=gx*C,y=gy*C,dt=dateOf(i),q=kk(dt
   plotShadow(c,x,y,C);
   blit(c,ground('d'+i+':'+Math.min(3,lv)+':'+q,C,(k,s)=>paint(k,s,i,(a,b)=>gl?clamp(gl+(hash((a/22|0)+(b/22|0)*77+i*5)-.5)*(gl<1?.7:0),0,1):0)),x,y,C);
   if(S.aw[q])items.push([y+20,()=>lake(c,x+C*.5,y+C*.2,C*.27,C*.09)]);
-  if(!count){items.push([y+C*.74,()=>log(c,x+C*.5,y+C*.74)]);const span=C-28,run=(T*.2+i*53)%span,tx=x+14+run,floor=y+hash(i)*(C-60)+40,ty=floor-Math.abs(Math.sin(run/17))*2.5,al=Math.max(.3,1-gl)*clamp(Math.min(run,span-run)/14,0,1);items.push([floor+8,()=>{oval(c,tx,floor+8,8,2,'rgba(60,40,10,'+(al*.18)+')');tumble(c,tx,ty,run/9,al)}]);if(activeMs>0)items.push([y+C*.74,()=>bush(c,x+C*.5,y+C*.74,tyOf(S.sel),i)]);else if(q===todayK)items.push([y+C*.74,()=>tree(c,x+C*.5,y+C*.74,tyOf(S.sel),1,1,i,0,0)])}
+  if(!count){items.push([y+C*.74,()=>log(c,x+C*.5,y+C*.74)]);const span=C-28,run=(T*.2+i*53)%span,tx=x+14+run,floor=y+hash(i)*(C-60)+40,ty=floor-Math.abs(Math.sin(run/17))*2.5,al=Math.max(.3,1-gl)*clamp(Math.min(run,span-run)/14,0,1);items.push([floor+8,()=>{oval(c,tx,floor+8,8,2,'rgba(60,40,10,'+(al*.18)+')');tumble(c,tx,ty,run/9,al)}]);if(activeMs>0)items.push([y+C*.74,()=>bush(c,x+C*.5,y+C*.74,tyOf(S.sel),i)]);}
   for(let j=0;j<count;j++){const bx=x+C*(.15+(j%4)*.233),by=y+C*(.43+Math.floor(j/4)*.24),half=j>=full;items.push([by,()=>tree(c,bx,by,tyOf(S.sel),half?2.5:3.5,half?2:3,i*13+j,0,1)])}
   if(gl>.3){if(S.own.flower)for(let j=0;j<Math.round(gl*16);j++){const fx=x+8+hash(i*3+j)*(C-16),fy=y+12+hash(i*11+j*5)*(C-22);items.push([fy,()=>flower(c,fx,fy,FL[j%5],j)])}
     if(S.own.butterfly)items.push([y+C+70,()=>bf(c,x+C*.5+Math.sin(T/35+i)*C*.3,y+C*.3+Math.cos(T/25+i)*C*.15,'#ff8fd0')])}
@@ -353,8 +355,7 @@ function monPlot(c,i,gx,gy,items,over){const C=MC*6,x=gx*C,y=gy*C,m=monOf(i),dn=
     if(S.aw[q])items.push([cy+4,()=>lake(c,cx+MC/2,cy+MC*.32,MC*.34,MC*.13)]);
     if(units)items.push([by,()=>tree(c,bx,by,tyOf(S.sel),Math.min(5,2+Math.floor(units/5)),3,d,0,0)]);
     else if(secs(q)>0)items.push([by,()=>bush(c,bx,by,tyOf(S.sel),d)]);
-    else if(+dt===+TD)items.push([by,()=>tree(c,bx,by,tyOf(S.sel),1,1,d,0,0)]);
-    else if(dt<=TD)items.push([by,()=>{if(hash(i*100+d)<.5)bare(c,bx,by,0,i*100+d,.55);else oval(c,bx,by-1,3.500,2,'#a07c58')}]);
+    else if(dt<=TD)items.push([by,()=>oval(c,bx,by-1,3.5,2,'#a07c58')]);
     if(S.own.flower&&gl>.3)for(let j=0;j<Math.round(gl*3);j++){const fx=cx+4+hash(d*3+j)*(MC-8),fy=cy+11+hash(d*7+j*5)*(MC-15);items.push([fy,()=>flower(c,fx,fy,FL[j%5],j)])}
     if(S.own.butterfly&&gl>.5&&d%5==0)items.push([cy+MC+60,()=>bf(c,cx+MC*.5+Math.sin(T/40+d)*MC*.3,cy+MC*.4+Math.cos(T/31+d)*MC*.2,'#ff8fd0')]);
     if(dt>TD)items.push([cy+MC-.5,()=>box(c,cx+1,cy+1,MC-2,MC-2,5,'#33502844')]);
@@ -446,9 +447,9 @@ function setMode(m){if(m==mode){flyAt=Date.now();zAnim=true;return}mode=m;
   else{foc.month=clamp(mIdx(dateOf(foc.day)),1,mIdx(TD));pour=false}
   gusts=[];sp=[];flyAt=Date.now();zAnim=true;ui();const h=home();cam.x=h.x;cam.y=h.y;cam.z=zFit()}
 function setFoc(i){foc[mode]=clamp(i,1,mode=='day'?NN():mIdx(TD));flyAt=Date.now();ui()}
-function info(){let t;if(mode=='day'){const d=dateOf(foc.day),q=kk(d),units=treeUnits(q),active=secs(q),minutes=Math.floor(active/60),duration=active>0&&minutes===0?'<1 min':minutes+' min',growth=units?treeLabel(units):active>0?'bush':+d===+TD?'starter plant':'no plant';
+function info(){let t;if(mode=='day'){const d=dateOf(foc.day),q=kk(d),units=treeUnits(q),active=secs(q),minutes=Math.floor(active/60),duration=active>0&&minutes===0?'<1 min':minutes+' min',growth=units?treeLabel(units):active>0?'bush':'barren soil';
     t=fmt(d)+(+d==+TD?' · Today':'')+(d>TD?' · Locked':' · '+duration+' active · '+growth)+(S.aw[q]?' · Pond':'')}
-  else{const m=monOf(foc.month),dn=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();let ad=0,units=0;for(let d=1;d<=dn;d++){const q=kk(new Date(m.getFullYear(),m.getMonth(),d));if(lvOf(q))ad++;units+=treeUnits(q)}t=ad+' active days · '+treeLabel(units)+' · Tap a day'}
+  else{const m=monOf(foc.month),dn=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();let ad=0,units=0;for(let d=1;d<=dn;d++){const q=kk(new Date(m.getFullYear(),m.getMonth(),d));if(secs(q)>0)ad++;units+=treeUnits(q)}t=ad+' active days · '+treeLabel(units)+' · Tap a day'}
   $('#inf').textContent=t}
 const lockTxt=t=>t.d>=30?Math.round(t.d/30)+'mo':t.d+'d';
 function ui(){idxT();const n=streak(),status=n?`${n} day${n==1?'':'s'} planting streak`:secs(todayK)>0&&treeUnits(todayK)===0?'Bush growing':'Start planting today';
@@ -466,8 +467,6 @@ $('#mv').onclick=()=>{pour=!pour;if(pour){if(mode!='day')setMode('day');foc.day=
 $('#pal').onclick=e=>{const b=e.target.closest('.pt');if(!b)return;const t=tyOf(b.dataset.t);if(dys()<t.d)toast(`${t.n} unlocks after ${lockTxt(t)} on the app. You’re at ${dys()}d.`);else{S.sel=t.id;save();ui()}};
 function plant(){toast('Your trees grow from active learning time in KOVA.');pour=false;ui()}
 /* The park reads its daily plot from KOVA; it never adds time by itself. */
-let messageActivityAt=0;const reportActivity=()=>{const now=Date.now();if(window.parent!==window&&now-messageActivityAt>800){messageActivityAt=now;window.parent.postMessage({type:'kova-park-activity'},location.origin)}};
-document.addEventListener('pointerdown',reportActivity,{passive:true});document.addEventListener('pointermove',reportActivity,{passive:true});document.addEventListener('keydown',reportActivity);document.addEventListener('wheel',reportActivity,{passive:true});
 window.addEventListener('storage',e=>{if(e.key===gardenKey)syncGarden()});document.addEventListener('visibilitychange',()=>syncGarden());
 setInterval(()=>{if(kk(new Date())!==todayK)return location.reload();syncGarden()},15000);window.KovaPark={refresh:syncGarden};
 /* ---------- music and ambience, made in the browser (set MUSIC_URL to use your own track) ---------- */
@@ -497,6 +496,8 @@ document.addEventListener('visibilitychange',()=>{if(AC||track)syncAudio()});
 /* ---------- pause ---------- */
 function setPause(p){PAUSED=p;$('#pm').classList.toggle('o',p);syncAudio();if(p)$('#res').focus()}
 $('#pause').onclick=()=>setPause(true);$('#res').onclick=()=>setPause(false);
+function returnHome(){if(window.parent!==window)window.parent.postMessage({type:'kova-park-home'},location.origin);else location.href='https://kovaschool.vercel.app'}
+$('#exit').innerHTML=ic('x');$('#exit').onclick=returnHome;$('#back').onclick=e=>{e.preventDefault();setPause(false);returnHome()};
 addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#ph').classList.contains('o'))$('#ph').classList.remove('o');else setPause(!PAUSED)}});
 /* ---------- photo of my forest ---------- */
 let pblob=null;const SITE='https://kovaschool.vercel.app',SHARE_MESSAGE='Check out my learning progress',SHARE_TEXT=SHARE_MESSAGE+' on '+SITE;
@@ -525,5 +526,6 @@ syncGarden(false);size();soundUI();ui();
 {const h=home();cam={x:W<700?RIVX:(h.x+EXR-CS())/2,y:h.y,z:clamp(W/330,1.15,2.8)};flyAt=Date.now()+5000}
 addEventListener('resize',()=>{size();zAnim=true;centre(false)});
 requestAnimationFrame(frame);
+if(window.parent!==window)window.parent.postMessage({type:'kova-park-ready'},location.origin);
 if(!S.trees.length)setTimeout(()=>toast('Your park grows from active learning time in KOVA.'),900);
 </script></body></html>

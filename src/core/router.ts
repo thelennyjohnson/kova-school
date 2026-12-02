@@ -1,5 +1,8 @@
 import { $, $$, I, toast } from './dom';
+import { pauseMusicForPark, resumeMusicAfterPark } from './music';
+import { flushGarden } from './garden';
 import { S, save, type Route } from './state';
+import { localizeRenderedUi } from '../i18n/page';
 
 export type Screen = () => string;
 export type Action = (el: HTMLElement) => void;
@@ -26,6 +29,8 @@ export const NAV: Array<[Route, string, string]> = [['menu', 'home', 'Menu'], ['
 const BARE: Route[] = ['welcome', 'onb', 'place', 'res', 'park'];
 
 export function go(r: Route, x?: number): void {
+  if (S.r !== 'park' && r === 'park') { flushGarden(); pauseMusicForPark(); }
+  else if (S.r === 'park' && r !== 'park') resumeMusicAfterPark();
   S.cfm = '';
   S.r = r;
   if (x !== undefined) S.li = x;
@@ -56,6 +61,7 @@ export function render(): void {
   const app = $('#app');
   const screen = screens.get(S.r);
   if (app) { app.removeAttribute('aria-busy'); app.innerHTML = screen ? screen() : pending(); }
+  localizeRenderedUi(document);
   window.scrollTo(0, 0);
   // Arrow-key navigation across the menu tiles (same behaviour as v4).
   $$('.tile').forEach((b) => {

@@ -42,6 +42,71 @@ const SLIM: string[] = ['onb', 'place', 'res'];
 const mount = (): HTMLElement | null => document.getElementById('pm');
 const isOpen = (): boolean => document.getElementById('pmd') !== null;
 
+const MUSIC_HINT_ID = 'music-start-hint';
+let musicHintTimer: number | undefined;
+let musicWasPlaying = false;
+
+function dismissMusicHint(): void {
+  if (musicHintTimer !== undefined) { window.clearTimeout(musicHintTimer); musicHintTimer = undefined; }
+  document.getElementById(MUSIC_HINT_ID)?.remove();
+}
+
+function musicHintDestination(): HTMLElement | null {
+  const openPlayer = document.querySelector<HTMLElement>('#pmd .pmg .pmo');
+  if (openPlayer?.getClientRects().length) return openPlayer;
+  const profileButton = mount()?.querySelector<HTMLElement>('.pmb');
+  return profileButton?.getClientRects().length ? profileButton : null;
+}
+
+function spotlightMusicTarget(target: HTMLElement | null): void {
+  if (!target?.isConnected || !target.getClientRects().length) return;
+  target.classList.add('music-control-target');
+  window.setTimeout(() => target.classList.remove('music-control-target'), 1800);
+}
+
+function flyMusicHint(button: HTMLButtonElement): void {
+  if (!button.isConnected) return;
+  if (document.activeElement === button) {
+    button.addEventListener('blur', () => { if (button.isConnected) flyMusicHint(button); }, { once: true });
+    return;
+  }
+  const start = button.getBoundingClientRect();
+  const target = musicHintDestination();
+  const end = target?.getBoundingClientRect();
+  const fromX = start.left + start.width / 2, fromY = start.top + start.height / 2;
+  const toX = end?.width ? end.left + end.width / 2 : window.innerWidth - 32;
+  const toY = end?.height ? end.top + end.height / 2 : 32;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (reduceMotion || typeof button.animate !== 'function') {
+    button.remove();
+    spotlightMusicTarget(target);
+    return;
+  }
+  const animation = button.animate([
+    { transform: 'translate(-50%, -50%) translate(0, 0) scale(1)', opacity: 1 },
+    { transform: `translate(-50%, -50%) translate(${toX - fromX}px, ${toY - fromY}px) scale(.08) rotate(150deg)`, opacity: 0 },
+  ], { duration: 760, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  animation.onfinish = () => { button.remove(); if (isPlaying()) spotlightMusicTarget(target); };
+  animation.oncancel = () => button.remove();
+}
+
+function showMusicHint(): void {
+  dismissMusicHint();
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = MUSIC_HINT_ID;
+  button.className = 'music-start-hint';
+  button.dataset.a = 'music-hint-mute';
+  button.setAttribute('aria-label', 'Mute background music');
+  button.title = 'Mute background music';
+  button.innerHTML = I('music', 'sm');
+  document.body.append(button);
+  musicHintTimer = window.setTimeout(() => {
+    musicHintTimer = undefined;
+    flyMusicHint(button);
+  }, 6000);
+}
+
 function buttonHtml(open: boolean): string {
   return `<button class="pmb" data-a="pm-toggle" aria-haspopup="true" aria-expanded="${open}" aria-controls="pmd" aria-label="Profile and settings. ${esc(xpText(S.xp))}"><span class="pma">${avatarSvg(S.prof.av || 1)}</span><span class="pmx" id="pm-xp-b">${esc(xpText(S.xp))}</span>${I('chev', 'sm')}</button>`;
 }
@@ -135,6 +200,13 @@ defineAction('pm-logout', () => {
   close(false);
   confirmLeave(LOGOUT_COPY, () => { if (isPlaying()) silence(); go('welcome'); });
 });
+defineAction('music-hint-mute', (el) => {
+  dismissMusicHint();
+  silence();
+  const profileButton = mount()?.querySelector<HTMLElement>('.pmb');
+  if (profileButton?.getClientRects().length) profileButton.focus({ preventScroll: true });
+  else el.blur();
+});
 
 /** Call once from main.ts after the DOM exists. */
 export function mountProfile(): void {
@@ -145,6 +217,14 @@ export function mountProfile(): void {
     if (isOpen() && mount()?.closest('[hidden]')) close(false);
     render();
   });
-  onMusic(() => { const g = document.querySelector('#pmd .pmos'); if (g && !g.contains(document.activeElement)) g.innerHTML = trackRows(); });
+  musicWasPlaying = isPlaying();
+  onMusic(() => {
+    const playing = isPlaying();
+    const g = document.querySelector('#pmd .pmos');
+    if (g && !g.contains(document.activeElement)) g.innerHTML = trackRows();
+    if (playing && !musicWasPlaying) showMusicHint();
+    else if (!playing) dismissMusicHint();
+    musicWasPlaying = playing;
+  });
   render();
 }

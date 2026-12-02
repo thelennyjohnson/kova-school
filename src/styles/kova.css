@@ -185,8 +185,11 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 .lang-scrim{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:12px;background:rgba(13,24,18,.58);backdrop-filter:blur(5px);animation:pop .16s}.lang-dialog{width:min(420px,100%);max-height:min(88dvh,580px);overflow:auto;padding:14px;border:2px solid var(--line);border-radius:22px;background:var(--surf);color:var(--ink);box-shadow:0 24px 90px rgba(0,0,0,.28);display:grid;gap:8px}.lang-head{position:relative;display:flex;align-items:center;justify-content:center;gap:12px}.lang-head h2{font-size:20px;text-align:center}.lang-head .ib{position:absolute;right:0}.lang-list{display:grid;grid-template-columns:1fr;align-content:start;gap:4px;max-height:62dvh;overflow-y:auto}.lang-option{position:relative;min-width:0;min-height:38px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 12px;border:2px solid var(--line);border-radius:var(--r1);background:var(--surf);color:var(--ink);text-align:center}.lang-option:not(:disabled){cursor:pointer}.lang-option:not(:disabled):hover,.lang-option.is-selected{border-color:var(--g);background:var(--gl)}.lang-option.is-disabled{opacity:.55;background:var(--soft);cursor:not-allowed}.lang-name{grid-column:2;font-size:15px;font-weight:900;white-space:nowrap}.lang-flag{grid-column:3;justify-self:end;width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px #0002}.lang-group{padding:3px 0}.lang-group .tag{background:var(--gl);color:var(--gd)}
 
 .garden-quick{cursor:pointer;white-space:nowrap}.garden-quick:hover,.garden-streak:hover{border-color:var(--g)}.garden-flash .asset-icon{animation:garden-flash .8s ease-in-out 2}@keyframes garden-flash{50%{opacity:.12;transform:scale(.72)}}.pmt-button{width:100%;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.pmt-button:hover{background:var(--gl)}.pmi.tree{background:var(--gl);color:var(--g)}
-@media(max-width:900px){.garden-quick{padding:6px}.garden-quick span{display:none}}
-body.park-open{overflow:hidden}body.park-open #app{position:fixed;inset:0;z-index:100;display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0;overflow:hidden}body.park-open .park-frame{display:block;width:100%;height:100dvh;border:0}body.park-open .aif{display:none!important}
+@media(max-width:900px){.garden-quick{padding:6px}.garden-quick span{display:inline}}
+body.park-open{overflow:hidden}body.park-open #app{position:fixed;inset:0;z-index:100;display:block;width:100%;max-width:none;height:100dvh;margin:0;padding:0;overflow:hidden}body.park-open .park-shell{position:relative;width:100%;height:100dvh;overflow:hidden;background:#eaf6e5}body.park-open .park-frame{position:absolute;inset:0;display:block;width:100%;height:100dvh;border:0}body.park-open .aif{display:none!important}
+.park-loading{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;background:linear-gradient(155deg,#e6f6dc,#f7fff4);color:#174627;text-align:center;font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;transition:opacity .25s,visibility .25s}.park-loading-logo{width:68px;height:68px;object-fit:contain}.park-loading-spinner{width:34px;height:34px;border:4px solid #178a4333;border-top-color:#178a43;border-radius:50%;animation:park-spin .8s linear infinite}.park-loading strong{font-size:20px;font-weight:900}.park-loading p{font-size:14px;color:#477357}.park-shell.ready .park-loading{opacity:0;visibility:hidden;pointer-events:none}.park-loading-close{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border:2px solid #bfd8c4;border-radius:50%;background:#fff;color:#174627;display:grid;place-items:center}.park-loading-close:hover{background:#e7f4e7}@keyframes park-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.park-loading-spinner{animation:none}}
+.garden-growth-message{position:fixed;z-index:1100;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px);padding:10px 16px;border:2px solid #b8dfc4;border-radius:999px;background:#f1fff4;color:#174627;box-shadow:0 6px 24px rgba(18,70,39,.2);font:900 15px/1.2 Nunito,"Trebuchet MS",system-ui,sans-serif;text-align:center;pointer-events:none;animation:garden-growth-float 1s ease-out forwards}@keyframes garden-growth-float{0%{opacity:0;transform:translate(-50%,12px)}15%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-42px)}}
 
 
 /* YouTube loading state: reserve the full player footprint and reveal it only after the iframe loads. */
@@ -201,11 +204,15 @@ body.park-open{overflow:hidden}body.park-open #app{position:fixed;inset:0;z-inde
 @media(prefers-reduced-motion:reduce){.yt-skeleton{animation:none;background:#153522}.yt-spinner{animation:none;border-top-color:#bfe5cd}.yt-player{transition:none}}
 
 
-/* Timed hint prompt on placement questions. */
-.pl-question-box{position:relative;width:100%;padding-right:44px}
-.pl-question-box h2{padding-right:4px}
-.pl-question-box .placement-hint{position:absolute;top:0;right:0;z-index:1}
-.pl-hint-box{width:100%;line-height:1.45}
+/* Timed hint prompt on lesson quizzes. */
 
 .q-head{position:relative;display:grid;gap:var(--s3);padding-right:44px}
 .q-head .qhint{position:absolute;top:0;right:0;z-index:1}
+
+/* Short-lived music hint: mute now, then point toward the profile music controls. */
+.music-start-hint{position:fixed;left:calc(100vw - 44px);top:50%;z-index:45;width:56px;height:56px;padding:0;display:grid;place-items:center;border:2px solid var(--gd);border-radius:50%;background:var(--g);color:var(--onG);box-shadow:0 8px 24px rgba(15,60,30,.28);transform:translate(-50%,-50%);animation:music-hint-pop .18s ease-out both}
+.music-start-hint:hover{background:var(--gd);transform:translate(-50%,-50%) scale(1.05)}.music-start-hint:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.music-start-hint .i{width:24px;height:24px}
+@keyframes music-hint-pop{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#pm .music-control-target{outline:3px solid var(--g);outline-offset:3px;box-shadow:0 0 0 6px var(--gl)}
+#pm .pmb.music-control-target::after{content:"Music controls";position:absolute;right:0;top:calc(100% + 8px);z-index:45;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink);box-shadow:var(--sh);font-size:12px;font-weight:900}
+@media(prefers-reduced-motion:reduce){.music-start-hint{animation:none}}

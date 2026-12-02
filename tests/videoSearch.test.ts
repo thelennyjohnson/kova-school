@@ -14,7 +14,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('locale-aware YouTube search', () => {
   it('adds the selected language to each module query', () => {
-    expect(genericQuery({ conceptId: 'm-fractions', topic: 'Understanding fractions', locale: 'ha' })).toContain('in Hausa');
+    expect(genericQuery({ conceptId: 'm-fractions', topic: 'Understanding fractions', locale: 'ha' })).toBe('Understanding fractions Mathematics in Hausa');
     expect(genericQuery({ conceptId: 'm-fractions', topic: 'Understanding fractions', locale: 'yo' })).toContain('in Yoruba');
     expect(genericQuery({ conceptId: 'm-fractions', topic: 'Understanding fractions', locale: 'ar' })).toContain('in Arabic');
   });
@@ -34,7 +34,19 @@ describe('locale-aware YouTube search', () => {
     expect(requested).toContain('relevanceLanguage=ig');
     expect(decodeURIComponent(requested)).toContain('in Igbo');
     expect(found[0]?.id).toBe('dQw4w9WgXcQ');
-    expect(st.data.get('kova.vcache.v1')).toContain('ig:m-fractions');
+    expect(st.data.get('kova.vcache.v2')).toContain('ig:m-fractions');
+  });
+
+  it('omits the relevance-language filter for Hausa while keeping the Hausa query phrase', async () => {
+    let requested = '';
+    const fetcher = vi.fn(async (url: string | URL | Request) => {
+      requested = String(url);
+      return new Response(JSON.stringify({ items: [] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    await resolveVideos({ conceptId: 'm-fractions', topic: 'Understanding fractions', locale: 'ha' }, { key: '12345678901', fetch: fetcher, store: null });
+    expect(requested).not.toContain('relevanceLanguage=');
+    expect(decodeURIComponent(requested)).toContain('q=Understanding fractions Mathematics in Hausa');
+    expect(decodeURIComponent(requested)).not.toContain('students');
   });
 
   it('uses the YouTube language code required for Simplified Chinese', async () => {

@@ -19,9 +19,9 @@ describe('planting garden activity', () => {
     expect(halfTreeUnits(DAILY_CAP_MS * 2)).toBe(24);
   });
 
-  it('stops counting after 30 minutes without input or while hidden', () => {
+  it('stops counting after 15 minutes without input or while hidden', () => {
     const lastInput = 1_000;
-    expect(activeUntil(lastInput + HALF_TREE_MS + 5_000, lastInput, true)).toBe(lastInput + HALF_TREE_MS);
+    expect(activeUntil(lastInput + 20 * 60_000, lastInput, true)).toBe(lastInput + 15 * 60_000);
     expect(activeUntil(lastInput + 5_000, lastInput, false)).toBe(lastInput);
   });
 
@@ -37,16 +37,15 @@ describe('planting garden activity', () => {
     expect(days['2026-11-30']).toBe(DAILY_CAP_MS);
   });
 
-  it('requires a half tree to qualify for a planting-streak day', () => {
-    const days = { '2026-11-28': HALF_TREE_MS, '2026-11-29': HALF_TREE_MS, '2026-11-30': HALF_TREE_MS - 1 };
-    expect(plantingStreak(days, '2026-11-30')).toBe(2);
-    expect(longestPlantingStreak(days)).toBe(2);
+  it('counts any active calendar day, including a bush day, toward the streak', () => {
+    const days = { '2026-11-28': 5 * 60_000, '2026-11-29': 10 * 60_000, '2026-11-30': 1 };
+    expect(plantingStreak(days, '2026-11-30')).toBe(3);
+    expect(longestPlantingStreak(days)).toBe(3);
   });
 
-  it('labels sub-30-minute activity as a growing bush, not a planting streak', () => {
-    expect(plantingStreakText(0, 0)).toBe('Start planting today');
-    expect(plantingStreakText(0, 15 * 60_000)).toBe('Bush growing');
-    expect(plantingStreakText(1, HALF_TREE_MS)).toBe('1 day planting streak');
+  it('uses the fixed Tree planting label when there is no streak', () => {
+    expect(plantingStreakText(0)).toBe('Tree planting');
+    expect(plantingStreakText(1)).toBe('1 day planting streak');
   });
 
   it('rejects malformed or unsupported garden data', () => {

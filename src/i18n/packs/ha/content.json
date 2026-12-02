@@ -1,0 +1,4315 @@
+{
+ "meta": {
+  "lang": "ha",
+  "status": "draft",
+  "generatedBy": "Claude (AI draft, not reviewed)",
+  "date": "2026-11-30",
+  "reviewer": null
+ },
+ "curriculum": {
+  "modules": {
+   "eng-1": "Sassan magana (Parts of speech)",
+   "eng-2": "Tenses (lokutan aikatau)",
+   "eng-3": "Alamomin rubutu",
+   "eng-4": "Kalmomi (Vocabulary)",
+   "eng-5": "Fahimtar karatu",
+   "eng-6": "Tsarin jumla",
+   "mth-1": "Fahimtar lambobi",
+   "mth-2": "Kaso (Fractions)",
+   "mth-3": "Decimals",
+   "mth-4": "Kashi cikin ɗari (Percentages)",
+   "mth-5": "Rabo (Ratios)",
+   "mth-6": "Tushen aljabara",
+   "phy-1": "Aunawa da raka'a",
+   "phy-2": "Gudu da motsi",
+   "phy-3": "Ƙarfi (Forces)",
+   "phy-4": "Aiki, kuzari da ƙarfin aiki",
+   "phy-5": "Zafi da yanayin zafi",
+   "phy-6": "Tushen wutar lantarki"
+  },
+  "tracks": {
+   "English": {
+    "title": "Muhimman abubuwan Turanci",
+    "blurb": "Ƙarfafa Turancinka daga nouns da verbs zuwa fahimtar karatu, taƙaitawa da makala. Babi ɗaya a lokaci: har darussa 10 gajeru, suna ƙarewa da jarrabawar tambayoyi 5. Ka ci da 4/5 don ci gaba."
+   },
+   "Mathematics": {
+    "title": "Tushen Lissafi",
+    "blurb": "Gina daga ƙimar wuri zuwa aljabara, geometry da calculus. KOVA tana gano inda ka ke, sannan ta ba ka babi ɗaya a lokaci: har darussa 10 gajeru, kusan mako ɗaya a minti 30 a rana, suna ƙarewa da jarrabawar tambayoyi 5. Ka ci da 4/5 don ci gaba."
+   },
+   "Physics": {
+    "title": "Tushen Kimiyyar Lissafi",
+    "blurb": "Fahimci kimiyyar lissafi da ke kewaye da kai, daga raka'a da motsi zuwa ƙarfi, kuzari da wutar lantarki. KOVA kuma tana saka lissafin da kake buƙata tukuna. Babi ɗaya a lokaci: har darussa 10 gajeru, suna ƙarewa da jarrabawar tambayoyi 5. Ka ci da 4/5 don ci gaba."
+   }
+  }
+ },
+ "concepts": {
+  "a-diff": {
+   "name": "Bambantawa (calculus 1)",
+   "idea": "Abin da aka samo ta bambantawa (derivative) yana ba da gangare (gradient) na lanƙwasa: derivative na axⁿ shi ne a·n·xⁿ⁻¹.",
+   "example": "d/dx (3x²) = 6x.",
+   "h": "1hp1qb1"
+  },
+  "a-expand": {
+   "name": "Faɗaɗawa da raba zuwa abubuwa (expanding da factorising)",
+   "idea": "Faɗaɗawa yana ninka abubuwan da ke cikin baka; raba zuwa abubuwa yana mayar da su cikin baka.",
+   "example": "3(x + 4) = 3x + 12, kuma x² + 5x + 6 = (x + 2)(x + 3).",
+   "h": "1ox5sti"
+  },
+  "a-expr": {
+   "name": "Maganganun aljabara (algebraic expressions)",
+   "idea": "Haruffa suna wakiltar lambobin da ba a sani ba; haɗa abubuwa iri ɗaya (like terms) ka maye gurbin ƙima.",
+   "example": "Idan x = 3 to 2x + 5 = 11. Kuma 3a + 2a = 5a.",
+   "h": "lo5pm5"
+  },
+  "a-graphs": {
+   "name": "Zane-zanen layi madaidaici",
+   "idea": "y = mx + c: m shi ne gangare, c kuma shi ne inda layin ya haɗu da gindin y (y-axis).",
+   "example": "Ta (0, 1) da (2, 5): gangare = 4 ÷ 2 = 2, don haka y = 2x + 1.",
+   "h": "7qgrdj"
+  },
+  "a-ineq": {
+   "name": "Rashin daidaito (inequalities)",
+   "idea": "Warware shi kamar ma'auni, amma juya alamar idan ka ninka ko raba da lamba mara kyau (negative).",
+   "example": "2x + 1 > 7 → x > 3.",
+   "h": "1xq68bx"
+  },
+  "a-int": {
+   "name": "Haɗawa (integration, calculus 2)",
+   "idea": "Haɗawa yana warware bambantawa: ∫ axⁿ dx = a·xⁿ⁺¹ ÷ (n+1) + c.",
+   "example": "∫ 6x dx = 3x² + c.",
+   "h": "z26vys"
+  },
+  "a-lineq": {
+   "name": "Ma'aunai madaidaita (linear equations)",
+   "idea": "Yi abu ɗaya a ɓangarorin biyu don samun abin da ba a sani ba shi kaɗai.",
+   "example": "3x + 4 = 19 → 3x = 15 → x = 5.",
+   "h": "1iqbyyn"
+  },
+  "a-log": {
+   "name": "Logarithms da dokokin index",
+   "idea": "Logarithm shi ne ƙarfi (power): log₁₀ 1000 = 3 domin 10³ = 1000.",
+   "example": "a^m × a^n = a^(m+n), don haka 2³ × 2⁴ = 2⁷ = 128.",
+   "h": "1fxx656"
+  },
+  "a-quad": {
+   "name": "Ma'aunai quadratic",
+   "idea": "Raba zuwa abubuwa (ko ka yi amfani da dabara) ka saita kowace baka zuwa sifili.",
+   "example": "x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 ko 3.",
+   "h": "10jt42n"
+  },
+  "a-seq": {
+   "name": "Jerin lambobi (sequences)",
+   "idea": "Jerin lambobi yana bin doka; dabarar nth term tana ba da kowace lamba.",
+   "example": "3, 7, 11, 15 yana da nth term 4n − 1.",
+   "h": "g08gpl"
+  },
+  "a-simul": {
+   "name": "Ma'aunai na lokaci ɗaya (simultaneous equations)",
+   "idea": "Abubuwa biyu da ba a sani ba suna buƙatar ma'auni biyu; kawar da ɗaya ta hanyar ƙari ko ragi.",
+   "example": "x + y = 10 da x − y = 2 idan aka haɗa suna ba 2x = 12, don haka x = 6, y = 4.",
+   "h": "l9vaqv"
+  },
+  "e-adj": {
+   "name": "Adjectives da adverbs",
+   "idea": "Adjective yana siffanta suna (noun); adverb yana siffanta aikatau (verb), adjective ko wani adverb.",
+   "example": "\"A quick runner runs quickly\": quick adjective ne, quickly kuma adverb ne.",
+   "h": "1i6kx0u"
+  },
+  "e-agree": {
+   "name": "Subject-verb agreement (daidaiton jigo da aikatau)",
+   "idea": "Jigo guda yana ɗaukar aikatau guda; jigo da yawa yana ɗaukar aikatau da yawa.",
+   "example": "The boy runs. The boys run.",
+   "h": "wawmyk"
+  },
+  "e-compr": {
+   "name": "Fahimtar karatu (reading comprehension)",
+   "idea": "Nemo babban ra'ayi, sannan ka yi amfani da cikakkun bayanai da mahallin don amsa tambayoyi.",
+   "example": "Karanta tambayar tukuna, sannan ka nemo kalmomin da ke amsa ta.",
+   "h": "15zev55"
+  },
+  "e-essay": {
+   "name": "Rubutun makala da wasiƙa",
+   "idea": "Tsara gabatarwa, sakin layi na jiki da kammalawa; daidaita tsari da nau'in rubutun.",
+   "example": "Wasiƙar hukuma tana da adireshi, kwanan wata, gaisuwa, jiki da rufewa.",
+   "h": "10x37nq"
+  },
+  "e-figs": {
+   "name": "Figures of speech da idioms (salon magana)",
+   "idea": "Figures of speech suna amfani da kalmomi ta hanya ta musamman: simile, metaphor, personification.",
+   "example": "\"Her smile was the sun\" metaphor ne.",
+   "h": "19l47j"
+  },
+  "e-nouns": {
+   "name": "Nouns da pronouns (suna da wakilin suna)",
+   "idea": "Noun yana sunan mutum, wuri ko abu; pronoun yana maye gurbinsa.",
+   "example": "\"Ada loves her books\": Ada da books nouns ne, her kuma pronoun ne.",
+   "h": "62469v"
+  },
+  "e-oral": {
+   "name": "Sautuka, matsa murya da Oral English",
+   "idea": "Kalmomi sun ƙunshi sautuka; matsa murya (stress) da jituwa (rhyme) sun dogara da sauti, ba rubutu ba.",
+   "example": "Cat da hat suna da jituwa; \"record\" ana matsa muryarsa dabam a matsayin noun da kuma verb.",
+   "h": "yyqk9t"
+  },
+  "e-prep": {
+   "name": "Prepositions da conjunctions",
+   "idea": "Preposition yana nuna wuri ko lokaci; conjunction yana haɗa kalmomi da jumloli.",
+   "example": "She sat on the chair because she was tired.",
+   "h": "ggxvu9"
+  },
+  "e-punct": {
+   "name": "Alamomin rubutu (punctuation)",
+   "idea": "Full stop yana kawo ƙarshen jumla, comma yana raba sassa, apostrophe yana nuna mallaka ko haruffan da aka bari.",
+   "example": "Ada's book (mallaka); don't = do not.",
+   "h": "11u4mii"
+  },
+  "e-sentence": {
+   "name": "Jumloli da clauses",
+   "idea": "Jumla tana da jigo da aikatau; clause rukunin kalmomi ne mai jigonsa da aikatau nasa.",
+   "example": "\"When it rained, we stayed inside\" yana da dependent clause da main clause.",
+   "h": "9todil"
+  },
+  "e-spell": {
+   "name": "Rubutun kalmomi da siffofinsu",
+   "idea": "Yawancin jam'i suna ƙara s ko es; wasu suna canzawa (child, children). Koyi tsarin da aka fi sani.",
+   "example": "One box, two boxes. One church, two churches.",
+   "h": "1oggw6f"
+  },
+  "e-summary": {
+   "name": "Rubuta taƙaitawa (summary writing)",
+   "idea": "Taƙaitawa tana riƙe manyan abubuwa kawai da kalmominka.",
+   "example": "Cire misalai da maimaitattun ra'ayoyi; riƙe muhimman bayanai.",
+   "h": "7plk2b"
+  },
+  "e-verbs": {
+   "name": "Verbs da tenses (aikatau da lokaci)",
+   "idea": "Verb yana nuna aiki ko hali, kuma tense ɗinsa yana nuna lokaci.",
+   "example": "She walks (present), walked (past), will walk (future).",
+   "h": "noa7sm"
+  },
+  "e-vocab": {
+   "name": "Vocabulary: synonyms da antonyms",
+   "idea": "Synonyms suna da ma'ana kusan iri ɗaya; antonyms suna da ma'ana akasin haka.",
+   "example": "Big da large synonyms ne; big da small antonyms ne.",
+   "h": "48s7bz"
+  },
+  "g-angles": {
+   "name": "Kusurwoyi da layuka",
+   "idea": "Kusurwoyi a kan layi madaidaici suna haɗuwa su zama 180°, kewaye da wuri 360°, a cikin alwatika 180°.",
+   "example": "Alwatika mai kusurwoyi 50° da 60° yana da kusurwa ta uku ta 180 − 110 = 70°.",
+   "h": "pbckco"
+  },
+  "g-area": {
+   "name": "Kewaye da faɗin fili (perimeter da area)",
+   "idea": "Perimeter shi ne tazarar da ke kewaye da siffa; area shi ne fuskar da ke cikinta.",
+   "example": "Murabba'i mai tsawo 6 m da 4 m yana da perimeter 20 m da area 24 m².",
+   "h": "1yzeq3l"
+  },
+  "g-circle": {
+   "name": "Da'ira: circumference da area",
+   "idea": "Circumference = 2πr kuma area = πr².",
+   "example": "Radius 7 da π = 22/7: circumference = 44, area = 154.",
+   "h": "1kl56ns"
+  },
+  "g-circthm": {
+   "name": "Circle theorems (ka'idojin da'ira)",
+   "idea": "Kusurwar da ke tsakiya ta ninka kusurwar da ke gefe sau biyu a kan baka ɗaya.",
+   "example": "Kusurwa ta 40° a gefe tana nufin 80° a tsakiya.",
+   "h": "kzp88p"
+  },
+  "g-pyth": {
+   "name": "Ka'idar Pythagoras",
+   "idea": "A cikin alwatika mai kusurwar dama (right-angled), a² + b² = c² inda c shi ne gefe mafi tsawo.",
+   "example": "Gefuna 3 da 4: c² = 9 + 16 = 25, don haka c = 5.",
+   "h": "czzc24"
+  },
+  "g-trig": {
+   "name": "Trigonometric ratios",
+   "idea": "A cikin alwatika mai kusurwar dama: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
+   "example": "A cikin alwatika na 3-4-5, sin na kusurwar da ke gaban 3 shi ne 3/5.",
+   "h": "e5j2xt"
+  },
+  "g-vol": {
+   "name": "Girma da fuskokin jiki (volume da surface area)",
+   "idea": "Volume shi ne sararin da ke cikin jiki mai ƙarfi; surface area shi ne fuskokinsa gaba ɗaya.",
+   "example": "Cuboid na 3 × 4 × 5 yana da volume 60.",
+   "h": "1rvzp3x"
+  },
+  "m-addsub": {
+   "name": "Ƙarawa da ragewa",
+   "idea": "Daidaita ƙimar wuri, sannan ka ƙara ko ka rage ginshiƙi bayan ginshiƙi, kana ɗaukar ko aron lamba idan ya zama dole.",
+   "example": "345 + 278: raka'a 5+8=13 (rubuta 3, ɗauki 1), goma 4+7+1=12 (rubuta 2, ɗauki 1), ɗari 3+2+1=6, don haka 623.",
+   "h": "1j9vijj"
+  },
+  "m-decimals": {
+   "name": "Decimals (lambobi masu digo)",
+   "idea": "Decimals suna faɗaɗa ƙimar wuri zuwa dama da digo: ɓangarori na goma (tenths), na ɗari (hundredths), na dubu (thousandths).",
+   "example": "0.4 ya fi 0.31 girma domin 4 tenths ya fi 3 tenths.",
+   "h": "1mn5ebh"
+  },
+  "m-factors": {
+   "name": "Factors, multiples da primes",
+   "idea": "Factors suna raba lamba daidai; multiples su ne teburin ninkinta; prime tana da factors biyu kawai.",
+   "example": "Factors na 12: 1, 2, 3, 4, 6, 12. Multiples na farko na 4 su ne 4, 8, 12, 16.",
+   "h": "1rb8y5b"
+  },
+  "m-fracops": {
+   "name": "Lissafin kaso (fraction operations)",
+   "idea": "Ƙara ko rage kaso bayan ka ba su denominator iri ɗaya; ninka sama da ƙasa.",
+   "example": "1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+   "h": "6vr34h"
+  },
+  "m-fractions": {
+   "name": "Fahimtar kaso (fractions)",
+   "idea": "Kaso rabo ne daidai-da-daidai na abu gaba ɗaya; equivalent fractions suna nuna adadi ɗaya.",
+   "example": "2/3 = 4/6 domin an ninka sama da ƙasa duka da 2.",
+   "h": "1xkc0oh"
+  },
+  "m-indices": {
+   "name": "Ƙarfi da tushe (powers and roots)",
+   "idea": "Power ninkin lamba ne akai-akai; tushe (root) yana warware power.",
+   "example": "2^4 = 2×2×2×2 = 16, kuma tushen murabba'i na 49 shi ne 7.",
+   "h": "4p9hgf"
+  },
+  "m-integers": {
+   "name": "Lambobi marasa kyau (negative numbers)",
+   "idea": "Lambobin da ke ƙasa da sifili suna hagu a kan layin lamba; ragewa da negative yana ƙarawa.",
+   "example": "5 − (−3) = 5 + 3 = 8.",
+   "h": "1uhkz2o"
+  },
+  "m-multdiv": {
+   "name": "Ninkawa da rabawa",
+   "idea": "Ninkawa ƙari ne maimaitacce, rabawa kuma raba daidai-da-daidai ne; suna warware juna.",
+   "example": "12 × 7 = 84, don haka 84 ÷ 7 = 12 da 84 ÷ 12 = 7.",
+   "h": "q0cxf6"
+  },
+  "m-number": {
+   "name": "Ƙimar wuri da kusantawa (place value and rounding)",
+   "idea": "Wurin lamba yana nuna ƙimarta: a cikin 4,305 lamba 3 tana wakiltar 300.",
+   "example": "Kusanta 7,892 zuwa 100 mafi kusa: lambar goma 9 ta kai 5 ko fiye, don haka ƙara sama zuwa 7,900.",
+   "h": "1w3l5le"
+  },
+  "m-order": {
+   "name": "Tsarin ayyukan lissafi (order of operations)",
+   "idea": "Baka da farko, sannan powers, sannan ninkawa da rabawa, sannan ƙarawa da ragewa (BODMAS).",
+   "example": "2 + 3 × 4 = 2 + 12 = 14, ba 20 ba.",
+   "h": "1tgjka9"
+  },
+  "m-percent": {
+   "name": "Kashi cikin ɗari (percentages)",
+   "idea": "Kashi cikin ɗari kaso ne daga 100.",
+   "example": "10% na 170 = 170 ÷ 10 = 17.",
+   "h": "14bpwlt"
+  },
+  "m-ratio": {
+   "name": "Rabo da daidaito (ratio and proportion)",
+   "idea": "Rabo (ratio) yana kwatanta adadi; raba ta hanyar ƙara sassan tukuna.",
+   "example": "Raba 40 a rabon 3:5: 40 ÷ 8 = 5 a kowane sashe, don haka 15 da 25.",
+   "h": "m2otgu"
+  },
+  "p-atomic": {
+   "name": "Atoms da radioactivity",
+   "idea": "Atoms suna da tsakiya (nucleus) na protons da neutrons; tsakiyar da ba ta da ƙarfi tana fitar da radiation tana lalacewa.",
+   "example": "Bayan half-life ɗaya, rabin samfurin radioactive ya rage.",
+   "h": "1qith22"
+  },
+  "p-circuits": {
+   "name": "Wutar lantarki, voltage da dokar Ohm",
+   "idea": "V = IR: voltage yana daidai da current ninka resistance.",
+   "example": "12 V a kan 4 Ω yana ba da current na 3 A.",
+   "h": "1hl5msq"
+  },
+  "p-elec1": {
+   "name": "Wutar lantarki a tsaye da charge",
+   "idea": "Charges iri ɗaya suna korar juna, na akasin haka suna jan juna; ana auna charge da coulombs.",
+   "example": "Sanda da aka goge yana jan ƙananan guntun takarda.",
+   "h": "uzmrx5"
+  },
+  "p-epower": {
+   "name": "Kuzarin lantarki da ƙarfin aiki (power)",
+   "idea": "Power P = IV; energy = power × lokaci.",
+   "example": "Na'urar dumama ta 2,000 W da aka yi amfani da ita na awa 3 tana amfani da 6 kWh.",
+   "h": "1mq5hiq"
+  },
+  "p-forces": {
+   "name": "Ƙarfi da dokokin Newton",
+   "idea": "Resultant force = mass × acceleration (F = ma).",
+   "example": "Mass na 5 kg da ke ƙaruwa da 3 m/s² yana buƙatar ƙarfi na 15 N.",
+   "h": "zcq33m"
+  },
+  "p-gas": {
+   "name": "Dokokin gas",
+   "idea": "A yanayin zafi mai tsayayye, P × V ba ya canzawa (Boyle). Yi amfani da kelvin don yanayin zafi.",
+   "example": "2 atm a 6 L da aka matse zuwa 3 L ya zama 4 atm.",
+   "h": "1ebi466"
+  },
+  "p-heat": {
+   "name": "Zafi da yanayin zafi",
+   "idea": "Heat kuzari ne; temperature yana auna yadda abu ke da zafi. Q = mcΔT.",
+   "example": "Ruwa 2 kg (c = 4,200 J/kg°C) da aka ɗumama da 10 °C yana buƙatar 84,000 J.",
+   "h": "jlkvu"
+  },
+  "p-light": {
+   "name": "Haske: reflection da refraction",
+   "idea": "Kusurwar shigowa tana daidai da kusurwar komawa; haske yana karkata zuwa normal idan ya shiga abu mai yawa.",
+   "example": "Hasken da ya bugi madubi a 30° zuwa normal yana komawa a 30°.",
+   "h": "neyu3t"
+  },
+  "p-magnet": {
+   "name": "Maganaɗisu da induction",
+   "idea": "Poles iri ɗaya suna korar juna; motsa maganaɗisu kusa da coil yana haifar da current.",
+   "example": "Sandar maganaɗisu da aka tura cikin coil tana sa allurar mita ta motsa.",
+   "h": "1qb4k70"
+  },
+  "p-motion": {
+   "name": "Gudu, velocity da acceleration",
+   "idea": "Speed = tazara ÷ lokaci; acceleration shi ne canjin velocity a kowane daƙiƙa.",
+   "example": "120 m a cikin 10 s gudu ne na 12 m/s.",
+   "h": "1fnpv8"
+  },
+  "p-pressure": {
+   "name": "Matsi da yawa (pressure da density)",
+   "idea": "Pressure = ƙarfi ÷ fili; density = mass ÷ volume.",
+   "example": "100 N a kan 0.5 m² yana ba da pressure na 200 N/m² (200 Pa).",
+   "h": "2tdzw0"
+  },
+  "p-uam": {
+   "name": "Ma'aunan motsi",
+   "idea": "Ga acceleration mai tsayayye: v = u + at da s = ut + ½at².",
+   "example": "Daga hutu (u = 0) da a = 2 m/s² na 5 s: v = 10 m/s.",
+   "h": "fwfg01"
+  },
+  "p-units": {
+   "name": "Adadi da raka'a",
+   "idea": "Kowane aunawa lamba ce da raka'a; raka'o'in SI su ne mita, kilogram da daƙiƙa.",
+   "example": "2.5 km = 2,500 m domin 1 km = 1,000 m.",
+   "h": "15vrrkt"
+  },
+  "p-vectors": {
+   "name": "Vectors da daidaito (equilibrium)",
+   "idea": "Vectors suna da girma da alkibla; ƙarfin da ke daidaito yana da resultant na sifili.",
+   "example": "Ƙarfi na 3 N da 4 N a kusurwar dama yana da resultant na 5 N.",
+   "h": "73ytk9"
+  },
+  "p-waves": {
+   "name": "Taguwa (waves) da sauti",
+   "idea": "Wave speed v = frequency × wavelength.",
+   "example": "Taguwa mai f = 50 Hz da λ = 4 m tana tafiya a 200 m/s.",
+   "h": "1fd6sf1"
+  },
+  "p-work": {
+   "name": "Aiki, kuzari da ƙarfin aiki",
+   "idea": "Work = ƙarfi × tazara; power = work ÷ lokaci; energy yana canza siffa amma ba ya ɓacewa.",
+   "example": "Ƙarfi na 20 N a kan 5 m yana yin aikin 100 J.",
+   "h": "n1azbc"
+  },
+  "s-data": {
+   "name": "Matsakaici da bayanai (averages and data)",
+   "idea": "Mean yana raba jimla daidai-da-daidai; median ita ce lamba ta tsakiya; mode ita ce wadda ta fi maimaituwa.",
+   "example": "Mean na 4, 6, 8, 10 = 28 ÷ 4 = 7.",
+   "h": "1xmaf4y"
+  },
+  "s-prob": {
+   "name": "Yiwuwa (probability)",
+   "idea": "Probability = sakamako masu dacewa ÷ dukan sakamako, daga 0 (ba zai yiwu ba) zuwa 1 (tabbas).",
+   "example": "Jaka tana da jajayen ƙwallo 3 da shuɗaɗɗu 7: P(red) = 3/10.",
+   "h": "10beyxr"
+  }
+ },
+ "questions": {
+  "gk-gm-01": {
+   "q": "Wace dabba ce ake yi wa laƙabi da \"sarkin daji\"?",
+   "options": [
+    "Giwa",
+    "Damisa",
+    "Zaki",
+    "Raƙumin dawa"
+   ],
+   "why": "Ana kiran zaki sarkin daji.",
+   "h": "penq16"
+  },
+  "gk-gm-02": {
+   "q": "Kwanaki nawa ne a shekarar leap?",
+   "options": [
+    "365",
+    "364",
+    "360",
+    "366"
+   ],
+   "why": "Shekarar leap tana da ƙarin rana ɗaya, 29 ga Fabrairu.",
+   "h": "1cpp887"
+  },
+  "gk-gm-03": {
+   "q": "Wane launi ne za ka samu idan ka haɗa fenti shuɗi da rawaya?",
+   "options": [
+    "Kore",
+    "Shunayya",
+    "Ruwan lemu",
+    "Ruwan ƙasa"
+   ],
+   "why": "Shuɗi da rawaya suna ba da kore.",
+   "h": "1qnsdtm"
+  },
+  "gk-gm-04": {
+   "q": "Wace ce mafi girman dabba a doron ƙasa?",
+   "options": [
+    "Raƙumin dawa",
+    "Giwa",
+    "Zaki",
+    "Dorina"
+   ],
+   "why": "Giwar Afirka ita ce mafi girman dabba a doron ƙasa.",
+   "h": "oaj1k7"
+  },
+  "gk-gm-05": {
+   "q": "Awanni nawa ne a rana ɗaya?",
+   "options": [
+    "12",
+    "36",
+    "24",
+    "48"
+   ],
+   "why": "Rana tana da awanni 24.",
+   "h": "mdll1f"
+  },
+  "gk-gm-06": {
+   "q": "Wane ɓangaren jiki muke amfani da shi don gani?",
+   "options": [
+    "Kunnuwa",
+    "Hanci",
+    "Hannaye",
+    "Idanu"
+   ],
+   "why": "Muna gani da idanunmu.",
+   "h": "wt6ve9"
+  },
+  "gk-gm-07": {
+   "q": "Wace ce mafi ƙanƙantar nahiya a fannin faɗin ƙasa?",
+   "options": [
+    "Australia (Oceania)",
+    "Turai",
+    "Antarctica",
+    "Kudancin Amurka"
+   ],
+   "why": "Australia ita ce mafi ƙanƙantar nahiya.",
+   "h": "1e5j390"
+  },
+  "gk-gm-08": {
+   "q": "Wane kayan kiɗa ne ke da maɓallai baƙi da fari?",
+   "options": [
+    "Ganga",
+    "Piano",
+    "Sarewa",
+    "Gita"
+   ],
+   "why": "Piano yana da maɓallai baƙi da fari.",
+   "h": "wxuoh1"
+  },
+  "gk-gm-09": {
+   "q": "Wane ne babban birnin Kenya?",
+   "options": [
+    "Mombasa",
+    "Kampala",
+    "Nairobi",
+    "Dodoma"
+   ],
+   "why": "Nairobi ce babban birnin Kenya.",
+   "h": "aewhle"
+  },
+  "gk-gm-10": {
+   "q": "Mene ne kuɗin Najeriya?",
+   "options": [
+    "Cedi",
+    "Rand",
+    "Shilling",
+    "Naira"
+   ],
+   "why": "Najeriya tana amfani da Naira.",
+   "h": "1hid2w"
+  },
+  "gk-gm-11": {
+   "q": "Wace dabba ce ke ba mu ulu?",
+   "options": [
+    "Tunkiya",
+    "Saniya",
+    "Kare",
+    "Kaza"
+   ],
+   "why": "Ulu yana fitowa daga tunkiya.",
+   "h": "9bojc2"
+  },
+  "gk-gm-12": {
+   "q": "Wace duniya ce mafi kusa da Rana?",
+   "options": [
+    "Venus",
+    "Mercury",
+    "Earth",
+    "Mars"
+   ],
+   "why": "Mercury ita ce duniya mafi kusa da Rana.",
+   "h": "xsj4eq"
+  },
+  "gk-gm-13": {
+   "q": "Wane ne babban birnin Masar?",
+   "options": [
+    "Alexandria",
+    "Luxor",
+    "Alkahira",
+    "Giza"
+   ],
+   "why": "Alkahira ce babban birnin Masar.",
+   "h": "fqi4lp"
+  },
+  "gk-gm-14": {
+   "q": "Wane ne ya rubuta littafin \"Things Fall Apart\"?",
+   "options": [
+    "Wole Soyinka",
+    "Ben Okri",
+    "Buchi Emecheta",
+    "Chinua Achebe"
+   ],
+   "why": "Chinua Achebe ya buga shi a 1958.",
+   "h": "sox5rz"
+  },
+  "gk-gm-15": {
+   "q": "Wane sinadari ne ke da alamar sinadarai Au?",
+   "options": [
+    "Zinariya",
+    "Azurfa",
+    "Aluminium",
+    "Argon"
+   ],
+   "why": "Au ya fito daga kalmar Latin aurum.",
+   "h": "t5bdjh"
+  },
+  "gk-gm-16": {
+   "q": "'Yan wasa nawa na ƙungiya ɗaya ne ke cikin filin wasa a wasan ƙwallon ƙafa?",
+   "options": [
+    "9",
+    "11",
+    "10",
+    "12"
+   ],
+   "why": "Kowace ƙungiya tana wasa da 'yan wasa 11.",
+   "h": "132aii0"
+  },
+  "gk-gm-17": {
+   "q": "A wace ƙasa ce Cape Town?",
+   "options": [
+    "Namibia",
+    "Kenya",
+    "Afirka ta Kudu",
+    "Botswana"
+   ],
+   "why": "Cape Town babban birni ne a Afirka ta Kudu.",
+   "h": "1g09wy4"
+  },
+  "gk-gm-18": {
+   "q": "Wane ne mafi girman sashen jikin ɗan adam?",
+   "options": [
+    "Hanta",
+    "Zuciya",
+    "Ƙwaƙwalwa",
+    "Fata"
+   ],
+   "why": "Fata tana rufe jiki gaba ɗaya.",
+   "h": "chvcx"
+  },
+  "gk-gm-19": {
+   "q": "Wace ce mafi girman ƙasa a duniya a fannin faɗi?",
+   "options": [
+    "Rasha",
+    "Kanada",
+    "Sin",
+    "Amurka"
+   ],
+   "why": "Rasha ce mafi girman ƙasa a fannin faɗi.",
+   "h": "709fx"
+  },
+  "gk-gm-20": {
+   "q": "Wane ne shugaban ƙasar Najeriya na farko?",
+   "options": [
+    "Abubakar Tafawa Balewa",
+    "Nnamdi Azikiwe",
+    "Olusegun Obasanjo",
+    "Yakubu Gowon"
+   ],
+   "why": "Azikiwe ya zama Shugaban Ƙasa lokacin da Najeriya ta zama jamhuriya a 1963.",
+   "h": "1m30tj6"
+  },
+  "gk-gm-21": {
+   "q": "Wace duniya ce ake kira \"Red Planet\" (Jar Duniya)?",
+   "options": [
+    "Venus",
+    "Jupiter",
+    "Mars",
+    "Mercury"
+   ],
+   "why": "Iron oxide da ke cikin ƙasarta yana ba Mars launin ja.",
+   "h": "j6j62s"
+  },
+  "gk-gm-22": {
+   "q": "Wane teku ne yake kudu da Najeriya?",
+   "options": [
+    "Tekun Indiya",
+    "Tekun Pacific",
+    "Tekun Arctic",
+    "Tekun Atlantic"
+   ],
+   "why": "Gaɓar Najeriya tana kan Gulf of Guinea, wani ɓangare na Atlantic.",
+   "h": "o4qyab"
+  },
+  "gk-gm-23": {
+   "q": "A wace ƙasa ne ake samun Great Wall?",
+   "options": [
+    "Sin",
+    "Indiya",
+    "Japan",
+    "Mongolia"
+   ],
+   "why": "Great Wall na Sin yana miƙe a arewacin Sin.",
+   "h": "dy4gqd"
+  },
+  "gk-gm-24": {
+   "q": "Wane ne mafi tsawon ƙashi a jikin ɗan adam?",
+   "options": [
+    "Humerus",
+    "Femur",
+    "Tibia",
+    "Haƙarƙari"
+   ],
+   "why": "Femur ƙashin cinya ne.",
+   "h": "16ame92"
+  },
+  "gk-gm-25": {
+   "q": "A wace shekara ce Yaƙin Duniya na Biyu ya ƙare?",
+   "options": [
+    "1939",
+    "1918",
+    "1945",
+    "1950"
+   ],
+   "why": "Yaƙin ya ƙare a 1945.",
+   "h": "1b52943"
+  },
+  "gk-gm-26": {
+   "q": "Wane ne ya samar da ka'idar relativity?",
+   "options": [
+    "Isaac Newton",
+    "Galileo Galilei",
+    "Marie Curie",
+    "Albert Einstein"
+   ],
+   "why": "Einstein ya buga relativity a farkon shekarun 1900.",
+   "h": "qh3bif"
+  },
+  "gk-gm-27": {
+   "q": "Mene ne kuɗin Japan?",
+   "options": [
+    "Yen",
+    "Won",
+    "Yuan",
+    "Ringgit"
+   ],
+   "why": "Japan tana amfani da yen.",
+   "h": "1wt64bp"
+  },
+  "gk-gm-28": {
+   "q": "Wace ƙasar Afirka ce ta ci Italiya a Yaƙin Adwa a 1896?",
+   "options": [
+    "Ghana",
+    "Habasha",
+    "Najeriya",
+    "Kenya"
+   ],
+   "why": "Nasarar Habasha ta taimaka mata ta riƙe 'yancinta.",
+   "h": "1xz6z8b"
+  },
+  "gk-gm-29": {
+   "q": "Mene ne alamar sinadarai ta sodium?",
+   "options": [
+    "So",
+    "S",
+    "Na",
+    "Sd"
+   ],
+   "why": "Na ya fito daga kalmar Latin natrium.",
+   "h": "1l656l3"
+  },
+  "gk-gm-30": {
+   "q": "Wane ne mafi zurfin rami a teku da aka sani?",
+   "options": [
+    "Java Trench",
+    "Puerto Rico Trench",
+    "Tonga Trench",
+    "Mariana Trench"
+   ],
+   "why": "Mariana Trench da ke Pacific shi ne mafi zurfi.",
+   "h": "xm4kpv"
+  },
+  "gk-pl-01": {
+   "q": "Wane ne babban birnin Najeriya?",
+   "options": [
+    "Lagos",
+    "Kano",
+    "Abuja",
+    "Ibadan"
+   ],
+   "why": "Abuja ce babban birni. Lagos ita ce birni mafi girma.",
+   "h": "1qryi31"
+  },
+  "gk-pl-02": {
+   "q": "Wane launuka ne ke cikin tutar Najeriya?",
+   "options": [
+    "Ja da fari",
+    "Shuɗi da rawaya",
+    "Baƙi da zinariya",
+    "Kore da fari"
+   ],
+   "why": "Tutar tana da layuka kore, fari da kore.",
+   "h": "abhhf9"
+  },
+  "gk-pl-03": {
+   "q": "Nahiyoyi nawa ne a duniya?",
+   "options": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ],
+   "why": "Nahiyoyi bakwai su ne Afirka, Antarctica, Asiya, Australia, Turai, Arewacin Amurka da Kudancin Amurka.",
+   "h": "1happj8"
+  },
+  "gk-pl-04": {
+   "q": "Me shuke-shuke ke amfani da shi don yin abincinsu?",
+   "options": [
+    "Duhu",
+    "Hasken rana",
+    "Roba",
+    "Gishiri"
+   ],
+   "why": "Shuke-shuke suna amfani da hasken rana, ruwa da carbon dioxide wajen photosynthesis.",
+   "h": "5qu7dz"
+  },
+  "gk-pl-05": {
+   "q": "Wane ne mafi girman teku a Duniya?",
+   "options": [
+    "Tekun Atlantic",
+    "Tekun Indiya",
+    "Tekun Pacific",
+    "Tekun Arctic"
+   ],
+   "why": "Pacific ya fi dukan busasshiyar ƙasar da ke Duniya faɗi.",
+   "h": "15nzb9a"
+  },
+  "gk-pl-06": {
+   "q": "Wane daga cikin waɗannan 'ya'yan itace ne?",
+   "options": [
+    "Doya",
+    "Rogo",
+    "Garri",
+    "Mangoro"
+   ],
+   "why": "Mangoro 'ya'yan itace ne. Doya da rogo saiwoyi ne.",
+   "h": "tb0l09"
+  },
+  "gk-pl-07": {
+   "q": "A wace duniya muke rayuwa?",
+   "options": [
+    "Earth",
+    "Mars",
+    "Venus",
+    "Jupiter"
+   ],
+   "why": "Muna rayuwa a duniyar Earth.",
+   "h": "13w4z15"
+  },
+  "gk-pl-08": {
+   "q": "Wane launi ne a fitilar zirga-zirga ke nufin tsaya?",
+   "options": [
+    "Kore",
+    "Ja",
+    "Shuɗi",
+    "Fari"
+   ],
+   "why": "Ja yana nufin tsaya.",
+   "h": "1en2cq8"
+  },
+  "gk-pl-09": {
+   "q": "A wace shekara ce Najeriya ta sami 'yancin kai?",
+   "options": [
+    "1957",
+    "1963",
+    "1960",
+    "1966"
+   ],
+   "why": "Najeriya ta sami 'yancin kai a 1 ga Oktoba 1960.",
+   "h": "oyfcuc"
+  },
+  "gk-pl-10": {
+   "q": "Jihohi nawa ne Najeriya take da su (ban da FCT)?",
+   "options": [
+    "30",
+    "32",
+    "40",
+    "36"
+   ],
+   "why": "Najeriya tana da jihohi 36 da Babban Birnin Tarayya.",
+   "h": "19i8wsi"
+  },
+  "gk-pl-11": {
+   "q": "Sahara ita ce mafi girman ... mai zafi a duniya",
+   "options": [
+    "hamada",
+    "teku",
+    "jerin tsaunuka",
+    "kogi"
+   ],
+   "why": "Sahara babbar hamada ce a arewacin Afirka.",
+   "h": "149e06q"
+  },
+  "gk-pl-12": {
+   "q": "Wane iska ne mutane ke buƙatar shaƙa don rayuwa?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "why": "Muna amfani da oxygen don fitar da kuzari daga abinci.",
+   "h": "e1btph"
+  },
+  "gk-pl-13": {
+   "q": "Wane marubucin Najeriya ne ya ci Kyautar Nobel ta Adabi a 1986?",
+   "options": [
+    "Chinua Achebe",
+    "Ben Okri",
+    "Wole Soyinka",
+    "Chimamanda Adichie"
+   ],
+   "why": "Wole Soyinka shi ne ɗan Afirka na farko da ya ci kyautar.",
+   "h": "1naa0yg"
+  },
+  "gk-pl-14": {
+   "q": "Wane ne mafi tsawon kogi a Afirka?",
+   "options": [
+    "Kogin Neja",
+    "Kogin Kongo",
+    "Kogin Zambezi",
+    "Kogin Nilu"
+   ],
+   "why": "Nilu shi ne mafi tsawon kogi a Afirka.",
+   "h": "1yk71ej"
+  },
+  "gk-pl-15": {
+   "q": "Ƙafa nawa kwari yake da su?",
+   "options": [
+    "Shida",
+    "Huɗu",
+    "Takwas",
+    "Goma"
+   ],
+   "why": "Kwari suna da ƙafa shida. Gizo-gizo suna da takwas.",
+   "h": "1p44hb"
+  },
+  "gk-pl-16": {
+   "q": "A dimokuraɗiyya, ana zaɓar shugabanni ta hanyar",
+   "options": [
+    "ƙarfi",
+    "zaɓe",
+    "gado kawai",
+    "caca"
+   ],
+   "why": "Jama'a suna kaɗa ƙuri'a a zaɓe.",
+   "h": "188nm9o"
+  },
+  "gk-pl-17": {
+   "q": "Wane birni ne mafi girma a Najeriya a fannin yawan jama'a?",
+   "options": [
+    "Abuja",
+    "Kano",
+    "Lagos",
+    "Port Harcourt"
+   ],
+   "why": "Lagos ita ce birni mafi girma a Najeriya.",
+   "h": "flqiwm"
+  },
+  "gk-pl-18": {
+   "q": "Wane kogi ne ke haɗuwa da Kogin Neja a Lokoja?",
+   "options": [
+    "Kogin Ogun",
+    "Kogin Yobe",
+    "Cross River",
+    "Kogin Benue"
+   ],
+   "why": "Neja da Benue suna haɗuwa a Lokoja.",
+   "h": "av1nes"
+  },
+  "gk-pl-19": {
+   "q": "A wace ƙasa ne Dutsen Kilimanjaro yake?",
+   "options": [
+    "Tanzania",
+    "Kenya",
+    "Uganda",
+    "Habasha"
+   ],
+   "why": "Kilimanjaro, mafi tsayin dutse a Afirka, yana Tanzania.",
+   "h": "x7upf8"
+  },
+  "gk-pl-20": {
+   "q": "Wane sashen jiki ne ke zuba jini a jiki?",
+   "options": [
+    "Huhu",
+    "Zuciya",
+    "Hanta",
+    "Ƙoda"
+   ],
+   "why": "Zuciya famfo ce ta tsoka.",
+   "h": "1emxof2"
+  },
+  "gk-pl-21": {
+   "q": "A wace shekara ce Najeriya ta zama jamhuriya?",
+   "options": [
+    "1960",
+    "1966",
+    "1963",
+    "1979"
+   ],
+   "why": "Najeriya ta zama jamhuriya a ranar 1 ga Oktoba, 1963.",
+   "h": "zwihk4"
+  },
+  "gk-pl-22": {
+   "q": "Mene ne tsarin sinadarai na ruwa?",
+   "options": [
+    "CO₂",
+    "O₂",
+    "NaCl",
+    "H₂O"
+   ],
+   "why": "Ƙwayar ruwa tana da atom biyu na hydrogen da atom ɗaya na oxygen.",
+   "h": "fkxxs9"
+  },
+  "gk-pl-23": {
+   "q": "Wane ne babban birnin Ghana?",
+   "options": [
+    "Accra",
+    "Kumasi",
+    "Lomé",
+    "Abidjan"
+   ],
+   "why": "Accra ce babban birnin Ghana.",
+   "h": "1xjkxbz"
+  },
+  "gk-pl-24": {
+   "q": "ECOWAS ƙungiya ce ta ƙasashe a wane yanki na Afirka?",
+   "options": [
+    "Gabashin Afirka",
+    "Yammacin Afirka",
+    "Kudancin Afirka",
+    "Arewacin Afirka"
+   ],
+   "why": "ECOWAS ita ce Ƙungiyar Tattalin Arziƙin Ƙasashen Yammacin Afirka.",
+   "h": "mzrj1q"
+  },
+  "gk-pl-25": {
+   "q": "A wace shekara aka maida Abuja babban birnin Najeriya a hukumance?",
+   "options": [
+    "1976",
+    "1960",
+    "1991",
+    "2003"
+   ],
+   "why": "Cibiyar gwamnati ta tashi daga Lagos zuwa Abuja a watan Disamba 1991.",
+   "h": "z38lme"
+  },
+  "gk-pl-26": {
+   "q": "Wace ƙasa ce ta fi yawan jama'a a Afirka?",
+   "options": [
+    "Habasha",
+    "Masar",
+    "Jamhuriyar Dimokuraɗiyyar Kongo",
+    "Najeriya"
+   ],
+   "why": "Najeriya ita ce ƙasar da ta fi yawan jama'a a Afirka.",
+   "h": "189mytq"
+  },
+  "gk-pl-27": {
+   "q": "Wane tsari ne ke sa tsirrai su rasa ruwa ta ganyayensu?",
+   "options": [
+    "Fitar ruwa (transpiration)",
+    "Yin abinci da hasken rana (photosynthesis)",
+    "Numfashi (respiration)",
+    "Tsirowa (germination)"
+   ],
+   "why": "Tururin ruwa yana fita ta ƙananan ramuka a cikin ganye.",
+   "h": "1vi5526"
+  },
+  "gk-pl-28": {
+   "q": "Wane ne Firayim Minista na farko na Najeriya?",
+   "options": [
+    "Nnamdi Azikiwe",
+    "Abubakar Tafawa Balewa",
+    "Obafemi Awolowo",
+    "Ahmadu Bello"
+   ],
+   "why": "Balewa ya jagoranci gwamnati daga 1960 zuwa 1966.",
+   "h": "ycpa3p"
+  },
+  "gk-pl-29": {
+   "q": "Wane ne abu mafi tauri a halitta?",
+   "options": [
+    "Zinariya",
+    "Ƙarfe",
+    "Dayamon (diamond)",
+    "Quartz"
+   ],
+   "why": "Dayamon shi ne abu mafi tauri da ake samu a halitta.",
+   "h": "1q1dd3f"
+  },
+  "gk-pl-30": {
+   "q": "Wace daga cikin waɗannan ƙasashe ce ke iyaka da Najeriya?",
+   "options": [
+    "Ghana",
+    "Togo",
+    "Mali",
+    "Benin"
+   ],
+   "why": "Najeriya tana iyaka da Benin, Nijar, Chadi da Kamaru.",
+   "h": "r9skde"
+  },
+  "gk-pl-31": {
+   "q": "A Najeriya, wane reshe na gwamnati ne ke fassara doka?",
+   "options": [
+    "Bangaren shari'a",
+    "Bangaren majalisa",
+    "Bangaren zartarwa",
+    "Ma'aikatan gwamnati"
+   ],
+   "why": "Kotuna ne suka haɗa bangaren shari'a.",
+   "h": "syqevz"
+  },
+  "gk-pl-32": {
+   "q": "Wane ne ya jagoranci haɗewar Arewacin da Kudancin Najeriya a 1914?",
+   "options": [
+    "Mungo Park",
+    "Frederick Lugard",
+    "Herbert Macaulay",
+    "Nnamdi Azikiwe"
+   ],
+   "why": "Lord Lugard shi ne gwamnan mulkin mallaka da ya haɗa yankunan biyu.",
+   "h": "fv5dce"
+  },
+  "gk-pl-33": {
+   "q": "Wane iskar gas ne ya fi yawa a sararin samaniyar Duniya?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Argon"
+   ],
+   "why": "Kusan 78% na iska nitrogen ne.",
+   "h": "xo58d0"
+  },
+  "gk-pl-34": {
+   "q": "Mashigin Gibraltar yana raba Turai da",
+   "options": [
+    "Asiya",
+    "Australia",
+    "Kudancin Amurka",
+    "Afirka"
+   ],
+   "why": "Yana tsakanin Sifaniya da Maroko.",
+   "h": "ekduyr"
+  },
+  "gk-pl-35": {
+   "q": "Taron Berlin na 1884–85 yana da alaƙa da",
+   "options": [
+    "rabon Afirka tsakanin ƙasashen Turai",
+    "ƙarshen Yaƙin Duniya na ɗaya",
+    "samun 'yancin Ghana",
+    "kafuwar ECOWAS"
+   ],
+   "why": "Ƙasashen Turai sun amince da ƙa'idojin raba yankunan Afirka.",
+   "h": "qid738"
+  },
+  "gk-pl-36": {
+   "q": "A wane birni ne babban hedikwatar Majalisar Ɗinkin Duniya take?",
+   "options": [
+    "Geneva",
+    "New York",
+    "Paris",
+    "London"
+   ],
+   "why": "Hedikwatar Majalisar Ɗinkin Duniya tana birnin New York.",
+   "h": "1teoh4j"
+  },
+  "gk-pl-37": {
+   "q": "Wane bitamin ne hasken rana ke taimaka wa jiki wajen samarwa?",
+   "options": [
+    "Bitamin C",
+    "Bitamin A",
+    "Bitamin D",
+    "Bitamin K"
+   ],
+   "why": "Fata tana samar da bitamin D idan hasken rana ya same ta.",
+   "h": "aq11jy"
+  },
+  "gk-pl-38": {
+   "q": "Wane ne dutse mafi tsayi a Najeriya?",
+   "options": [
+    "Zuma Rock",
+    "Olumo Rock",
+    "Obudu Plateau",
+    "Chappal Waddi"
+   ],
+   "why": "Chappal Waddi, a Jihar Taraba, ita ce wuri mafi tsayi a Najeriya.",
+   "h": "15bznop"
+  },
+  "gk-pl-39": {
+   "q": "Mansa Musa, wanda ya shahara da tafiyarsa ta aikin Hajji zuwa Makka a 1324, ya yi mulkin wace daula?",
+   "options": [
+    "Daular Mali",
+    "Daular Songhai",
+    "Masarautar Benin",
+    "Daular Oyo"
+   ],
+   "why": "Arzikin Mansa Musa ya zama abin tarihi.",
+   "h": "109qvj4"
+  },
+  "gk-pl-40": {
+   "q": "Wane layi na latitude ne yake a 0°?",
+   "options": [
+    "Layin Tropic of Cancer",
+    "Layin Equator",
+    "Layin Prime Meridian",
+    "Da'irar Arctic"
+   ],
+   "why": "Equator yana a latitude 0°. Prime Meridian kuma yana a longitude 0°.",
+   "h": "1czgjhg"
+  },
+  "mth-gm-01": {
+   "q": "Mene ne ƙimar lamba 4 a cikin 1,724?",
+   "options": [
+    "4,000",
+    "400",
+    "40",
+    "4"
+   ],
+   "why": "Lamba 4 tana wurin ɗaiɗai (ones), don haka tana wakiltar 4.",
+   "h": "15t9ka9"
+  },
+  "mth-gm-02": {
+   "q": "Nawa ne 1/5 na 15?",
+   "options": [
+    "3",
+    "75",
+    "10",
+    "5"
+   ],
+   "why": "Don samun 1/5 na lamba, raba ta da 5: 15 ÷ 5 = 3.",
+   "h": "i4a81n"
+  },
+  "mth-gm-03": {
+   "q": "Wanne ya fi girma: 0.2 ko 0.14?",
+   "options": [
+    "0.14",
+    "0.2",
+    "Daidai suke",
+    "Ba za a iya sani ba"
+   ],
+   "why": "Fara kwatanta wurin cikin goma: 0.2 yana da 2 cikin goma, 0.14 kuma yana da 1 cikin goma ne kawai da wasu cikin ɗari.",
+   "h": "1020vkv"
+  },
+  "mth-gm-04": {
+   "q": "Nawa ne 10% na 120?",
+   "options": [
+    "1.2",
+    "1200",
+    "12",
+    "24"
+   ],
+   "why": "10% yana nufin kashi ɗaya cikin goma. 120 ÷ 10 = 12.",
+   "h": "qd9xon"
+  },
+  "mth-gm-05": {
+   "q": "Sauƙaƙa rabon 8:10.",
+   "options": [
+    "5:4",
+    "5:5",
+    "4:6",
+    "4:5"
+   ],
+   "why": "Raba ɓangarorin biyu da 2: 4:5.",
+   "h": "1xcfazr"
+  },
+  "mth-gm-06": {
+   "q": "Warware x + 2 = 23.",
+   "options": [
+    "21",
+    "25",
+    "22",
+    "20"
+   ],
+   "why": "Ragi 2 daga ɓangarorin biyu: x = 23 − 2 = 21.",
+   "h": "174hkri"
+  },
+  "mth-gm-07": {
+   "q": "Nawa ne 516 − 111?",
+   "options": [
+    "415",
+    "405",
+    "395",
+    "505"
+   ],
+   "why": "516 − 111 = 405. Aro daga wuri na gaba idan lamba ta yi ƙanƙanta.",
+   "h": "1jhjkmx"
+  },
+  "mth-gm-08": {
+   "q": "4/5 = ?/25. Wace lamba ce ta ɓace?",
+   "options": [
+    "21",
+    "19",
+    "20",
+    "9"
+   ],
+   "why": "An ninka ƙasan kaso (denominator) da 5, don haka ninka samman kaso (numerator) da 5: 4 × 5 = 20.",
+   "h": "orpqis"
+  },
+  "mth-gm-09": {
+   "q": "Kusanta 4.98 zuwa wuri 1 na decimal.",
+   "options": [
+    "4.9",
+    "5",
+    "4.98",
+    "5.0"
+   ],
+   "why": "Duba lambar wurin ɗari, wato 8. Ta kai 5 ko fiye, don haka ƙara sama: 5.0.",
+   "h": "8ffeo1"
+  },
+  "mth-gm-10": {
+   "q": "Nawa ne 50% na 76?",
+   "options": [
+    "38",
+    "19",
+    "7.6",
+    "15.2"
+   ],
+   "why": "50% rabi ne: 76 ÷ 2 = 38.",
+   "h": "130t9as"
+  },
+  "mth-gm-11": {
+   "q": "3:4 = 12:?  Wace lamba ce ta ɓace?",
+   "options": [
+    "17",
+    "16",
+    "15",
+    "8"
+   ],
+   "why": "An ninka ɓangarorin biyu da 4: 4 × 4 = 16.",
+   "h": "12o59gb"
+  },
+  "mth-gm-12": {
+   "q": "Nawa ne 6a idan a = 5?",
+   "options": [
+    "11",
+    "31",
+    "30",
+    "29"
+   ],
+   "why": "6a yana nufin 6 × a = 6 × 5 = 30.",
+   "h": "16o8y9k"
+  },
+  "mth-gm-13": {
+   "q": "Nawa ne 1,816 + 2,534?",
+   "options": [
+    "4,360",
+    "4,340",
+    "4,450",
+    "4,350"
+   ],
+   "why": "Ƙara wuri-wuri, kuma ka ɗauka idan wuri ya kai 10: 4,350.",
+   "h": "1m7d18x"
+  },
+  "mth-gm-14": {
+   "q": "Sauƙaƙa 8/12.",
+   "options": [
+    "2/3",
+    "3/2",
+    "3/3",
+    "2/4"
+   ],
+   "why": "Raba sama da ƙasa da 4: 8/12 = 2/3.",
+   "h": "1ym3xpz"
+  },
+  "mth-gm-15": {
+   "q": "Nawa ne 8.33 − 3.88?",
+   "options": [
+    "4.55",
+    "4.45",
+    "4.35",
+    "4.46"
+   ],
+   "why": "Daidaita alamomin decimal sannan ka ragi wuri-wuri: 4.45.",
+   "h": "17m3873"
+  },
+  "mth-gm-16": {
+   "q": "Nawa ne 35% na 700?",
+   "options": [
+    "2450",
+    "455",
+    "245",
+    "250"
+   ],
+   "why": "35% na 700 = 35 ÷ 100 × 700 = 245.",
+   "h": "1kjfp7e"
+  },
+  "mth-gm-17": {
+   "q": "Raba ₦5,500 a rabon 5:6. Nawa ne ƙaramin sashe?",
+   "options": [
+    "₦3,000",
+    "₦2,750",
+    "₦3,600",
+    "₦2,500"
+   ],
+   "why": "Akwai sassa 11 daidai da juna. Sashe ɗaya ₦500 ne, don haka ƙaramin sashe ₦2,500.",
+   "h": "6mw6i1"
+  },
+  "mth-gm-18": {
+   "q": "Warware x − 2 = 20.",
+   "options": [
+    "22",
+    "18",
+    "40",
+    "20"
+   ],
+   "why": "Ƙara 2 a ɓangarorin biyu: x = 20 + 2 = 22.",
+   "h": "1te9lbi"
+  },
+  "mth-gm-19": {
+   "q": "Nawa ne 351 ÷ 9?",
+   "options": [
+    "40",
+    "39",
+    "38",
+    "49"
+   ],
+   "why": "9 × 39 = 351, don haka 351 ÷ 9 = 39.",
+   "h": "14ejwih"
+  },
+  "mth-gm-20": {
+   "q": "Nawa ne 1/2 + 1/4?",
+   "options": [
+    "1/3",
+    "2/6",
+    "3/4",
+    "1/2"
+   ],
+   "why": "Yi amfani da ƙasan kaso ɗaya, wato 4: 2/4 + 1/4 = 3/4 = 3/4.",
+   "h": "1uaw917"
+  },
+  "mth-gm-21": {
+   "q": "Nawa ne 7.8 × 5?",
+   "options": [
+    "3.9",
+    "390",
+    "39.1",
+    "39"
+   ],
+   "why": "78 × 5 = 390, kuma 7.8 yana da wuri ɗaya na decimal, don haka amsar ita ce 39.",
+   "h": "1rohnz7"
+  },
+  "mth-gm-22": {
+   "q": "Riga tana kan ₦400. An yi rangwamen 50%. Nawa ne farashin sayarwa?",
+   "options": [
+    "₦200",
+    "₦600",
+    "₦350",
+    "₦0"
+   ],
+   "why": "50% na ₦400 shi ne ₦200. Cire shi daga tsohon farashi: ₦200.",
+   "h": "tno843"
+  },
+  "mth-gm-23": {
+   "q": "Alƙaluma 7 suna kan ₦1,330. Nawa ne alƙaluma 11?",
+   "options": [
+    "₦1,341",
+    "₦2,090",
+    "₦14,630",
+    "₦2,280"
+   ],
+   "why": "Alƙalami ɗaya yana kan ₦1,330 ÷ 7 = ₦190. Don haka alƙaluma 11 suna kan ₦2,090.",
+   "h": "49agp"
+  },
+  "mth-gm-24": {
+   "q": "Warware 3x − 4 = 29.",
+   "options": [
+    "33",
+    "12",
+    "11",
+    "10"
+   ],
+   "why": "Ƙara 4: 3x = 33. Sannan raba da 3: x = 11.",
+   "h": "l0c1vt"
+  },
+  "mth-gm-25": {
+   "q": "Nawa ne 4 + 2 × 4 − 6?",
+   "options": [
+    "18",
+    "10",
+    "2",
+    "6"
+   ],
+   "why": "Fara ninkawa: 2 × 4 = 8. Sannan 4 + 8 − 6 = 6.",
+   "h": "1t2mw2v"
+  },
+  "mth-gm-26": {
+   "q": "Nawa ne 3/7 × 1/4?",
+   "options": [
+    "3/28",
+    "1 5/7",
+    "4/11",
+    "3/11"
+   ],
+   "why": "Ninka samman kaso da samman kaso, ƙasan kaso da ƙasan kaso: 3/28, sannan ka sauƙaƙa zuwa 3/28.",
+   "h": "d06ree"
+  },
+  "mth-gm-27": {
+   "q": "Nawa ne 42.4 ÷ 8?",
+   "options": [
+    "0.53",
+    "5.3",
+    "53",
+    "5.4"
+   ],
+   "why": "42.4 ÷ 8 = 5.3, domin 5.3 × 8 = 42.4.",
+   "h": "bom2m6"
+  },
+  "mth-gm-28": {
+   "q": "32 cikin 80 kashi nawa ne cikin ɗari?",
+   "options": [
+    "32%",
+    "50%",
+    "40%",
+    "60%"
+   ],
+   "why": "(32 ÷ 80) × 100 = 40%.",
+   "h": "1gg2iw7"
+  },
+  "mth-gm-29": {
+   "q": "Rabon yara maza zuwa mata a aji shi ne 5:8. Akwai maza 45. Ɗalibai nawa ne a ajin?",
+   "options": [
+    "72",
+    "53",
+    "126",
+    "117"
+   ],
+   "why": "Sashe ɗaya ɗalibai 9 ne. Jimillar sassa: 13. Don haka 13 × 9 = 117 ɗalibai.",
+   "h": "1ll1n7t"
+  },
+  "mth-gm-30": {
+   "q": "Sauƙaƙa 2x + 8 + 4x − 1.",
+   "options": [
+    "6x + 7",
+    "6x + 9",
+    "8x + 7",
+    "7x + 6"
+   ],
+   "why": "Haɗa sassan x: 6x. Haɗa lambobin: 8 − 1 = 7.",
+   "h": "1xgxurz"
+  },
+  "phy-gm-01": {
+   "q": "Wanne ya fi sauri a tafiya, haske ko sauti?",
+   "options": [
+    "Sauti",
+    "Suna tafiya da gudu ɗaya",
+    "Babu wanda ke motsi",
+    "Haske"
+   ],
+   "why": "Haske ya fi sauti sauri sosai.",
+   "h": "9i3e3k"
+  },
+  "phy-gm-02": {
+   "q": "Me ake kira komawar haske daga madubi?",
+   "options": [
+    "Reflection (komawar haske)",
+    "Refraction (karkatar haske)",
+    "Absorption (shanyewar haske)",
+    "Dispersion (rabuwar haske)"
+   ],
+   "why": "Hasken da ya koma daga saman wani abu reflection ne.",
+   "h": "8hao9j"
+  },
+  "phy-gm-03": {
+   "q": "Wanne daga cikin waɗannan abu ne mai haskaka kansa (luminous), wato yana yin haskensa?",
+   "options": [
+    "Wata",
+    "Rana",
+    "Madubi",
+    "Littafi"
+   ],
+   "why": "Rana tana samar da haskenta.",
+   "h": "1hxhs10"
+  },
+  "phy-gm-04": {
+   "q": "Wanne daga cikin waɗannan ne maganaɗisu ke jan shi?",
+   "options": [
+    "Filastik",
+    "Itace",
+    "Baƙin ƙarfe",
+    "Gilashi"
+   ],
+   "why": "Baƙin ƙarfe abu ne mai jan maganaɗisu (magnetic).",
+   "h": "1eynbjs"
+  },
+  "phy-gm-05": {
+   "q": "A wace alkibla ce gravity ke jan abubuwa a Duniya?",
+   "options": [
+    "Sama",
+    "Gefe",
+    "Babu alkibla",
+    "Zuwa tsakiyar Duniya"
+   ],
+   "why": "Gravity tana jan abubuwa ƙasa, zuwa tsakiyar Duniya.",
+   "h": "1awriv5"
+  },
+  "phy-gm-06": {
+   "q": "Poles nawa ne maganaɗisu yake da su?",
+   "options": [
+    "Biyu",
+    "Ɗaya",
+    "Uku",
+    "Huɗu"
+   ],
+   "why": "Kowane maganaɗisu yana da north pole da south pole.",
+   "h": "zjww3y"
+  },
+  "phy-gm-07": {
+   "q": "Karkatar haske idan ya shiga ruwa daga iska ana kiranta",
+   "options": [
+    "reflection (komawar haske)",
+    "refraction (karkatar haske)",
+    "absorption (shanyewar haske)",
+    "evaporation (ƙafewar ruwa)"
+   ],
+   "why": "Haske yana canza alkibla idan gudunsa ya canza.",
+   "h": "1t6r34b"
+  },
+  "phy-gm-08": {
+   "q": "Bakan gizo yana nuna cewa farin haske an haɗa shi ne daga",
+   "options": [
+    "launi ɗaya",
+    "baƙi kawai",
+    "launuka da yawa",
+    "zafi kawai"
+   ],
+   "why": "Ɗigon ruwan sama yana raba farin haske zuwa launukansa.",
+   "h": "1807x8b"
+  },
+  "phy-gm-09": {
+   "q": "Sauti ba zai iya tafiya ta cikin",
+   "options": [
+    "ruwa",
+    "ƙarfe (steel)",
+    "iska",
+    "wuri mara komai (vacuum)"
+   ],
+   "why": "Sauti yana buƙatar ƙwayoyin abu (particles) don isar da girgizar.",
+   "h": "4vl9aa"
+  },
+  "phy-gm-10": {
+   "q": "Poles guda biyu iri ɗaya na maganaɗisu (north da north)",
+   "options": [
+    "suna korar juna (repel)",
+    "suna jan juna (attract)",
+    "suna soke juna",
+    "suna narkewa"
+   ],
+   "why": "Poles iri ɗaya suna korar juna, na akasin haka suna jan juna.",
+   "h": "pyjeso"
+  },
+  "phy-gm-11": {
+   "q": "Wace ce raka'ar SI ta frequency?",
+   "options": [
+    "mita (metre)",
+    "hertz",
+    "watt",
+    "decibel"
+   ],
+   "why": "Ana auna frequency da hertz (Hz).",
+   "h": "a4ajiu"
+  },
+  "phy-gm-12": {
+   "q": "Duniya tana ɗaukar kusan tsawon wane lokaci kafin ta kewaya Rana sau ɗaya?",
+   "options": [
+    "Rana ɗaya",
+    "Wata ɗaya",
+    "Shekara ɗaya",
+    "Shekara goma"
+   ],
+   "why": "Kewayen Rana sau ɗaya shekara ɗaya ne.",
+   "h": "1ijw594"
+  },
+  "phy-gm-13": {
+   "q": "Gudun haske kusan",
+   "options": [
+    "3 × 10⁶ m/s",
+    "3 × 10⁴ m/s",
+    "3 × 10² m/s",
+    "3 × 10⁸ m/s"
+   ],
+   "why": "Haske yana tafiya kusan 300,000,000 m/s.",
+   "h": "91zok5"
+  },
+  "phy-gm-14": {
+   "q": "Taguwa tana da wavelength na 2 m da frequency na 5 Hz. Nawa ne gudunta?",
+   "options": [
+    "10 m/s",
+    "2.5 m/s",
+    "7 m/s",
+    "0.4 m/s"
+   ],
+   "why": "v = f × λ = 5 × 2 = 10 m/s.",
+   "h": "12dgc0j"
+  },
+  "phy-gm-15": {
+   "q": "Echo (amsa-amo) yana faruwa ne saboda sauti",
+   "options": [
+    "yana karkata a iska (refracting)",
+    "yana komawa daga wani sama (reflecting)",
+    "ana shanye shi (absorbed)",
+    "yana zama haske"
+   ],
+   "why": "Sautin yana komawa wurin mai saurare.",
+   "h": "kisnu7"
+  },
+  "phy-gm-16": {
+   "q": "Wanne daga cikin waɗannan transverse wave ne?",
+   "options": [
+    "Sauti a iska",
+    "Ultrasound",
+    "Haske",
+    "Taguwar matsi a cikin gas"
+   ],
+   "why": "Taguwar haske tana girgiza a kusurwar dama da alkibla tafiyarta.",
+   "h": "rpnxiq"
+  },
+  "phy-gm-17": {
+   "q": "Goge balan-balan a gashi yana ba shi",
+   "options": [
+    "ƙarin mass",
+    "maganaɗisu",
+    "sabon launi",
+    "electric charge"
+   ],
+   "why": "Gogewa yana canja electrons, wanda ke sa balan-balan ya sami charge.",
+   "h": "1bdoey8"
+  },
+  "phy-gm-18": {
+   "q": "Ka tsaya 2 m a gaban plane mirror (madubi mai lebur). Nawa ne nisan siffarka a bayan madubin?",
+   "options": [
+    "2 m",
+    "1 m",
+    "4 m",
+    "0 m"
+   ],
+   "why": "Siffar tana nesa a bayan madubi daidai da yadda kake a gabansa.",
+   "h": "1m4zurx"
+  },
+  "phy-gm-19": {
+   "q": "Haske ya bugi madubi mai lebur a kusurwar shigowa (angle of incidence) ta 30°. Nawa ne kusurwar komawa (angle of reflection)?",
+   "options": [
+    "60°",
+    "30°",
+    "90°",
+    "0°"
+   ],
+   "why": "Kusurwar komawa tana daidai da kusurwar shigowa.",
+   "h": "v1ikq3"
+  },
+  "phy-gm-20": {
+   "q": "Pitch na sauti yana dogara ne da",
+   "options": [
+    "amplitude",
+    "gudunsa a iska",
+    "frequency",
+    "launi"
+   ],
+   "why": "Frequency mafi girma yana ba da pitch mafi girma.",
+   "h": "nm0na7"
+  },
+  "phy-gm-21": {
+   "q": "Ƙarar sauti (loudness) tana dogara ne da",
+   "options": [
+    "frequency",
+    "wavelength",
+    "launi",
+    "amplitude"
+   ],
+   "why": "Girgiza mafi girma (amplitude mafi girma) tana ba da sauti mai ƙara.",
+   "h": "1gt2yqi"
+  },
+  "phy-gm-22": {
+   "q": "Wanne daga cikin waɗannan zai iya tara hasken da ke daidai da juna zuwa wuri ɗaya?",
+   "options": [
+    "Convex lens",
+    "Concave lens",
+    "Plane mirror",
+    "Takardar gilashi mai lebur"
+   ],
+   "why": "Convex lens (converging) yana tara haske waje ɗaya.",
+   "h": "guiamc"
+  },
+  "phy-gm-23": {
+   "q": "Wane particle ne na atom yake da negative charge?",
+   "options": [
+    "Proton",
+    "Electron",
+    "Neutron",
+    "Nucleus"
+   ],
+   "why": "Electrons negative ne, protons positive ne, neutrons ba su da charge (neutral).",
+   "h": "15heetp"
+  },
+  "phy-gm-24": {
+   "q": "Transformer yana canza girman",
+   "options": [
+    "direct current zuwa zafi",
+    "mass",
+    "alternating voltage",
+    "frequency zuwa gudu"
+   ],
+   "why": "Transformers suna aiki da alternating current kawai.",
+   "h": "1oebug2"
+  },
+  "phy-gm-25": {
+   "q": "Samfurin 80 g yana da half-life na kwana 2. Nawa ne zai rage bayan kwana 6?",
+   "options": [
+    "40 g",
+    "20 g",
+    "26.7 g",
+    "10 g"
+   ],
+   "why": "Kwana 6 half-lives 3 ne: 80 → 40 → 20 → 10 g.",
+   "h": "x63knq"
+  },
+  "phy-gm-26": {
+   "q": "Transformer yana da turns 100 na primary da 500 na secondary. Shigarwa 20 V ce. Nawa ne fitarwa?",
+   "options": [
+    "100 V",
+    "4 V",
+    "120 V",
+    "20 V"
+   ],
+   "why": "Fitarwa = 20 × (500 ÷ 100) = 100 V.",
+   "h": "1pgx5lr"
+  },
+  "phy-gm-27": {
+   "q": "Taguwa tana da frequency na 50 Hz da wavelength na 6 m. Nawa ne gudunta?",
+   "options": [
+    "56 m/s",
+    "300 m/s",
+    "8.3 m/s",
+    "120 m/s"
+   ],
+   "why": "v = f × λ = 50 × 6 = 300 m/s.",
+   "h": "16djcwk"
+  },
+  "phy-gm-28": {
+   "q": "Total internal reflection na iya faruwa idan haske yana tafiya daga",
+   "options": [
+    "abu mai ƙarancin yawa zuwa mai yawa (less dense to denser)",
+    "iska zuwa vacuum a 0°",
+    "abu mai yawa zuwa mai ƙarancin yawa sama da critical angle",
+    "madubi zuwa iska"
+   ],
+   "why": "Yana buƙatar iyaka daga abu mai yawa zuwa mai ƙarancin yawa da kusurwa mafi girma fiye da critical angle.",
+   "h": "7ow9f5"
+  },
+  "phy-gm-29": {
+   "q": "Wane radiation ne ya fi shiga cikin abubuwa?",
+   "options": [
+    "Alpha particles",
+    "Beta particles",
+    "Haske da ake gani",
+    "Gamma rays"
+   ],
+   "why": "Gamma rays suna wucewa ta yawancin abubuwa, kuma ana buƙatar gubar (lead) ko siminti mai kauri don hana su.",
+   "h": "zix5sv"
+  },
+  "phy-gm-30": {
+   "q": "Abu mai faɗowa yana kaiwa terminal velocity idan",
+   "options": [
+    "air resistance ya yi daidai da nauyinsa",
+    "nauyinsa ya zama sifili",
+    "mass ɗinsa ya ninka",
+    "gudunsa ya zama sifili"
+   ],
+   "why": "Ƙarfi sun daidaita, don haka ya daina ƙaruwa a gudu.",
+   "h": "1l7nrg6"
+  },
+  "phy-pl-01": {
+   "q": "Wace ce raka'ar SI ta tsayi (length)?",
+   "options": [
+    "kilogram",
+    "daƙiƙa (second)",
+    "lita (litre)",
+    "mita (metre)"
+   ],
+   "why": "Ana auna tsayi da mita.",
+   "h": "1xvbz6p"
+  },
+  "phy-pl-02": {
+   "q": "Wace na'ura ce ke auna mass?",
+   "options": [
+    "Ma'aunin nauyi (beam balance)",
+    "Sandar aunawa (ruler)",
+    "Ma'aunin zafi (thermometer)",
+    "Agogon ƙidaya (stopwatch)"
+   ],
+   "why": "Ma'aunin nauyi yana kwatantawa ko auna mass.",
+   "h": "yzq6jw"
+  },
+  "phy-pl-03": {
+   "q": "Wace na'ura ce ke auna lokaci?",
+   "options": [
+    "Ma'aunin zafi (thermometer)",
+    "Agogon ƙidaya (stopwatch)",
+    "Ammeter",
+    "Sandar aunawa (ruler)"
+   ],
+   "why": "Stopwatch yana auna tsawon lokacin da wani abu ya ɗauka.",
+   "h": "96dsd9"
+  },
+  "phy-pl-04": {
+   "q": "Tura ko ja ana kiransu",
+   "options": [
+    "zafi (heat)",
+    "gudu (speed)",
+    "ƙarfi (force)",
+    "mass"
+   ],
+   "why": "Tura da ja ƙarfi ne (forces).",
+   "h": "kp3zki"
+  },
+  "phy-pl-05": {
+   "q": "Wace kayan aiki ce ke auna yanayin zafi?",
+   "options": [
+    "Sandar aunawa (ruler)",
+    "Voltmeter",
+    "Ma'aunin nauyi (beam balance)",
+    "Ma'aunin zafi (thermometer)"
+   ],
+   "why": "Thermometer yana auna yadda abu ke da zafi ko sanyi.",
+   "h": "1fdhqkj"
+  },
+  "phy-pl-06": {
+   "q": "A matakin teku, ruwa tsantsa yana tafasa a wane yanayin zafi (°C)?",
+   "options": [
+    "100",
+    "0",
+    "50",
+    "212"
+   ],
+   "why": "Ruwa yana tafasa a 100 °C (212 shi ne yanayin zafi ɗaya a °F).",
+   "h": "140t88z"
+  },
+  "phy-pl-07": {
+   "q": "Wanne daga cikin waɗannan mai kyau ne wajen isar da wutar lantarki (conductor)?",
+   "options": [
+    "Roba (rubber)",
+    "Jan ƙarfe (copper)",
+    "Filastik",
+    "Itace"
+   ],
+   "why": "Ƙarafa kamar jan ƙarfe suna barin current ya gudana cikin sauƙi.",
+   "h": "1shj5qc"
+  },
+  "phy-pl-08": {
+   "q": "Kuzarin abu mai motsi ana kiransa",
+   "options": [
+    "potential energy",
+    "nuclear energy",
+    "kinetic energy",
+    "kuzarin sauti (sound energy)"
+   ],
+   "why": "Abubuwa masu motsi suna da kinetic energy.",
+   "h": "1jg0j35"
+  },
+  "phy-pl-09": {
+   "q": "Grams nawa ne a kilogram 1?",
+   "options": [
+    "100",
+    "10",
+    "10,000",
+    "1,000"
+   ],
+   "why": "Kilo yana nufin dubu ɗaya.",
+   "h": "1n8cnzu"
+  },
+  "phy-pl-10": {
+   "q": "Wace ce raka'ar SI ta lokaci?",
+   "options": [
+    "daƙiƙa (second)",
+    "minti (minute)",
+    "awa (hour)",
+    "rana (day)"
+   ],
+   "why": "Daƙiƙa ita ce raka'ar SI ta lokaci.",
+   "h": "ptqfss"
+  },
+  "phy-pl-11": {
+   "q": "Ana lissafin speed ta",
+   "options": [
+    "lokaci ÷ tazara",
+    "tazara ÷ lokaci",
+    "tazara × lokaci",
+    "mass ÷ lokaci"
+   ],
+   "why": "Speed = tazara ÷ lokaci.",
+   "h": "i858ns"
+  },
+  "phy-pl-12": {
+   "q": "Wace ce raka'ar SI ta force?",
+   "options": [
+    "joule",
+    "watt",
+    "newton",
+    "pascal"
+   ],
+   "why": "Ana auna ƙarfi da newtons (N).",
+   "h": "1ka48z5"
+  },
+  "phy-pl-13": {
+   "q": "Wace ce raka'ar SI ta energy?",
+   "options": [
+    "newton",
+    "watt",
+    "volt",
+    "joule"
+   ],
+   "why": "Ana auna energy da work da joules (J).",
+   "h": "10kiqiq"
+  },
+  "phy-pl-14": {
+   "q": "Zafi yana gudana daga",
+   "options": [
+    "abubuwa masu zafi zuwa masu sanyi",
+    "abubuwa masu sanyi zuwa masu zafi",
+    "manyan abubuwa zuwa ƙanana",
+    "abubuwa masu sauƙi zuwa masu nauyi"
+   ],
+   "why": "Zafi kullum yana gudana daga wuri mai zafi zuwa mai sanyi.",
+   "h": "1dbd0tf"
+  },
+  "phy-pl-15": {
+   "q": "Wace ce raka'ar SI ta electric current?",
+   "options": [
+    "volt",
+    "ampere",
+    "ohm",
+    "watt"
+   ],
+   "why": "Ana auna current da amperes (A).",
+   "h": "1bbo6vz"
+  },
+  "phy-pl-16": {
+   "q": "Wane ƙarfi ne ke hana zamewa tsakanin saman abubuwa biyu?",
+   "options": [
+    "Gravity",
+    "Maganaɗisu (magnetism)",
+    "Friction",
+    "Tension"
+   ],
+   "why": "Friction yana aiki a kan zamewa.",
+   "h": "n26pd8"
+  },
+  "phy-pl-17": {
+   "q": "Bas ya yi tafiyar 120 km a cikin awa 2. Nawa ne matsakaicin gudunsa?",
+   "options": [
+    "240 km/h",
+    "30 km/h",
+    "122 km/h",
+    "60 km/h"
+   ],
+   "why": "Speed = 120 ÷ 2 = 60 km/h.",
+   "h": "r8elnt"
+  },
+  "phy-pl-18": {
+   "q": "Abu mai mass na 5 kg yana ƙaruwa da 2 m/s². Nawa ne net force a kansa?",
+   "options": [
+    "10 N",
+    "2.5 N",
+    "7 N",
+    "3 N"
+   ],
+   "why": "F = ma = 5 × 2 = 10 N.",
+   "h": "pwxnmm"
+  },
+  "phy-pl-19": {
+   "q": "Ƙarfi na 20 N yana motsa abu 3 m a alkibla ɗaya da ƙarfin. Nawa ne aikin (work) da aka yi?",
+   "options": [
+    "23 J",
+    "60 J",
+    "17 J",
+    "6.7 J"
+   ],
+   "why": "Work = ƙarfi × tazara = 20 × 3 = 60 J.",
+   "h": "1lvuyri"
+  },
+  "phy-pl-20": {
+   "q": "Wace ce raka'ar SI ta temperature?",
+   "options": [
+    "digiri Celsius",
+    "digiri Fahrenheit",
+    "kelvin",
+    "joule"
+   ],
+   "why": "Kelvin (K) ita ce raka'ar tushe ta SI ta yanayin zafi.",
+   "h": "3gsxpw"
+  },
+  "phy-pl-21": {
+   "q": "Wutar lantarki ta 12 V tana tura current ta resistor na 4 Ω. Nawa ne current?",
+   "options": [
+    "48 A",
+    "8 A",
+    "16 A",
+    "3 A"
+   ],
+   "why": "I = V ÷ R = 12 ÷ 4 = 3 A.",
+   "h": "r7t8rt"
+  },
+  "phy-pl-22": {
+   "q": "Nawa ne volume na cube mai gefuna 3 cm?",
+   "options": [
+    "27 cm³",
+    "9 cm³",
+    "18 cm³",
+    "6 cm³"
+   ],
+   "why": "Volume = 3 × 3 × 3 = 27 cm³.",
+   "h": "1qmxy8c"
+  },
+  "phy-pl-23": {
+   "q": "Ɗauki g = 10 N/kg. Nawa ne nauyin (weight) abu mai mass na 6 kg?",
+   "options": [
+    "6 N",
+    "60 N",
+    "16 N",
+    "0.6 N"
+   ],
+   "why": "Weight = mass × g = 6 × 10 = 60 N.",
+   "h": "15eyos9"
+  },
+  "phy-pl-24": {
+   "q": "Inji yana yin aiki (work) na 600 J a cikin 10 s. Nawa ne ƙarfin aikinsa (power)?",
+   "options": [
+    "6,000 W",
+    "610 W",
+    "60 W",
+    "0.6 W"
+   ],
+   "why": "Power = work ÷ lokaci = 600 ÷ 10 = 60 W.",
+   "h": "mno7sh"
+  },
+  "phy-pl-25": {
+   "q": "Mota ta ƙara gudu daga 0 zuwa 20 m/s a cikin 5 s. Nawa ne acceleration ɗinta?",
+   "options": [
+    "100 m/s²",
+    "25 m/s²",
+    "0.25 m/s²",
+    "4 m/s²"
+   ],
+   "why": "a = canjin gudu ÷ lokaci = 20 ÷ 5 = 4 m/s².",
+   "h": "157ujr"
+  },
+  "phy-pl-26": {
+   "q": "Dokar Newton ta farko: abu yana ci gaba da hutunsa ko gudunsa mai tsayayye sai dai idan",
+   "options": [
+    "ƙarfi marar daidaito (unbalanced force)",
+    "gravity kawai",
+    "friction kawai",
+    "zafi"
+   ],
+   "why": "Ƙarfi marar daidaito (resultant) kaɗai ne ke canza motsi.",
+   "h": "583nxx"
+  },
+  "phy-pl-27": {
+   "q": "Ɗauki g = 10 N/kg. Ƙwallo mai mass 2 kg tana 5 m sama da ƙasa. Nawa ne potential energy ɗinta?",
+   "options": [
+    "10 J",
+    "100 J",
+    "7 J",
+    "50 J"
+   ],
+   "why": "PE = mgh = 2 × 10 × 5 = 100 J.",
+   "h": "1fue1i1"
+  },
+  "phy-pl-28": {
+   "q": "Trolley mai mass 3 kg yana motsi a 4 m/s. Nawa ne kinetic energy ɗinsa?",
+   "options": [
+    "12 J",
+    "48 J",
+    "24 J",
+    "6 J"
+   ],
+   "why": "KE = ½mv² = ½ × 3 × 16 = 24 J.",
+   "h": "89sgrb"
+  },
+  "phy-pl-29": {
+   "q": "Ta yaya zafi ke tafiya daga Rana zuwa Duniya ta sararin samaniya?",
+   "options": [
+    "Conduction (isar da zafi ta taɓawa)",
+    "Convection (zagayen zafi a ruwa ko iska)",
+    "Evaporation (ƙafewar ruwa)",
+    "Radiation (hasken zafi)"
+   ],
+   "why": "Radiation ba ya buƙatar wani abu da zai wuce ta cikinsa.",
+   "h": "wytri8"
+  },
+  "phy-pl-30": {
+   "q": "An haɗa resistors biyu na 6 Ω a series. Nawa ne jimillar resistance?",
+   "options": [
+    "12 Ω",
+    "3 Ω",
+    "6 Ω",
+    "36 Ω"
+   ],
+   "why": "A series, resistances suna haɗuwa: 6 + 6 = 12 Ω.",
+   "h": "3fwli6"
+  },
+  "phy-pl-31": {
+   "q": "Na'urar dumama tana jan 5 A daga wutar 220 V. Nawa ne power ɗinta?",
+   "options": [
+    "44 W",
+    "1,100 W",
+    "225 W",
+    "215 W"
+   ],
+   "why": "P = V × I = 220 × 5 = 1,100 W.",
+   "h": "1rssful"
+  },
+  "phy-pl-32": {
+   "q": "Toshe (block) yana da mass 500 g da volume 250 cm³. Nawa ne density ɗinsa?",
+   "options": [
+    "0.5 g/cm³",
+    "250 g/cm³",
+    "2 g/cm³",
+    "750 g/cm³"
+   ],
+   "why": "Density = mass ÷ volume = 500 ÷ 250 = 2 g/cm³.",
+   "h": "nkz2j5"
+  },
+  "phy-pl-33": {
+   "q": "An jefa ƙwallo sama, kuma tana a matsayinta mafi tsayi na ɗan lokaci. Nawa ne acceleration ɗinta a lokacin?",
+   "options": [
+    "Sifili",
+    "Kusan 10 m/s² zuwa sama",
+    "Mara iyaka (infinite)",
+    "Kusan 10 m/s² zuwa ƙasa"
+   ],
+   "why": "Gravity tana ci gaba da jan ƙwallon, don haka tana ci gaba da ƙaruwa a gudu zuwa ƙasa a kusan 10 m/s².",
+   "h": "18c6i5j"
+  },
+  "phy-pl-34": {
+   "q": "Mota mai mass 1,000 kg tana birki daidai-wa-daida daga 20 m/s zuwa tsayawa a cikin 4 s. Nawa ne ƙarfin birki?",
+   "options": [
+    "5,000 N",
+    "2,000 N",
+    "20,000 N",
+    "250 N"
+   ],
+   "why": "a = 20 ÷ 4 = 5 m/s². F = ma = 1,000 × 5 = 5,000 N.",
+   "h": "ts9jog"
+  },
+  "phy-pl-35": {
+   "q": "Na'ura tana ba da aiki mai amfani na 500 J daga kuzarin shigarwa na 800 J. Nawa ne efficiency ɗinta?",
+   "options": [
+    "37.5%",
+    "62.5%",
+    "160%",
+    "80%"
+   ],
+   "why": "Efficiency = 500 ÷ 800 × 100 = 62.5%.",
+   "h": "1g5ri55"
+  },
+  "phy-pl-36": {
+   "q": "Ɗauki g = 10 N/kg. Ɗalibi mai mass 60 kg ya hau matakala ta 5 m a cikin 10 s. Nawa ne power da ya samar?",
+   "options": [
+    "30 W",
+    "3,000 W",
+    "300 W",
+    "600 W"
+   ],
+   "why": "Work = 60 × 10 × 5 = 3,000 J. Power = 3,000 ÷ 10 = 300 W.",
+   "h": "u8uhq"
+  },
+  "phy-pl-37": {
+   "q": "Nawa ne kuzarin da ke ɗumama ruwa 2 kg da 10 °C? (c = 4,200 J/kg°C)",
+   "options": [
+    "8,400 J",
+    "42,000 J",
+    "840,000 J",
+    "84,000 J"
+   ],
+   "why": "Q = mcΔθ = 2 × 4,200 × 10 = 84,000 J.",
+   "h": "joq6ln"
+  },
+  "phy-pl-38": {
+   "q": "An haɗa resistors biyu na 6 Ω a parallel. Nawa ne jimillar resistance?",
+   "options": [
+    "3 Ω",
+    "12 Ω",
+    "6 Ω",
+    "36 Ω"
+   ],
+   "why": "1/R = 1/6 + 1/6 = 1/3, don haka R = 3 Ω.",
+   "h": "lj2x14"
+  },
+  "phy-pl-39": {
+   "q": "Na'urar dumama ta 2 kW tana aiki na awa 3. Nawa ne kuzarin da take amfani da shi?",
+   "options": [
+    "1.5 kWh",
+    "6 kWh",
+    "5 kWh",
+    "0.67 kWh"
+   ],
+   "why": "Energy = power × lokaci = 2 × 3 = 6 kWh.",
+   "h": "3loy6n"
+  },
+  "phy-pl-40": {
+   "q": "Ƙarfi na 200 N yana aiki a kan fili na 0.5 m². Nawa ne pressure?",
+   "options": [
+    "100 Pa",
+    "200.5 Pa",
+    "400 Pa",
+    "0.0025 Pa"
+   ],
+   "why": "Pressure = ƙarfi ÷ fili = 200 ÷ 0.5 = 400 Pa.",
+   "h": "o8hqxb"
+  },
+  "mth-pl-01": {
+   "q": "Nawa ne 17 + 37?",
+   "options": [
+    "64",
+    "44",
+    "55",
+    "54"
+   ],
+   "why": "17 + 37 = 54.",
+   "h": "1o89uyz"
+  },
+  "mth-pl-02": {
+   "q": "Nawa ne 1/2 na 46?",
+   "options": [
+    "23",
+    "92",
+    "44",
+    "2"
+   ],
+   "why": "Don samun 1/2 na lamba, raba ta da 2: 46 ÷ 2 = 23.",
+   "h": "1annwau"
+  },
+  "mth-pl-03": {
+   "q": "Wanne ya fi girma: 0.4 ko 0.31?",
+   "options": [
+    "0.31",
+    "0.4",
+    "Daidai suke",
+    "Ba za a iya sani ba"
+   ],
+   "why": "Fara kwatanta wurin cikin goma: 0.4 yana da 4 cikin goma, 0.31 kuma yana da 3 cikin goma ne kawai da wasu cikin ɗari.",
+   "h": "ujwbky"
+  },
+  "mth-pl-04": {
+   "q": "Nawa ne 10% na 170?",
+   "options": [
+    "1.7",
+    "1700",
+    "17",
+    "34"
+   ],
+   "why": "10% yana nufin kashi ɗaya cikin goma. 170 ÷ 10 = 17.",
+   "h": "bvndv2"
+  },
+  "mth-pl-05": {
+   "q": "Sauƙaƙa rabon 9:18.",
+   "options": [
+    "2:1",
+    "2:2",
+    "1:3",
+    "1:2"
+   ],
+   "why": "Raba ɓangarorin biyu da 9: 1:2.",
+   "h": "18fkw89"
+  },
+  "mth-pl-06": {
+   "q": "Warware x + 7 = 10.",
+   "options": [
+    "3",
+    "17",
+    "4",
+    "2"
+   ],
+   "why": "Ragi 7 daga ɓangarorin biyu: x = 10 − 7 = 3.",
+   "h": "17hox2q"
+  },
+  "mth-pl-07": {
+   "q": "Nawa ne 29 + 12?",
+   "options": [
+    "51",
+    "41",
+    "31",
+    "42"
+   ],
+   "why": "29 + 12 = 41.",
+   "h": "19njfzv"
+  },
+  "mth-pl-08": {
+   "q": "Nawa ne 1/10 na 150?",
+   "options": [
+    "1500",
+    "140",
+    "15",
+    "10"
+   ],
+   "why": "Don samun 1/10 na lamba, raba ta da 10: 150 ÷ 10 = 15.",
+   "h": "31pz4n"
+  },
+  "mth-pl-09": {
+   "q": "Kusanta 7,892 zuwa 100 mafi kusa.",
+   "options": [
+    "7,800",
+    "7,890",
+    "8,000",
+    "7,900"
+   ],
+   "why": "Duba lambar da ke hannun dama na wurin ɗaruruwa (hundreds). 5 ko fiye yana ƙara sama, ƙasa da 5 yana rage ƙasa.",
+   "h": "rkwfww"
+  },
+  "mth-pl-10": {
+   "q": "1/2 = ?/16. Wace lamba ce ta ɓace?",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "2"
+   ],
+   "why": "An ninka ƙasan kaso (denominator) da 8, don haka ninka samman kaso (numerator) da 8: 1 × 8 = 8.",
+   "h": "riyzxg"
+  },
+  "mth-pl-11": {
+   "q": "Kusanta 2.46 zuwa wuri 1 na decimal.",
+   "options": [
+    "2.4",
+    "2.5",
+    "2",
+    "2.46"
+   ],
+   "why": "Duba lambar wurin ɗari, wato 6. Ta kai 5 ko fiye, don haka ƙara sama: 2.5.",
+   "h": "1ia0il7"
+  },
+  "mth-pl-12": {
+   "q": "Nawa ne 25% na 184?",
+   "options": [
+    "92",
+    "18.4",
+    "46",
+    "36.8"
+   ],
+   "why": "25% kwata ne (quarter): 184 ÷ 4 = 46.",
+   "h": "1fhlxbz"
+  },
+  "mth-pl-13": {
+   "q": "3:5 = 21:?  Wace lamba ce ta ɓace?",
+   "options": [
+    "36",
+    "34",
+    "12",
+    "35"
+   ],
+   "why": "An ninka ɓangarorin biyu da 7: 5 × 7 = 35.",
+   "h": "wv9q60"
+  },
+  "mth-pl-14": {
+   "q": "Nawa ne 9a idan a = 7?",
+   "options": [
+    "63",
+    "16",
+    "64",
+    "62"
+   ],
+   "why": "9a yana nufin 9 × a = 9 × 7 = 63.",
+   "h": "iwdz24"
+  },
+  "mth-pl-15": {
+   "q": "Nawa ne 788 − 166?",
+   "options": [
+    "632",
+    "622",
+    "612",
+    "722"
+   ],
+   "why": "788 − 166 = 622. Aro daga wuri na gaba idan lamba ta yi ƙanƙanta.",
+   "h": "8f5vj5"
+  },
+  "mth-pl-16": {
+   "q": "1/2 = ?/8. Wace lamba ce ta ɓace?",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "why": "An ninka ƙasan kaso (denominator) da 4, don haka ninka samman kaso (numerator) da 4: 1 × 4 = 4.",
+   "h": "z50t3h"
+  },
+  "mth-pl-17": {
+   "q": "Nawa ne 3,217 + 1,901?",
+   "options": [
+    "5,128",
+    "5,108",
+    "5,218",
+    "5,118"
+   ],
+   "why": "Ƙara wuri-wuri, kuma ka ɗauka idan wuri ya kai 10: 5,118.",
+   "h": "45cob8"
+  },
+  "mth-pl-18": {
+   "q": "Sauƙaƙa 77/84.",
+   "options": [
+    "11/12",
+    "12/11",
+    "12/12",
+    "11/13"
+   ],
+   "why": "Raba sama da ƙasa da 7: 77/84 = 11/12.",
+   "h": "1heqxqg"
+  },
+  "mth-pl-19": {
+   "q": "Nawa ne 8.29 − 6.13?",
+   "options": [
+    "2.26",
+    "2.16",
+    "2.06",
+    "2.17"
+   ],
+   "why": "Daidaita alamomin decimal sannan ka ragi wuri-wuri: 2.16.",
+   "h": "arqubj"
+  },
+  "mth-pl-20": {
+   "q": "Nawa ne 35% na 520?",
+   "options": [
+    "1820",
+    "338",
+    "182",
+    "187"
+   ],
+   "why": "35% na 520 = 35 ÷ 100 × 520 = 182.",
+   "h": "vmgprp"
+  },
+  "mth-pl-21": {
+   "q": "Raba ₦4,500 a rabon 4:5. Nawa ne ƙaramin sashe?",
+   "options": [
+    "₦2,500",
+    "₦2,250",
+    "₦2,900",
+    "₦2,000"
+   ],
+   "why": "Akwai sassa 9 daidai da juna. Sashe ɗaya ₦500 ne, don haka ƙaramin sashe ₦2,000.",
+   "h": "1dzp64"
+  },
+  "mth-pl-22": {
+   "q": "Warware 6x = 24.",
+   "options": [
+    "4",
+    "144",
+    "10",
+    "18"
+   ],
+   "why": "Raba ɓangarorin biyu da 6: x = 24 ÷ 6 = 4.",
+   "h": "5347k"
+  },
+  "mth-pl-23": {
+   "q": "Nawa ne 6,382 + 2,616?",
+   "options": [
+    "9,008",
+    "8,998",
+    "8,988",
+    "9,098"
+   ],
+   "why": "Ƙara wuri-wuri, kuma ka ɗauka idan wuri ya kai 10: 8,998.",
+   "h": "mr3hd8"
+  },
+  "mth-pl-24": {
+   "q": "Sauƙaƙa 2/22.",
+   "options": [
+    "11/1",
+    "2/11",
+    "1/11",
+    "1/12"
+   ],
+   "why": "Raba sama da ƙasa da 2: 2/22 = 1/11.",
+   "h": "ixexbp"
+  },
+  "mth-pl-25": {
+   "q": "Nawa ne 33 × 20?",
+   "options": [
+    "670",
+    "650",
+    "760",
+    "660"
+   ],
+   "why": "33 × 20 = 660.",
+   "h": "1vk0x34"
+  },
+  "mth-pl-26": {
+   "q": "Nawa ne 3/4 + 5/6?",
+   "options": [
+    "1 7/12",
+    "4/5",
+    "8/10",
+    "2/3"
+   ],
+   "why": "Yi amfani da ƙasan kaso ɗaya, wato 12: 9/12 + 10/12 = 19/12 = 1 7/12.",
+   "h": "gqq80t"
+  },
+  "mth-pl-27": {
+   "q": "Nawa ne 5.03 × 100?",
+   "options": [
+    "50.3",
+    "503",
+    "5030",
+    "5.03"
+   ],
+   "why": "Ninka da 100 yana motsa alamar decimal wurare biyu zuwa dama.",
+   "h": "1200ehu"
+  },
+  "mth-pl-28": {
+   "q": "Buhun shinkafa yana kan ₦1,700. Farashi ya ƙaru da 10%. Nawa ne sabon farashi?",
+   "options": [
+    "₦170",
+    "₦1,530",
+    "₦1,870",
+    "₦1,710"
+   ],
+   "why": "10% na ₦1,700 shi ne ₦170. Ƙara shi a tsohon farashi: ₦1,870.",
+   "h": "1r2hh63"
+  },
+  "mth-pl-29": {
+   "q": "Alƙaluma 3 suna kan ₦150. Nawa ne alƙaluma 11?",
+   "options": [
+    "₦161",
+    "₦1,650",
+    "₦600",
+    "₦550"
+   ],
+   "why": "Alƙalami ɗaya yana kan ₦150 ÷ 3 = ₦50. Don haka alƙaluma 11 suna kan ₦550.",
+   "h": "1kgp5g3"
+  },
+  "mth-pl-30": {
+   "q": "Warware 7x − 12 = 51.",
+   "options": [
+    "9",
+    "63",
+    "10",
+    "8"
+   ],
+   "why": "Ƙara 12: 7x = 63. Sannan raba da 7: x = 9.",
+   "h": "g12l19"
+  },
+  "mth-pl-31": {
+   "q": "Nawa ne 207 ÷ 9?",
+   "options": [
+    "24",
+    "23",
+    "22",
+    "33"
+   ],
+   "why": "9 × 23 = 207, don haka 207 ÷ 9 = 23.",
+   "h": "1awsl4o"
+  },
+  "mth-pl-32": {
+   "q": "Nawa ne 3/4 + 7/8?",
+   "options": [
+    "5/6",
+    "10/12",
+    "1 5/8",
+    "1 1/4"
+   ],
+   "why": "Yi amfani da ƙasan kaso ɗaya, wato 8: 6/8 + 7/8 = 13/8 = 1 5/8.",
+   "h": "14my5f4"
+  },
+  "mth-pl-33": {
+   "q": "Nawa ne 19 + 5 × 3 − 3?",
+   "options": [
+    "69",
+    "37",
+    "34",
+    "31"
+   ],
+   "why": "Fara ninkawa: 5 × 3 = 15. Sannan 19 + 15 − 3 = 31.",
+   "h": "9fcs7h"
+  },
+  "mth-pl-34": {
+   "q": "Nawa ne 1/6 × 1/5?",
+   "options": [
+    "1/30",
+    "5/6",
+    "2/11",
+    "1/11"
+   ],
+   "why": "Ninka samman kaso da samman kaso, ƙasan kaso da ƙasan kaso: 1/30, sannan ka sauƙaƙa zuwa 1/30.",
+   "h": "e2uuq7"
+  },
+  "mth-pl-35": {
+   "q": "Rubuta 7/20 a matsayin decimal.",
+   "options": [
+    "0.720",
+    "0.35",
+    "3.5",
+    "0.035"
+   ],
+   "why": "Raba samman kaso (numerator) da ƙasan kaso (denominator): 7 ÷ 20 = 0.35.",
+   "h": "cv78qz"
+  },
+  "mth-pl-36": {
+   "q": "12 cikin 240 kashi nawa ne cikin ɗari?",
+   "options": [
+    "12%",
+    "15%",
+    "5%",
+    "95%"
+   ],
+   "why": "(12 ÷ 240) × 100 = 5%.",
+   "h": "1iwegda"
+  },
+  "mth-pl-37": {
+   "q": "Rabon yara maza zuwa mata a aji shi ne 2:7. Akwai maza 22. Ɗalibai nawa ne a ajin?",
+   "options": [
+    "77",
+    "29",
+    "110",
+    "99"
+   ],
+   "why": "Sashe ɗaya ɗalibai 11 ne. Jimillar sassa: 9. Don haka 9 × 11 = 99 ɗalibai.",
+   "h": "ve6gfb"
+  },
+  "mth-pl-38": {
+   "q": "Faɗaɗa 4(x + 7).",
+   "options": [
+    "4x + 28",
+    "4x + 7",
+    "x + 28",
+    "4x + 11"
+   ],
+   "why": "Ninka sassan biyu da ke cikin baka da 4: 4x + 28.",
+   "h": "15ijzic"
+  },
+  "mth-pl-39": {
+   "q": "Nawa ne 4 + 9 × 8 − 4?",
+   "options": [
+    "100",
+    "72",
+    "80",
+    "64"
+   ],
+   "why": "Fara ninkawa: 9 × 8 = 72. Sannan 4 + 72 − 4 = 72.",
+   "h": "1138sze"
+  },
+  "mth-pl-40": {
+   "q": "Nawa ne 3/4 ÷ 3/5?",
+   "options": [
+    "9/20",
+    "4/5",
+    "1 1/4",
+    "1 1/7"
+   ],
+   "why": "Don raba da kaso, ninka da reciprocal ɗinsa: 3/4 × 5/3 = 1 1/4.",
+   "h": "o33e7y"
+  },
+  "mth-1-q01": {
+   "q": "Nawa ne 11 + 44?",
+   "options": [
+    "65",
+    "45",
+    "56",
+    "55"
+   ],
+   "why": "11 + 44 = 55.",
+   "h": "1dv3ij0"
+  },
+  "mth-1-q02": {
+   "q": "Nawa ne 40 + 27?",
+   "options": [
+    "67",
+    "77",
+    "57",
+    "68"
+   ],
+   "why": "40 + 27 = 67.",
+   "h": "xaelh3"
+  },
+  "mth-1-q03": {
+   "q": "Nawa ne 681 − 105?",
+   "options": [
+    "586",
+    "576",
+    "566",
+    "676"
+   ],
+   "why": "681 − 105 = 576. Aro daga wuri na gaba idan lamba ta yi ƙanƙanta.",
+   "h": "92p4q5"
+  },
+  "mth-1-q04": {
+   "q": "Nawa ne 521 − 165?",
+   "options": [
+    "366",
+    "346",
+    "356",
+    "456"
+   ],
+   "why": "521 − 165 = 356. Aro daga wuri na gaba idan lamba ta yi ƙanƙanta.",
+   "h": "1uouxs3"
+  },
+  "mth-1-q05": {
+   "q": "Nawa ne 2,145 + 2,264?",
+   "options": [
+    "4,419",
+    "4,399",
+    "4,509",
+    "4,409"
+   ],
+   "why": "Ƙara wuri-wuri, kuma ka ɗauka idan wuri ya kai 10: 4,409.",
+   "h": "1lurlgj"
+  },
+  "mth-1-q06": {
+   "q": "Wace lamba ce ta fi girma: 2,290, 2,299, 2,316, 2,339?",
+   "options": [
+    "2,339",
+    "2,290",
+    "2,299",
+    "2,316"
+   ],
+   "why": "Kwatanta lambobi daga hagu. Mafi girma ita ce 2,339.",
+   "h": "16kfp2c"
+  },
+  "mth-1-q07": {
+   "q": "Nawa ne 672 ÷ 7?",
+   "options": [
+    "97",
+    "96",
+    "95",
+    "106"
+   ],
+   "why": "7 × 96 = 672, don haka 672 ÷ 7 = 96.",
+   "h": "wkybe3"
+  },
+  "mth-1-q08": {
+   "q": "Nawa ne 40 × 17?",
+   "options": [
+    "690",
+    "670",
+    "680",
+    "780"
+   ],
+   "why": "40 × 17 = 680.",
+   "h": "1ychuhq"
+  },
+  "mth-1-q09": {
+   "q": "Mene ne mafi ƙanƙantar ninki na gama gari (lowest common multiple, LCM) na 6 da 8?",
+   "options": [
+    "48",
+    "2",
+    "14",
+    "24"
+   ],
+   "why": "Jera ninkin kowace lamba. Mafi ƙanƙantar da suke tarayya a kai ita ce 24.",
+   "h": "1slj4db"
+  },
+  "mth-1-q10": {
+   "q": "Mene ne mafi ƙanƙantar ninki na gama gari (lowest common multiple, LCM) na 12 da 18?",
+   "options": [
+    "36",
+    "216",
+    "6",
+    "30"
+   ],
+   "why": "Jera ninkin kowace lamba. Mafi ƙanƙantar da suke tarayya a kai ita ce 36.",
+   "h": "18b0lza"
+  },
+  "mth-2-q01": {
+   "q": "Nawa ne 1/10 na 220?",
+   "options": [
+    "2200",
+    "210",
+    "10",
+    "22"
+   ],
+   "why": "Don samun 1/10 na lamba, raba ta da 10: 220 ÷ 10 = 22.",
+   "h": "1lh3cvz"
+  },
+  "mth-2-q02": {
+   "q": "Nawa ne 1/4 na 16?",
+   "options": [
+    "4",
+    "64",
+    "12",
+    "5"
+   ],
+   "why": "Don samun 1/4 na lamba, raba ta da 4: 16 ÷ 4 = 4.",
+   "h": "1llnqer"
+  },
+  "mth-2-q03": {
+   "q": "1/3 = ?/21. Wace lamba ce ta ɓace?",
+   "options": [
+    "8",
+    "7",
+    "6",
+    "3"
+   ],
+   "why": "An ninka ƙasan kaso (denominator) da 7, don haka ninka samman kaso (numerator) da 7: 1 × 7 = 7.",
+   "h": "7cttlf"
+  },
+  "mth-2-q04": {
+   "q": "3/4 = ?/16. Wace lamba ce ta ɓace?",
+   "options": [
+    "13",
+    "11",
+    "12",
+    "7"
+   ],
+   "why": "An ninka ƙasan kaso (denominator) da 4, don haka ninka samman kaso (numerator) da 4: 3 × 4 = 12.",
+   "h": "1fdaxvz"
+  },
+  "mth-2-q05": {
+   "q": "Sauƙaƙa 7/84.",
+   "options": [
+    "12/1",
+    "2/12",
+    "1/13",
+    "1/12"
+   ],
+   "why": "Raba sama da ƙasa da 7: 7/84 = 1/12.",
+   "h": "zetyq5"
+  },
+  "mth-2-q06": {
+   "q": "Sauƙaƙa 45/50.",
+   "options": [
+    "9/10",
+    "10/9",
+    "10/10",
+    "9/11"
+   ],
+   "why": "Raba sama da ƙasa da 5: 45/50 = 9/10.",
+   "h": "1c72z78"
+  },
+  "mth-2-q07": {
+   "q": "Nawa ne 3/4 + 1/6?",
+   "options": [
+    "2/5",
+    "11/12",
+    "4/10",
+    "1/3"
+   ],
+   "why": "Yi amfani da ƙasan kaso ɗaya, wato 12: 9/12 + 2/12 = 11/12 = 11/12.",
+   "h": "1mo9477"
+  },
+  "mth-2-q08": {
+   "q": "Nawa ne 2/3 + 1/6?",
+   "options": [
+    "1/3",
+    "3/9",
+    "5/6",
+    "1/2"
+   ],
+   "why": "Yi amfani da ƙasan kaso ɗaya, wato 6: 4/6 + 1/6 = 5/6 = 5/6.",
+   "h": "eupd61"
+  },
+  "mth-2-q09": {
+   "q": "Nawa ne 4/7 × 2/3?",
+   "options": [
+    "6/7",
+    "3/5",
+    "8/10",
+    "8/21"
+   ],
+   "why": "Ninka samman kaso da samman kaso, ƙasan kaso da ƙasan kaso: 8/21, sannan ka sauƙaƙa zuwa 8/21.",
+   "h": "vm6exx"
+  },
+  "mth-2-q10": {
+   "q": "Nawa ne 3/4 na 88?",
+   "options": [
+    "66",
+    "22",
+    "264",
+    "70"
+   ],
+   "why": "Nemo 1/4 tukuna: 88 ÷ 4 = 22. Sannan ninka da 3: 66.",
+   "h": "k8ubte"
+  },
+  "mth-3-q01": {
+   "q": "Wanne ya fi girma: 0.9 ko 0.83?",
+   "options": [
+    "0.83",
+    "Daidai suke",
+    "Ba za a iya sani ba",
+    "0.9"
+   ],
+   "why": "Fara kwatanta wurin cikin goma: 0.9 yana da 9 cikin goma, 0.83 kuma yana da 8 cikin goma ne kawai da wasu cikin ɗari.",
+   "h": "1f8al2o"
+  },
+  "mth-3-q02": {
+   "q": "Wanne ya fi girma: 0.4 ko 0.38?",
+   "options": [
+    "0.4",
+    "0.38",
+    "Daidai suke",
+    "Ba za a iya sani ba"
+   ],
+   "why": "Fara kwatanta wurin cikin goma: 0.4 yana da 4 cikin goma, 0.38 kuma yana da 3 cikin goma ne kawai da wasu cikin ɗari.",
+   "h": "62vjx3"
+  },
+  "mth-3-q03": {
+   "q": "Kusanta 3.88 zuwa wuri 1 na decimal.",
+   "options": [
+    "3.8",
+    "3.9",
+    "4",
+    "3.88"
+   ],
+   "why": "Duba lambar wurin ɗari, wato 8. Ta kai 5 ko fiye, don haka ƙara sama: 3.9.",
+   "h": "1g7izk"
+  },
+  "mth-3-q04": {
+   "q": "Kusanta 8.50 zuwa wuri 1 na decimal.",
+   "options": [
+    "8.6",
+    "9",
+    "8.5",
+    "8.50"
+   ],
+   "why": "Duba lambar wurin ɗari, wato 0. Ta gaza 5, don haka rage ƙasa: 8.5.",
+   "h": "ntyklf"
+  },
+  "mth-3-q05": {
+   "q": "Nawa ne 8.18 − 7.42?",
+   "options": [
+    "0.86",
+    "0.66",
+    "0.77",
+    "0.76"
+   ],
+   "why": "Daidaita alamomin decimal sannan ka ragi wuri-wuri: 0.76.",
+   "h": "1c99xsu"
+  },
+  "mth-3-q06": {
+   "q": "Nawa ne 3.16 + 4.36?",
+   "options": [
+    "7.52",
+    "7.62",
+    "7.42",
+    "7.53"
+   ],
+   "why": "Daidaita alamomin decimal sannan ka ƙara wuri-wuri: 7.52.",
+   "h": "1o6ajcm"
+  },
+  "mth-3-q07": {
+   "q": "Nawa ne 9.34 × 10?",
+   "options": [
+    "9.34",
+    "93.4",
+    "934",
+    "0.934"
+   ],
+   "why": "Ninka da 10 yana motsa alamar decimal wuri ɗaya zuwa dama.",
+   "h": "1lruxgr"
+  },
+  "mth-3-q08": {
+   "q": "Nawa ne 8.15 × 10?",
+   "options": [
+    "8.15",
+    "815",
+    "81.5",
+    "0.815"
+   ],
+   "why": "Ninka da 10 yana motsa alamar decimal wuri ɗaya zuwa dama.",
+   "h": "rt3pzn"
+  },
+  "mth-3-q09": {
+   "q": "Nawa ne 11.4 ÷ 3?",
+   "options": [
+    "0.38",
+    "38",
+    "3.9",
+    "3.8"
+   ],
+   "why": "11.4 ÷ 3 = 3.8, domin 3.8 × 3 = 11.4.",
+   "h": "1dt5tal"
+  },
+  "mth-3-q10": {
+   "q": "Rubuta 3/5 a matsayin decimal.",
+   "options": [
+    "0.6",
+    "0.35",
+    "6",
+    "0.06"
+   ],
+   "why": "Raba samman kaso (numerator) da ƙasan kaso (denominator): 3 ÷ 5 = 0.6.",
+   "h": "1wu2npy"
+  },
+  "mth-4-q01": {
+   "q": "Nawa ne 10% na 80?",
+   "options": [
+    "0.8",
+    "800",
+    "16",
+    "8"
+   ],
+   "why": "10% yana nufin kashi ɗaya cikin goma. 80 ÷ 10 = 8.",
+   "h": "1ktllda"
+  },
+  "mth-4-q02": {
+   "q": "Nawa ne 10% na 60?",
+   "options": [
+    "6",
+    "0.6",
+    "600",
+    "12"
+   ],
+   "why": "10% yana nufin kashi ɗaya cikin goma. 60 ÷ 10 = 6.",
+   "h": "j81fve"
+  },
+  "mth-4-q03": {
+   "q": "Nawa ne 25% na 92?",
+   "options": [
+    "46",
+    "23",
+    "9.2",
+    "18.4"
+   ],
+   "why": "25% kwata ne (quarter): 92 ÷ 4 = 23.",
+   "h": "18fia2e"
+  },
+  "mth-4-q04": {
+   "q": "Nawa ne 25% na 120?",
+   "options": [
+    "60",
+    "12",
+    "30",
+    "24"
+   ],
+   "why": "25% kwata ne (quarter): 120 ÷ 4 = 30.",
+   "h": "wg2hlh"
+  },
+  "mth-4-q05": {
+   "q": "Nawa ne 75% na 280?",
+   "options": [
+    "2100",
+    "70",
+    "215",
+    "210"
+   ],
+   "why": "75% na 280 = 75 ÷ 100 × 280 = 210.",
+   "h": "13fal4j"
+  },
+  "mth-4-q06": {
+   "q": "Nawa ne 45% na 80?",
+   "options": [
+    "36",
+    "360",
+    "44",
+    "41"
+   ],
+   "why": "45% na 80 = 45 ÷ 100 × 80 = 36.",
+   "h": "14s5b3e"
+  },
+  "mth-4-q07": {
+   "q": "Buhun shinkafa yana kan ₦900. Farashi ya ƙaru da 50%. Nawa ne sabon farashi?",
+   "options": [
+    "₦450",
+    "₦1,350",
+    "₦950",
+    "₦1,800"
+   ],
+   "why": "50% na ₦900 shi ne ₦450. Ƙara shi a tsohon farashi: ₦1,350.",
+   "h": "12e1w42"
+  },
+  "mth-4-q08": {
+   "q": "Buhun shinkafa yana kan ₦1,600. Farashi ya ƙaru da 50%. Nawa ne sabon farashi?",
+   "options": [
+    "₦800",
+    "₦1,650",
+    "₦2,400",
+    "₦3,200"
+   ],
+   "why": "50% na ₦1,600 shi ne ₦800. Ƙara shi a tsohon farashi: ₦2,400.",
+   "h": "15w9ms0"
+  },
+  "mth-4-q09": {
+   "q": "10 cikin 200 kashi nawa ne cikin ɗari?",
+   "options": [
+    "10%",
+    "15%",
+    "95%",
+    "5%"
+   ],
+   "why": "(10 ÷ 200) × 100 = 5%.",
+   "h": "q5si5q"
+  },
+  "mth-4-q10": {
+   "q": "105 cikin 140 kashi nawa ne cikin ɗari?",
+   "options": [
+    "75%",
+    "105%",
+    "85%",
+    "25%"
+   ],
+   "why": "(105 ÷ 140) × 100 = 75%.",
+   "h": "j73vhz"
+  },
+  "mth-5-q01": {
+   "q": "Sauƙaƙa rabon 6:9.",
+   "options": [
+    "3:2",
+    "3:3",
+    "2:4",
+    "2:3"
+   ],
+   "why": "Raba ɓangarorin biyu da 3: 2:3.",
+   "h": "1iuu9ho"
+  },
+  "mth-5-q02": {
+   "q": "Sauƙaƙa rabon 16:24.",
+   "options": [
+    "2:3",
+    "3:2",
+    "3:3",
+    "2:4"
+   ],
+   "why": "Raba ɓangarorin biyu da 8: 2:3.",
+   "h": "1wmlto7"
+  },
+  "mth-5-q03": {
+   "q": "6:7 = 24:?  Wace lamba ce ta ɓace?",
+   "options": [
+    "29",
+    "28",
+    "27",
+    "11"
+   ],
+   "why": "An ninka ɓangarorin biyu da 4: 7 × 4 = 28.",
+   "h": "1xlm1e5"
+  },
+  "mth-5-q04": {
+   "q": "1:2 = 4:?  Wace lamba ce ta ɓace?",
+   "options": [
+    "9",
+    "7",
+    "8",
+    "6"
+   ],
+   "why": "An ninka ɓangarorin biyu da 4: 2 × 4 = 8.",
+   "h": "flvl7g"
+  },
+  "mth-5-q05": {
+   "q": "Raba ₦8,400 a rabon 3:4. Nawa ne ƙaramin sashe?",
+   "options": [
+    "₦4,800",
+    "₦4,200",
+    "₦4,300",
+    "₦3,600"
+   ],
+   "why": "Akwai sassa 7 daidai da juna. Sashe ɗaya ₦1,200 ne, don haka ƙaramin sashe ₦3,600.",
+   "h": "5q38g5"
+  },
+  "mth-5-q06": {
+   "q": "Raba ₦9,000 a rabon 4:5. Nawa ne babban sashe?",
+   "options": [
+    "₦5,000",
+    "₦4,000",
+    "₦4,500",
+    "₦5,900"
+   ],
+   "why": "Akwai sassa 9 daidai da juna. Sashe ɗaya ₦1,000 ne, don haka babban sashe ₦5,000.",
+   "h": "c2b0ri"
+  },
+  "mth-5-q07": {
+   "q": "Alƙaluma 6 suna kan ₦1,020. Nawa ne alƙaluma 9?",
+   "options": [
+    "₦1,029",
+    "₦1,530",
+    "₦9,180",
+    "₦1,700"
+   ],
+   "why": "Alƙalami ɗaya yana kan ₦1,020 ÷ 6 = ₦170. Don haka alƙaluma 9 suna kan ₦1,530.",
+   "h": "pbxwz4"
+  },
+  "mth-5-q08": {
+   "q": "Alƙaluma 4 suna kan ₦120. Nawa ne alƙaluma 5?",
+   "options": [
+    "₦125",
+    "₦600",
+    "₦150",
+    "₦180"
+   ],
+   "why": "Alƙalami ɗaya yana kan ₦120 ÷ 4 = ₦30. Don haka alƙaluma 5 suna kan ₦150.",
+   "h": "h6nfm8"
+  },
+  "mth-5-q09": {
+   "q": "Rabon yara maza zuwa mata a aji shi ne 5:2. Akwai maza 15. Ɗalibai nawa ne a ajin?",
+   "options": [
+    "6",
+    "17",
+    "24",
+    "21"
+   ],
+   "why": "Sashe ɗaya ɗalibai 3 ne. Jimillar sassa: 7. Don haka 7 × 3 = 21 ɗalibai.",
+   "h": "v25u08"
+  },
+  "mth-5-q10": {
+   "q": "Rabon yara maza zuwa mata a aji shi ne 1:4. Akwai maza 9. Ɗalibai nawa ne a ajin?",
+   "options": [
+    "45",
+    "36",
+    "13",
+    "54"
+   ],
+   "why": "Sashe ɗaya ɗalibai 9 ne. Jimillar sassa: 5. Don haka 5 × 9 = 45 ɗalibai.",
+   "h": "1hvi0n3"
+  },
+  "mth-6-q01": {
+   "q": "Warware x + 13 = 41.",
+   "options": [
+    "54",
+    "29",
+    "27",
+    "28"
+   ],
+   "why": "Ragi 13 daga ɓangarorin biyu: x = 41 − 13 = 28.",
+   "h": "11d2joa"
+  },
+  "mth-6-q02": {
+   "q": "Warware x + 4 = 15.",
+   "options": [
+    "11",
+    "19",
+    "12",
+    "10"
+   ],
+   "why": "Ragi 4 daga ɓangarorin biyu: x = 15 − 4 = 11.",
+   "h": "13iphnx"
+  },
+  "mth-6-q03": {
+   "q": "Nawa ne 4a idan a = 8?",
+   "options": [
+    "12",
+    "32",
+    "33",
+    "31"
+   ],
+   "why": "4a yana nufin 4 × a = 4 × 8 = 32.",
+   "h": "suhxx2"
+  },
+  "mth-6-q04": {
+   "q": "Nawa ne 4x + 4 idan x = 5?",
+   "options": [
+    "13",
+    "36",
+    "24",
+    "16"
+   ],
+   "why": "4 × 5 + 4 = 20 + 4 = 24.",
+   "h": "8ez7p1"
+  },
+  "mth-6-q05": {
+   "q": "Warware x − 15 = 1.",
+   "options": [
+    "-14",
+    "15",
+    "1",
+    "16"
+   ],
+   "why": "Ƙara 15 a ɓangarorin biyu: x = 1 + 15 = 16.",
+   "h": "nmsems"
+  },
+  "mth-6-q06": {
+   "q": "Warware x − 8 = 8.",
+   "options": [
+    "16",
+    "0",
+    "64",
+    "8"
+   ],
+   "why": "Ƙara 8 a ɓangarorin biyu: x = 8 + 8 = 16.",
+   "h": "197ock3"
+  },
+  "mth-6-q07": {
+   "q": "Warware 5x − 15 = 35.",
+   "options": [
+    "50",
+    "10",
+    "11",
+    "9"
+   ],
+   "why": "Ƙara 15: 5x = 50. Sannan raba da 5: x = 10.",
+   "h": "1mxw27z"
+  },
+  "mth-6-q08": {
+   "q": "Warware 2x + 10 = 34.",
+   "options": [
+    "24",
+    "13",
+    "12",
+    "11"
+   ],
+   "why": "Ragi 10: 2x = 24. Sannan raba da 2: x = 12.",
+   "h": "1qw63nk"
+  },
+  "mth-6-q09": {
+   "q": "Faɗaɗa 2(x + 2).",
+   "options": [
+    "2x + 2",
+    "x + 4",
+    "3x + 4",
+    "2x + 4"
+   ],
+   "why": "Ninka sassan biyu da ke cikin baka da 2: 2x + 4.",
+   "h": "eurn77"
+  },
+  "mth-6-q10": {
+   "q": "Sauƙaƙa 3x + 11 + 5x − 4.",
+   "options": [
+    "8x + 7",
+    "8x + 15",
+    "15x + 7",
+    "7x + 8"
+   ],
+   "why": "Haɗa sassan x: 8x. Haɗa lambobin: 11 − 4 = 7.",
+   "h": "zxt5d2"
+  },
+  "phy-1-q01": {
+   "q": "Wace ce raka'ar SI ta mass?",
+   "options": [
+    "gram",
+    "tonne",
+    "newton",
+    "kilogram"
+   ],
+   "why": "Kilogram ita ce raka'ar SI ta mass.",
+   "h": "19l3uca"
+  },
+  "phy-1-q02": {
+   "q": "Wane adadi ne ake aunawa da daƙiƙa?",
+   "options": [
+    "Lokaci (time)",
+    "Tsayi (length)",
+    "Mass",
+    "Volume"
+   ],
+   "why": "Daƙiƙa tana auna lokaci.",
+   "h": "36vl65"
+  },
+  "phy-1-q03": {
+   "q": "Wace na'ura ce ke auna volume na ruwa?",
+   "options": [
+    "Sandar aunawa (ruler)",
+    "Measuring cylinder",
+    "Agogon ƙidaya (stopwatch)",
+    "Ma'aunin zafi (thermometer)"
+   ],
+   "why": "Measuring cylinder yana da ma'aunin volume.",
+   "h": "1hyunup"
+  },
+  "phy-1-q04": {
+   "q": "Mita nawa ne a 150 cm?",
+   "options": [
+    "15 m",
+    "0.15 m",
+    "1.5 m",
+    "150 m"
+   ],
+   "why": "100 cm = 1 m, don haka 150 cm = 1.5 m.",
+   "h": "8y0v0c"
+  },
+  "phy-1-q05": {
+   "q": "Prefix na \"kilo\" yana nufin",
+   "options": [
+    "100",
+    "10",
+    "1/1,000",
+    "1,000"
+   ],
+   "why": "Kilo yana nufin dubu ɗaya.",
+   "h": "adwrze"
+  },
+  "phy-1-q06": {
+   "q": "Rectangle yana da tsawon 8 m da faɗin 5 m. Nawa ne area ɗinsa?",
+   "options": [
+    "40 m²",
+    "13 m²",
+    "26 m²",
+    "40 m"
+   ],
+   "why": "Area = 8 × 5 = 40 mita murabba'i.",
+   "h": "ci3wu"
+  },
+  "phy-1-q07": {
+   "q": "Samfuri yana da mass 200 g da volume 50 cm³. Nawa ne density ɗinsa?",
+   "options": [
+    "0.25 g/cm³",
+    "4 g/cm³",
+    "150 g/cm³",
+    "10,000 g/cm³"
+   ],
+   "why": "Density = 200 ÷ 50 = 4 g/cm³.",
+   "h": "18lzkfo"
+  },
+  "phy-1-q08": {
+   "q": "Wanne daga cikin waɗannan scalar quantity ne (ba shi da alkibla)?",
+   "options": [
+    "Velocity",
+    "Force",
+    "Mass",
+    "Displacement"
+   ],
+   "why": "Mass yana da girma kawai. Velocity, force da displacement suna da alkibla.",
+   "h": "eazc3n"
+  },
+  "phy-1-q09": {
+   "q": "Canza 36 km/h zuwa m/s.",
+   "options": [
+    "3.6 m/s",
+    "36 m/s",
+    "129.6 m/s",
+    "10 m/s"
+   ],
+   "why": "36 × 1,000 m ÷ 3,600 s = 10 m/s.",
+   "h": "1lx29vv"
+  },
+  "phy-1-q10": {
+   "q": "Tsawon 0.0045 m idan an rubuta shi a standard form shi ne",
+   "options": [
+    "4.5 × 10⁻³ m",
+    "4.5 × 10⁻² m",
+    "4.5 × 10⁻⁴ m",
+    "4.5 × 10³ m"
+   ],
+   "why": "Motsa alamar decimal wurare 3 zuwa dama: 4.5 × 10⁻³.",
+   "h": "svkhue"
+  },
+  "phy-2-q01": {
+   "q": "Wace raka'a ce ake amfani da ita ga speed?",
+   "options": [
+    "kg",
+    "N",
+    "J",
+    "m/s"
+   ],
+   "why": "Speed tazara ce a kowane lokaci, kamar mita a kowace daƙiƙa.",
+   "h": "9paunp"
+  },
+  "phy-2-q02": {
+   "q": "Abu da ya tsaya a wuri ɗaya ana cewa yana",
+   "options": [
+    "hutu (rest)",
+    "terminal speed",
+    "uniform acceleration",
+    "free fall"
+   ],
+   "why": "Rashin canjin matsayi yana nufin abu yana hutu.",
+   "h": "15d74xx"
+  },
+  "phy-2-q03": {
+   "q": "Mai gudu ya rufe 100 m a cikin 20 s. Nawa ne speed ɗinsa?",
+   "options": [
+    "2,000 m/s",
+    "5 m/s",
+    "0.2 m/s",
+    "80 m/s"
+   ],
+   "why": "100 ÷ 20 = 5 m/s.",
+   "h": "1ms3yzb"
+  },
+  "phy-2-q04": {
+   "q": "Menene velocity yake da shi wanda speed ba shi da shi?",
+   "options": [
+    "Mass",
+    "Raka'a (units)",
+    "Alkibla (direction)",
+    "Lokaci (time)"
+   ],
+   "why": "Velocity speed ne a wata alkibla.",
+   "h": "12qthod"
+  },
+  "phy-2-q05": {
+   "q": "Tsawon lokaci nawa tafiyar 150 km take ɗauka a 50 km/h?",
+   "options": [
+    "awa 0.33",
+    "awa 200",
+    "awa 7,500",
+    "awa 3"
+   ],
+   "why": "Lokaci = tazara ÷ gudu = 150 ÷ 50 = awa 3.",
+   "h": "1g7bx5a"
+  },
+  "phy-2-q06": {
+   "q": "Acceleration shi ne yawan canjin",
+   "options": [
+    "velocity",
+    "tazara",
+    "mass",
+    "ƙarfi"
+   ],
+   "why": "Acceleration = canjin velocity ÷ lokaci.",
+   "h": "hjih1k"
+  },
+  "phy-2-q07": {
+   "q": "Mota ta tashi daga 10 m/s zuwa 30 m/s a cikin 5 s. Nawa ne acceleration ɗinta?",
+   "options": [
+    "6 m/s²",
+    "4 m/s²",
+    "8 m/s²",
+    "20 m/s²"
+   ],
+   "why": "(30 − 10) ÷ 5 = 4 m/s².",
+   "h": "qw6v18"
+  },
+  "phy-2-q08": {
+   "q": "A kan distance-time graph, layi a kwance yana nufin abu",
+   "options": [
+    "yana motsi a gudu mai tsayayye",
+    "yana ƙaruwa a gudu (accelerating)",
+    "yana hutu (at rest)",
+    "yana raguwar gudu"
+   ],
+   "why": "Tazara ba ta canzawa, don haka abu ba ya motsi.",
+   "h": "1wdc4i0"
+  },
+  "phy-2-q09": {
+   "q": "Ɗauki g = 10 m/s². Abu yana faɗowa daga hutu na 3 s. Da wane gudu yake motsi?",
+   "options": [
+    "3 m/s",
+    "15 m/s",
+    "45 m/s",
+    "30 m/s"
+   ],
+   "why": "v = g × t = 10 × 3 = 30 m/s.",
+   "h": "etcjfo"
+  },
+  "phy-2-q10": {
+   "q": "Yankin da ke ƙarƙashin speed-time graph yana ba da",
+   "options": [
+    "tazarar da aka yi tafiya",
+    "acceleration",
+    "force",
+    "lokacin da aka ɗauka"
+   ],
+   "why": "Speed × lokaci = tazara, wato yankin da ke ƙarƙashin graph.",
+   "h": "1qdcsw3"
+  },
+  "phy-3-q01": {
+   "q": "Wane ƙarfi ne ke jan abubuwa zuwa Duniya?",
+   "options": [
+    "Friction",
+    "Maganaɗisu (magnetism)",
+    "Tension",
+    "Gravity"
+   ],
+   "why": "Gravity tana jan abubuwa zuwa tsakiyar Duniya.",
+   "h": "1uz2z86"
+  },
+  "phy-3-q02": {
+   "q": "Wanne daga cikin waɗannan contact force ne (ƙarfin taɓawa)?",
+   "options": [
+    "Friction",
+    "Gravitational force",
+    "Magnetic force",
+    "Electrostatic force"
+   ],
+   "why": "Friction yana buƙatar saman abubuwa su taɓa juna.",
+   "h": "14jlibo"
+  },
+  "phy-3-q03": {
+   "q": "Ɗauki g = 10 N/kg. Nawa ne nauyin (weight) abu mai mass 4 kg?",
+   "options": [
+    "4 N",
+    "40 N",
+    "14 N",
+    "0.4 N"
+   ],
+   "why": "Weight = 4 × 10 = 40 N.",
+   "h": "pxefng"
+  },
+  "phy-3-q04": {
+   "q": "Wace na'ura ce ke auna force?",
+   "options": [
+    "Ma'aunin zafi (thermometer)",
+    "Voltmeter",
+    "Spring balance (newton meter)",
+    "Agogon ƙidaya (stopwatch)"
+   ],
+   "why": "Spring balance yana karanta force da newtons.",
+   "h": "11y79vy"
+  },
+  "phy-3-q05": {
+   "q": "Abu mai mass 3 kg yana ƙaruwa da 4 m/s². Nawa ne net force?",
+   "options": [
+    "7 N",
+    "0.75 N",
+    "1.3 N",
+    "12 N"
+   ],
+   "why": "F = ma = 3 × 4 = 12 N.",
+   "h": "1p5zo20"
+  },
+  "phy-3-q06": {
+   "q": "Idan ƙarfin da ke kan abu sun daidaita, resultant force shi ne",
+   "options": [
+    "sifili",
+    "daidai da nauyinsa",
+    "daidai da mass ɗinsa",
+    "a mafi girmansa"
+   ],
+   "why": "Ƙarfi masu daidaito suna soke juna.",
+   "h": "spae49"
+  },
+  "phy-3-q07": {
+   "q": "Idan ka tura bango, bangon yana mayar da ƙarfi wanda yake",
+   "options": [
+    "mafi girma kuma a alkibla ɗaya",
+    "daidai a girma kuma a akasin alkibla",
+    "mafi ƙanƙanta kuma a alkibla ɗaya",
+    "sifili"
+   ],
+   "why": "Dokar Newton ta uku: action da reaction daidai suke a girma kuma akasin juna.",
+   "h": "1rxpqop"
+  },
+  "phy-3-q08": {
+   "q": "Ƙarfi na 500 N yana aiki a kan fili na 2 m². Nawa ne pressure?",
+   "options": [
+    "1,000 Pa",
+    "502 Pa",
+    "250 Pa",
+    "0.004 Pa"
+   ],
+   "why": "Pressure = 500 ÷ 2 = 250 Pa.",
+   "h": "1hcl8uk"
+  },
+  "phy-3-q09": {
+   "q": "Abu mai mass 2 kg yana da tura 12 N zuwa dama da friction 4 N zuwa hagu. Nawa ne acceleration ɗinsa?",
+   "options": [
+    "6 m/s²",
+    "8 m/s²",
+    "2 m/s²",
+    "4 m/s²"
+   ],
+   "why": "Net force = 12 − 4 = 8 N. a = 8 ÷ 2 = 4 m/s².",
+   "h": "ri8qef"
+  },
+  "phy-3-q10": {
+   "q": "Spring yana ƙaruwa tsawo da 4 cm a ƙarƙashin kaya na 2 N. Cikin iyakarsa, nawa ne zai ƙaru a ƙarƙashin 5 N?",
+   "options": [
+    "10 cm",
+    "8 cm",
+    "12 cm",
+    "6 cm"
+   ],
+   "why": "Dokar Hooke: ƙaruwar tsawo tana daidai da kaya. 2 cm a kowace N × 5 N = 10 cm.",
+   "h": "1jxr3w2"
+  },
+  "phy-4-q01": {
+   "q": "Kuzarin da ke ajiye a abinci da mai (fuel) shi ne",
+   "options": [
+    "kinetic energy",
+    "kuzarin sauti (sound energy)",
+    "kuzarin haske (light energy)",
+    "chemical energy"
+   ],
+   "why": "Abinci da mai suna adana chemical energy.",
+   "h": "6t05na"
+  },
+  "phy-4-q02": {
+   "q": "Wanne daga cikin waɗannan tushen kuzari ne mai sabuntawa (renewable)?",
+   "options": [
+    "Kuzarin rana (solar energy)",
+    "Gawayi (coal)",
+    "Mai (petroleum)",
+    "Iskar gas (natural gas)"
+   ],
+   "why": "Rana tana ci gaba da haskakawa, don haka solar energy renewable ne.",
+   "h": "ttclkp"
+  },
+  "phy-4-q03": {
+   "q": "Wace ce raka'ar SI ta power?",
+   "options": [
+    "joule",
+    "watt",
+    "newton",
+    "pascal"
+   ],
+   "why": "Ana auna power da watts (W).",
+   "h": "1gi7qod"
+  },
+  "phy-4-q04": {
+   "q": "Ra'ayin cewa ba a iya ƙirƙirar kuzari ko lalata shi, sai dai a canza shi, shi ne dokar",
+   "options": [
+    "gravity",
+    "motsi (motion)",
+    "conservation of energy",
+    "reflection"
+   ],
+   "why": "Jimillar kuzari tana nan yadda take idan ya canza siffa.",
+   "h": "bg1icf"
+  },
+  "phy-4-q05": {
+   "q": "Fanka yana canza electrical energy musamman zuwa",
+   "options": [
+    "kuzarin sauti (sound energy)",
+    "chemical energy",
+    "nuclear energy",
+    "kinetic energy"
+   ],
+   "why": "Fikafikan suna motsi, don haka suna samun kinetic energy.",
+   "h": "1z0bqff"
+  },
+  "phy-4-q06": {
+   "q": "Ƙarfi na 50 N yana motsa abu 4 m a alkibla ɗaya da ƙarfin. Nawa ne aikin (work) da aka yi?",
+   "options": [
+    "200 J",
+    "54 J",
+    "12.5 J",
+    "46 J"
+   ],
+   "why": "Work = 50 × 4 = 200 J.",
+   "h": "1sx0lgz"
+  },
+  "phy-4-q07": {
+   "q": "Ɗauki g = 10 N/kg. Nawa ne potential energy na abu mai mass 3 kg a tsayin 10 m?",
+   "options": [
+    "30 J",
+    "300 J",
+    "150 J",
+    "13 J"
+   ],
+   "why": "PE = mgh = 3 × 10 × 10 = 300 J.",
+   "h": "1uznlo"
+  },
+  "phy-4-q08": {
+   "q": "Na'ura tana canja 3,000 J a cikin minti 1. Nawa ne power ɗinta?",
+   "options": [
+    "180,000 W",
+    "2,940 W",
+    "50 W",
+    "0.02 W"
+   ],
+   "why": "3,000 J ÷ 60 s = 50 W.",
+   "h": "1d71ci3"
+  },
+  "phy-4-q09": {
+   "q": "Nawa ne kinetic energy na abu mai mass 2 kg da ke motsi a 6 m/s?",
+   "options": [
+    "12 J",
+    "72 J",
+    "18 J",
+    "36 J"
+   ],
+   "why": "KE = ½ × 2 × 36 = 36 J.",
+   "h": "16q2lzk"
+  },
+  "phy-4-q10": {
+   "q": "Na'ura tana ba da kuzari mai amfani na 150 J daga shigarwa na 600 J. Nawa ne efficiency ɗinta?",
+   "options": [
+    "25%",
+    "75%",
+    "4%",
+    "40%"
+   ],
+   "why": "150 ÷ 600 × 100 = 25%.",
+   "h": "1iz9ank"
+  },
+  "phy-5-q01": {
+   "q": "A wane yanayin zafi (°C) ne ruwa tsantsa yake daskarewa?",
+   "options": [
+    "100",
+    "32",
+    "10",
+    "0"
+   ],
+   "why": "Ruwa yana daskarewa a 0 °C (32 shi ne yanayin zafi ɗaya a °F).",
+   "h": "1sg2ebm"
+  },
+  "phy-5-q02": {
+   "q": "Wanne daga cikin waɗannan ne mafi kyau wajen isar da zafi (conductor of heat)?",
+   "options": [
+    "Jan ƙarfe (copper)",
+    "Itace",
+    "Filastik",
+    "Iska"
+   ],
+   "why": "Ƙarafa suna isar da zafi sosai.",
+   "h": "14zyv72"
+  },
+  "phy-5-q03": {
+   "q": "Zafi yana tafiya ta cikin abubuwa masu ƙarfi (solids) musamman ta",
+   "options": [
+    "convection",
+    "conduction",
+    "radiation",
+    "evaporation"
+   ],
+   "why": "A cikin solids, ƙwayoyin abu (particles) suna ba maƙwabtansu kuzari.",
+   "h": "1o57yt9"
+  },
+  "phy-5-q04": {
+   "q": "Iska mai zafi tana hawa sama, mai sanyi kuma tana sauka ƙasa. Wannan yana samar da",
+   "options": [
+    "conduction currents",
+    "radiation beams",
+    "convection currents",
+    "reflection"
+   ],
+   "why": "Convection yana faruwa a cikin fluids (ruwa da iskar gas).",
+   "h": "199xkgs"
+  },
+  "phy-5-q05": {
+   "q": "Idan aka ɗumama sandar ƙarfe, tana",
+   "options": [
+    "rurrushewa (contracts)",
+    "rasa mass",
+    "zama maganaɗisu",
+    "faɗaɗa (expands)"
+   ],
+   "why": "Yawancin solids suna faɗaɗa idan aka ɗumama su.",
+   "h": "1wmghek"
+  },
+  "phy-5-q06": {
+   "q": "Wane saman ne ya fi shan hasken zafi (radiant heat)?",
+   "options": [
+    "Baƙi mara sheƙi (dull black)",
+    "Fari mai sheƙi (shiny white)",
+    "Azurfa mai sheƙi (shiny silver)",
+    "Rawaya mai haske"
+   ],
+   "why": "Baƙin saman da ba shi da sheƙi yana shan radiation da fitar da shi fiye da sauran.",
+   "h": "2jbqiv"
+  },
+  "phy-5-q07": {
+   "q": "Ruwa yana tafasa a kusan wane yanayin zafi a kelvin?",
+   "options": [
+    "100 K",
+    "373 K",
+    "273 K",
+    "473 K"
+   ],
+   "why": "K = °C + 273, don haka 100 °C = 373 K.",
+   "h": "x66lm7"
+  },
+  "phy-5-q08": {
+   "q": "Gumi yana sanyaya jiki saboda evaporation",
+   "options": [
+    "yana ƙara zafi a fata",
+    "yana toshe radiation",
+    "yana ɗaukar zafi daga fata",
+    "yana sa fata ta isar da zafi"
+   ],
+   "why": "Ƙwayoyin da suka fi sauri da zafi suna fita, suna tafiya da kuzari.",
+   "h": "rdi5dv"
+  },
+  "phy-5-q09": {
+   "q": "Nawa ne kuzarin da ke ɗumama ruwa 0.5 kg da 20 °C? (c = 4,200 J/kg°C)",
+   "options": [
+    "4,200 J",
+    "84,000 J",
+    "2,100 J",
+    "42,000 J"
+   ],
+   "why": "Q = 0.5 × 4,200 × 20 = 42,000 J.",
+   "h": "1upx4q5"
+  },
+  "phy-5-q10": {
+   "q": "Vacuum da ke tsakanin bangon flask biyu yana rage isar da zafi musamman ta",
+   "options": [
+    "conduction da convection",
+    "radiation kawai",
+    "evaporation kawai",
+    "reflection kawai"
+   ],
+   "why": "Vacuum ba shi da ƙwayoyin abu da za su isar ko ɗauki zafi. Bangon azurfa kuma yana rage radiation.",
+   "h": "1mfjkbd"
+  },
+  "phy-6-q01": {
+   "q": "Wanne daga cikin waɗannan insulator ne mai kyau?",
+   "options": [
+    "Jan ƙarfe (copper)",
+    "Baƙin ƙarfe (iron)",
+    "Aluminium",
+    "Roba (rubber)"
+   ],
+   "why": "Roba ba ta barin current ya gudana cikin sauƙi.",
+   "h": "lgf1d7"
+  },
+  "phy-6-q02": {
+   "q": "Wane sashe na circuit mai sauƙi ne ke ba da kuzarin lantarki?",
+   "options": [
+    "Cell (baturi)",
+    "Fitila (bulb)",
+    "Switch",
+    "Waya"
+   ],
+   "why": "Cell yana ba da kuzarin da ke tura current.",
+   "h": "p6x463"
+  },
+  "phy-6-q03": {
+   "q": "Wace ce raka'ar SI ta voltage?",
+   "options": [
+    "ampere",
+    "volt",
+    "ohm",
+    "watt"
+   ],
+   "why": "Ana auna voltage da volts (V).",
+   "h": "4xvr9s"
+  },
+  "phy-6-q04": {
+   "q": "Ana haɗa ammeter",
+   "options": [
+    "a parallel",
+    "a kan baturi kawai",
+    "a series",
+    "a ko ina"
+   ],
+   "why": "Ammeter dole ne ya ɗauki current iri ɗaya da sashen da yake aunawa.",
+   "h": "1f2bgnq"
+  },
+  "phy-6-q05": {
+   "q": "Idan switch a buɗe yake,",
+   "options": [
+    "fitila tana ƙara haske",
+    "current yana ninkuwa",
+    "baturi yana caji",
+    "circuit ya karye kuma babu current da ke gudana"
+   ],
+   "why": "Switch a buɗe yana barin giɓi a circuit.",
+   "h": "igtbey"
+  },
+  "phy-6-q06": {
+   "q": "Current na 2 A yana gudana ta resistor na 5 Ω. Nawa ne voltage a kansa?",
+   "options": [
+    "10 V",
+    "7 V",
+    "2.5 V",
+    "0.4 V"
+   ],
+   "why": "V = I × R = 2 × 5 = 10 V.",
+   "h": "1f7un8m"
+  },
+  "phy-6-q07": {
+   "q": "Ana haɗa voltmeter",
+   "options": [
+    "a series",
+    "a parallel",
+    "bayan fitila kawai",
+    "kafin switch kawai"
+   ],
+   "why": "Voltmeter yana auna voltage a kan wani sashe, don haka ana haɗa shi a parallel.",
+   "h": "jrpt8e"
+  },
+  "phy-6-q08": {
+   "q": "Wutar 12 V tana tura current na 3 A. Nawa ne power?",
+   "options": [
+    "4 W",
+    "15 W",
+    "36 W",
+    "0.25 W"
+   ],
+   "why": "P = V × I = 12 × 3 = 36 W.",
+   "h": "1tlbvp6"
+  },
+  "phy-6-q09": {
+   "q": "An haɗa resistors uku na 2 Ω a series. Nawa ne jimillar resistance?",
+   "options": [
+    "0.67 Ω",
+    "2 Ω",
+    "8 Ω",
+    "6 Ω"
+   ],
+   "why": "A series, resistances suna haɗuwa: 2 + 2 + 2 = 6 Ω.",
+   "h": "1j7x5g2"
+  },
+  "phy-6-q10": {
+   "q": "An haɗa resistors biyu na 4 Ω a parallel. Nawa ne jimillar resistance?",
+   "options": [
+    "2 Ω",
+    "8 Ω",
+    "4 Ω",
+    "16 Ω"
+   ],
+   "why": "1/R = 1/4 + 1/4 = 1/2, don haka R = 2 Ω.",
+   "h": "6y1yp2"
+  },
+  "s-g-circthm-102": {
+   "q": "Kusurwar da ke cikin rabin da'ira (semicircle) ita ce",
+   "options": [
+    "90°",
+    "180°",
+    "45°",
+    "60°"
+   ],
+   "why": "Kusurwar da ke cikin semicircle kusurwar dama ce (right angle).",
+   "h": "1ya9sto"
+  },
+  "s-g-circthm-103": {
+   "q": "Layin da ke tafiya daga tsakiyar da'ira zuwa gefenta ana kiransa",
+   "options": [
+    "radius",
+    "chord",
+    "tangent",
+    "arc"
+   ],
+   "why": "Radius yana haɗa tsakiya da gefen da'ira (circumference).",
+   "h": "1642y9m"
+  },
+  "s-g-circthm-104": {
+   "q": "Kusurwa a gefen da'ira ta 35°. Kusurwar da ke tsakiya a kan arc ɗaya ita ce",
+   "options": [
+    "70°",
+    "35°",
+    "17.5°",
+    "145°"
+   ],
+   "why": "Kusurwar da ke tsakiya ninki biyu ce na kusurwar da ke gefe.",
+   "h": "1br1oxj"
+  },
+  "s-g-circthm-105": {
+   "q": "Tangent yana haɗuwa da radius a wurin taɓawa a kusurwa ta",
+   "options": [
+    "90°",
+    "45°",
+    "180°",
+    "60°"
+   ],
+   "why": "Tangent yana tsaye daidai (perpendicular) da radius.",
+   "h": "15f2tec"
+  },
+  "s-g-circthm-106": {
+   "q": "Kusurwoyin da ke gaba da juna na cyclic quadrilateral suna ƙaruwa zuwa",
+   "options": [
+    "180°",
+    "90°",
+    "360°",
+    "270°"
+   ],
+   "why": "Wannan shi ne cyclic quadrilateral theorem.",
+   "h": "14k0mxa"
+  },
+  "s-g-circthm-107": {
+   "q": "Kusurwoyi a segment ɗaya na da'ira",
+   "options": [
+    "daidai suke (equal)",
+    "supplementary",
+    "complementary",
+    "ninki biyu na juna"
+   ],
+   "why": "Kusurwoyin da ke kan arc ɗaya daga gefe ɗaya daidai suke.",
+   "h": "4curaj"
+  },
+  "s-p-elec1-84": {
+   "q": "Negative charges biyu da aka sanya kusa da juna za su",
+   "options": [
+    "korar juna (repel)",
+    "jan juna (attract)",
+    "soke juna (neutralise)",
+    "juyawa (spin)"
+   ],
+   "why": "Charges iri ɗaya suna korar juna.",
+   "h": "1lqucav"
+  },
+  "s-p-elec1-85": {
+   "q": "Wace raka'a ce ke auna electric charge?",
+   "options": [
+    "coulomb",
+    "ampere",
+    "volt",
+    "ohm"
+   ],
+   "why": "Ana auna charge da coulombs (C).",
+   "h": "c26lbu"
+  },
+  "s-p-elec1-86": {
+   "q": "Sandar filastik da aka goge da ulu tana zama negatively charged saboda tana",
+   "options": [
+    "samun electrons (gains electrons)",
+    "rasa electrons (loses electrons)",
+    "samun protons (gains protons)",
+    "rasa neutrons (loses neutrons)"
+   ],
+   "why": "Ana canja electrons; protons suna nan a cikin nucleus.",
+   "h": "1wp58sn"
+  },
+  "s-p-elec1-87": {
+   "q": "Abu da ba ya barin charge ya gudana cikin sauƙi shi ne",
+   "options": [
+    "insulator",
+    "conductor",
+    "electrode",
+    "cell"
+   ],
+   "why": "Filastik da roba insulators ne.",
+   "h": "1yzehh0"
+  },
+  "s-p-elec1-88": {
+   "q": "Abu mara charge yana jan sandar da aka yi wa charge saboda",
+   "options": [
+    "induced charges",
+    "gravity",
+    "maganaɗisu (magnetism)",
+    "friction"
+   ],
+   "why": "Sandar tana jawo charges na akasin juna kusa da ita, don haka jan hankali ya rinjayi.",
+   "h": "hf6cyu"
+  },
+  "s-p-elec1-89": {
+   "q": "Idan sandar da aka yi wa charge ta taɓa kan gold-leaf electroscope, ganyen yana tashi saboda",
+   "options": [
+    "ganyen da tsayin sun sami charge iri ɗaya kuma suna korar juna",
+    "ganyen yana yin nauyi",
+    "tsayin yana jan ganyen",
+    "sandar tana sanyaya ganyen"
+   ],
+   "why": "Charges iri ɗaya suna korar juna.",
+   "h": "1gk696"
+  },
+  "s-p-light-90": {
+   "q": "Ray ya bugi plane mirror a 40° zuwa normal. Angle of reflection shi ne",
+   "options": [
+    "40°",
+    "50°",
+    "80°",
+    "0°"
+   ],
+   "why": "Angle of incidence = angle of reflection.",
+   "h": "1858u6x"
+  },
+  "s-p-light-91": {
+   "q": "Wanne daga cikin waɗannan tushen haske ne?",
+   "options": [
+    "rana",
+    "wata",
+    "madubi",
+    "littafi"
+   ],
+   "why": "Rana tana samar da hasken kanta; wata kawai yana mayar da shi.",
+   "h": "x3v5ix"
+  },
+  "s-p-light-92": {
+   "q": "Haske yana karkata zuwa normal idan ya wuce daga iska zuwa cikin",
+   "options": [
+    "ruwa",
+    "vacuum",
+    "ƙarin iska",
+    "plane mirror"
+   ],
+   "why": "Ruwa yana da yawa fiye da iska, don haka haske yana yin ƙasa a gudu kuma yana karkata zuwa normal.",
+   "h": "1kpin40"
+  },
+  "s-p-light-93": {
+   "q": "Siffar da ke a plane mirror ita ce",
+   "options": [
+    "virtual kuma girmanta ɗaya",
+    "real kuma an ƙara girmanta (magnified)",
+    "real kuma an juya ta (inverted)",
+    "virtual kuma ƙarama"
+   ],
+   "why": "Tana bayyana a bayan madubi kuma ba za a iya sanya ta a kan allo ba.",
+   "h": "19q089u"
+  },
+  "s-p-light-94": {
+   "q": "Convex lens yana yin real image idan abu yana",
+   "options": [
+    "bayan focal length",
+    "cikin focal length",
+    "taɓa lens",
+    "bayan lens ɗin"
+   ],
+   "why": "A cikin focal length, image virtual ne.",
+   "h": "zhlm1h"
+  },
+  "s-p-light-95": {
+   "q": "Total internal reflection na iya faruwa idan haske yana tafiya daga",
+   "options": [
+    "gilashi zuwa iska a babban kusurwa",
+    "iska zuwa gilashi",
+    "iska zuwa ruwa a kowace kusurwa",
+    "vacuum zuwa iska"
+   ],
+   "why": "Yana buƙatar haske ya wuce daga abu mai yawa zuwa mai ƙarancin yawa.",
+   "h": "119jum3"
+  },
+  "s-p-magnet-96": {
+   "q": "An haɗa north poles na maganaɗisu biyu. Za su",
+   "options": [
+    "kori juna (repel)",
+    "jan juna (attract)",
+    "manne (stick)",
+    "rasa maganaɗisu"
+   ],
+   "why": "Poles iri ɗaya suna korar juna.",
+   "h": "7f9sxe"
+  },
+  "s-p-magnet-97": {
+   "q": "Wanne daga cikin waɗannan ne maganaɗisu ke jan shi?",
+   "options": [
+    "ƙusar baƙin ƙarfe",
+    "sandar aunawa ta filastik",
+    "kuɗin jan ƙarfe",
+    "fensir na itace"
+   ],
+   "why": "Baƙin ƙarfe abu ne mai jan maganaɗisu.",
+   "h": "10fkm2s"
+  },
+  "s-p-magnet-98": {
+   "q": "Field na bar magnet ya fi ƙarfi a",
+   "options": [
+    "poles",
+    "tsakiyar maganaɗisu",
+    "nesa da maganaɗisu",
+    "kowane wuri daidai"
+   ],
+   "why": "Field lines suna kusa da juna a poles.",
+   "h": "5ganlw"
+  },
+  "s-p-magnet-99": {
+   "q": "Don yin electromagnet mai ƙarfi za ka iya",
+   "options": [
+    "ƙara turns na waya",
+    "amfani da core na filastik",
+    "amfani da turns kaɗan",
+    "rage current"
+   ],
+   "why": "Ƙarin turns da ƙarin current suna ba da field mai ƙarfi.",
+   "h": "1gqptjk"
+  },
+  "s-p-magnet-100": {
+   "q": "Shigar da maganaɗisu cikin coil na waya yana samar da",
+   "options": [
+    "induced current",
+    "zafi kawai",
+    "maganaɗisu na dindindin",
+    "sauti"
+   ],
+   "why": "Wannan shi ne electromagnetic induction.",
+   "h": "1gsmhue"
+  },
+  "s-p-magnet-101": {
+   "q": "Transformer yana aiki ne kawai da",
+   "options": [
+    "alternating current",
+    "direct current",
+    "static charge",
+    "steady voltage"
+   ],
+   "why": "Ana buƙatar current mai canzawa don samar da voltage.",
+   "h": "zl26ee"
+  }
+ }
+}

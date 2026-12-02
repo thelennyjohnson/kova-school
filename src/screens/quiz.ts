@@ -5,12 +5,15 @@ import { rich, qLen } from '../core/math';
 import { confirmLeave, homeRoute, isReturning, QUIZ_LEAVE } from '../core/leave';
 import { defineAction, go } from '../core/router';
 import { S } from '../core/state';
+import { normalizeLocale } from '../core/languages';
 import { playSfx } from '../core/sfx';
 import { formatQuizSpeech, isVoiceOn, registerVoiceQuiz, speakText } from '../core/voice';
 import { concept } from '../data/concepts';
 import { explainButton, setExplain } from './explain';
 import { footer } from './footer';
 import type { Question } from '../data/types';
+import { localizeQuestion } from '../i18n/questions';
+import { t } from '../i18n/text';
 
 /**
  * Quiz overlay (`#qz` in index.html). One generic runner used by practice, review and module checks:
@@ -102,7 +105,7 @@ function conf(n: number): void {
 }
 
 export function openQuiz(spec: QuizSpec): void {
-  const qs = spec.make();
+  const qs = spec.make().map((q) => localizeQuestion(q, normalizeLocale(S.lang || 'en')));
   if (!qs.length) { toast('Questions for this lesson are on their way'); return; }
   Qz = { spec, qs, qi: 0, sc: 0, sel: -1, touched: false, done: false, hinted: false };
   lastMiss = null;
@@ -137,7 +140,7 @@ function ques(): void {
   z.hinted = false;
   f.className = 'foot';
   const qm = $('#qm'); if (qm) qm.innerHTML = '';
-  c.textContent = 'Check';
+  c.textContent = t('check');
   c.style.display = '';
   c.disabled = true;
   delete c.dataset.n;
@@ -185,7 +188,7 @@ function check(): void {
   if (qm) qm.innerHTML = `<b>${ok ? 'Nice work!' : 'Not quite'}</b><br><small>${rich(q.why)}</small>${ok ? '' : `<br><small>Answer: <b>${rich(q.answer)}</b></small>`}<br>${explainButton()}`;
   const qb = $('#qb');
   if (!ok && qb) { qb.classList.add('shake'); window.setTimeout(() => qb.classList.remove('shake'), 400); } else conf(14);
-  c.textContent = z.qi < z.qs.length - 1 ? 'Continue' : 'Finish';
+  c.textContent = z.qi < z.qs.length - 1 ? t('continue') : t('finish');
   c.dataset.n = '1';
   c.focus({ preventScroll: true });
   f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });

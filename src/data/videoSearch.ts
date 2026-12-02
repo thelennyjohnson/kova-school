@@ -1,4 +1,4 @@
-import { concept } from './concepts';
+import { CONCEPTS } from './concepts';
 import { isVideoId, searchUrl, TOPIC, VIDEO_IDS, type VideoId } from './videos';
 import { normalizeLocale, languageFor, youtubeLanguageCode, type Locale } from '../core/languages';
 
@@ -13,13 +13,13 @@ export interface Spec {
   conceptId?: string;
   /** Text to search for when no concept is known. */
   topic: string;
-  /** Selected language: used in the query, API relevance setting and cache key. */
+  /** Selected language: used in the query and cache key; Hausa skips the API relevance setting. */
   locale?: Locale;
 }
 
 export interface Found extends VideoId { channel?: string }
 
-export const VCACHE_KEY = 'kova.vcache.v1';
+export const VCACHE_KEY = 'kova.vcache.v2';
 const DAY = 86_400_000;
 const TTL = 30 * DAY;
 
@@ -36,9 +36,12 @@ export const keyOf = (s: Spec): string => `${normalizeLocale(s.locale)}:${(s.con
 /** Plain-text query for the general search. */
 export function genericQuery(s: Spec): string {
   const language = languageFor(s.locale).searchName;
-  const c = s.conceptId ? concept(s.conceptId) : undefined;
+  // Search with KOVA's canonical English curriculum term even when the interface is localized.
+  // YouTube indexes subject names such as “fractions” and “calculus” reliably; the language phrase
+  // asks for teaching in the selected language without narrowing it to a student audience.
+  const c = s.conceptId ? CONCEPTS.find((x) => x.id === s.conceptId) : undefined;
   const topic = c ? `${c.name} ${c.subject}` : s.topic;
-  return `${topic} explained for students in ${language}`;
+  return `${topic} in ${language}`;
 }
 
 /** Where the learner can search by hand: TLMaths' own channel for topics it covers, else YouTube. */
@@ -63,7 +66,8 @@ export function parseSearch(json: unknown): Found[] {
 }
 
 async function search(q: string, key: string, f: typeof fetch, locale: Locale): Promise<Found[]> {
-  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&safeSearch=strict&relevanceLanguage=${encodeURIComponent(youtubeLanguageCode(locale))}&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
+  const relevance = locale === 'ha' ? '' : `&relevanceLanguage=${encodeURIComponent(youtubeLanguageCode(locale))}`;
+  const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&safeSearch=strict${relevance}&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`;
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 6000);
   try {

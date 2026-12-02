@@ -1,6 +1,6 @@
 # KOVA SCHOOL — AI Handoff (any AI can continue from here)
 
-Last updated: 2026-11-30 by Copilot. **Current status: Chunks 0-7g, U1-U5, P1-P6, A0, A1, A3, N3 and N4 done. Founder next: N2 real AI check, then deploy.**
+Last updated: 2026-11-30 by Copilot. **Current status: Chunks 0-7g, 7h-7j, U1-U5, P1-P6, A0, A1, A3, N3 and N4 done. 7j is deployed to Vercel from the local tree but not pushed to GitHub. Founder next: N2 real AI check, then push 7j.**
 Deadline: **Nov 30, 2026, 2:00 pm PST** = 23:00 (11 pm) Nigeria time. Aim to submit by the morning of Nov 30.
 
 ## 1. Paste this at the start of every session
@@ -278,6 +278,7 @@ See `docs/CHUNKS.md` (checklist).
 - 2026-11-30 — Loading, mascot and sharing polish: added the initial green three-dot loader (accessible status, reduced-motion support), used the supplied KOVA octopus image on welcome and dashboard home, changed the browser favicon to a graduation-cap emoji, and added absolute canonical/Open Graph/Twitter metadata for `https://kovaschool.vercel.app/` with the supplied STEM share image. Production build passes; all 218 tests pass with a short `VITE_YOUTUBE_API_KEY` override so the no-key test remains deterministic despite the local `.env`. Pushed to GitHub `main` and deployed to Vercel production; the canonical page and share image return HTTP 200.
 - 2026-11-30 — Manus integration: added supplied track/dashboard icon art, background music, quiz sound effects, voice commands/read-aloud, and optional Cloud AI analysis of attached work photos. The photo disclosure now makes the Cloud AI transfer explicit before the learner taps Send; offline fallback and local-only photo storage remain.
 - 2026-11-30 — Chunks 7h/7i: local active-learning planting garden and half-tree/bush/sprout visual stages; KOVA Park social icon share links with the default progress message; compact centered language picker with right-side SVG flags. Build passes; all 228 tests pass using one Vitest worker. Current `main` matches `origin/main` at `b38bffa`.
+- 2026-11-30 — Chunk 7j: placement feedback no longer shows “I don’t know yet” after a correct answer; it remains available before answering and after a wrong answer. `npm run build` and all 228 tests pass. Deployed to Vercel production (`dpl_CUWQo5XZhNBZwMUfmHDGVqm1T8t8`, READY, aliased to `kovaschool.vercel.app`); the code change is still local and not pushed to GitHub.
 
 ## 11. Zip checklist (do this at the end of every chunk)
 From the folder that CONTAINS `kova-school/`:

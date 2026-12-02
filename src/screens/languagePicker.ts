@@ -2,6 +2,7 @@ import { esc, I, toast } from '../core/dom';
 import { LANGUAGES, isLocaleReady, languageFor, normalizeLocale, type Locale } from '../core/languages';
 import { defineAction, render } from '../core/router';
 import { S, save } from '../core/state';
+import { t } from '../i18n/text';
 
 let opener: HTMLElement | null = null;
 let firstRun = false;
@@ -36,7 +37,7 @@ function languageRows(): string {
     const language = LANGUAGES.find((x) => x.code === code);
     if (!language) return '';
     const ready = isLocaleReady(code), selected = code === current;
-    const description = COMING_SOON.has(code) ? 'coming soon' : 'translation in preparation';
+    const description = COMING_SOON.has(code) ? 'coming soon' : t('translationPreparing');
     return `<button class="lang-option ${ready ? '' : 'is-disabled'} ${selected ? 'is-selected' : ''}" type="button" data-a="lang-choose" data-lang="${esc(code)}" ${ready ? '' : 'disabled'} aria-label="${esc(language.name + (ready ? '' : `, ${description}`))}" aria-pressed="${selected}"><span class="lang-name">${esc(language.name)}</span>${countryIcon(code)}</button>`;
   };
   const priority = PICKER_ORDER.filter((code) => !COMING_SOON.has(code)).map(option).join('');

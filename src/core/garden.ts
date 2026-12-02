@@ -5,7 +5,7 @@ import { S, save } from './state';
 export const GARDEN_KEY = 'kova.garden.v1';
 export const HALF_TREE_MS = 30 * 60 * 1000;
 export const DAILY_CAP_MS = 12 * 60 * 60 * 1000;
-export const INACTIVITY_LIMIT_MS = 30 * 60 * 1000;
+export const INACTIVITY_LIMIT_MS = 15 * 60 * 1000;
 
 export interface GardenData {
   version: 1;
@@ -77,10 +77,10 @@ function dayNumber(date: string): number {
 
 export function plantingStreak(days: Record<string, number>, todayDate = today()): number {
   let date = dayNumber(todayDate);
-  if (halfTreeUnits(days[todayDate] ?? 0) === 0) date--;
+  if ((days[todayDate] ?? 0) <= 0) date--;
   let count = 0;
   const qualifying = new Set(Object.entries(days)
-    .filter(([, ms]) => halfTreeUnits(ms) > 0)
+    .filter(([, ms]) => ms > 0)
     .map(([key]) => dayNumber(key)));
   while (qualifying.has(date)) { count++; date--; }
   return count;
@@ -88,7 +88,7 @@ export function plantingStreak(days: Record<string, number>, todayDate = today()
 
 export function longestPlantingStreak(days: Record<string, number>): number {
   const dates = Object.entries(days)
-    .filter(([, ms]) => halfTreeUnits(ms) > 0)
+    .filter(([, ms]) => ms > 0)
     .map(([key]) => dayNumber(key))
     .sort((a, b) => a - b);
   let best = 0, run = 0, previous = -2;
@@ -100,9 +100,9 @@ export function longestPlantingStreak(days: Record<string, number>): number {
   return best;
 }
 
-export function plantingStreakText(days: number, activeMs = garden?.days[today()] ?? 0): string {
+export function plantingStreakText(days: number): string {
   if (days > 0) return `${days} day${days === 1 ? '' : 's'} planting streak`;
-  return activeMs > 0 && halfTreeUnits(activeMs) === 0 ? 'Bush growing' : 'Start planting today';
+  return 'Tree planting';
 }
 
 let garden: GardenData | null = null;
@@ -121,7 +121,7 @@ function updateStreaks(): void {
   S.aw.best = best;
   document.querySelectorAll<HTMLElement>('[data-garden-streak]').forEach((el) => { el.textContent = plantingStreakText(current); });
   const link = document.getElementById('garden-quick');
-  if (link) link.setAttribute('aria-label', `${plantingStreakText(current)}. Open KOVA School Park.`);
+  if (link) link.setAttribute('aria-label', `Tree planting. ${plantingStreakText(current)}. Open KOVA School Park.`);
   if (streakChanged) {
     save();
     checkAwards(0);
@@ -136,18 +136,21 @@ function persist(): void {
 
 function recordInterval(start: number, end: number): void {
   if (!garden || end <= start) return;
-  const before = halfTreeUnits(garden.days[today()] ?? 0);
+  const date = today();
+  const beforeMs = garden.days[date] ?? 0;
+  const before = halfTreeUnits(beforeMs);
   addActiveInterval(garden.days, start, end);
   persist();
   updateStreaks();
-  const after = halfTreeUnits(garden.days[today()] ?? 0);
-  if (after > before) {
-    window.dispatchEvent(new CustomEvent('kova:garden-growth', { detail: { date: today(), halfTreeUnits: after } }));
+  const afterMs = garden.days[date] ?? 0;
+  const after = halfTreeUnits(afterMs);
+  if ((beforeMs === 0 && afterMs > 0) || after > before) {
+    window.dispatchEvent(new CustomEvent('kova:garden-growth', { detail: { date, halfTreeUnits: after, activeMs: afterMs } }));
   }
 }
 
 function flush(now = Date.now(), wasActive = activeWindow): void {
-  if (garden && lastInteraction !== null && wasActive) {
+  if (garden && lastInteraction !== null && wasActive && S.r !== 'park') {
     const end = activeUntil(now, lastInteraction, true);
     recordInterval(Math.max(lastCheck, lastInteraction), end);
   }
@@ -155,7 +158,7 @@ function flush(now = Date.now(), wasActive = activeWindow): void {
 }
 
 function markActivity(now = Date.now()): void {
-  if (!activeWindow) return;
+  if (!activeWindow || S.r === 'park') return;
   flush(now, true);
   lastInteraction = now;
   lastCheck = now;
@@ -173,12 +176,6 @@ function onPointerMove(event: PointerEvent): void {
   if (lastPointer && Math.abs(next.x - lastPointer.x) + Math.abs(next.y - lastPointer.y) < 3) return;
   lastPointer = next;
   markActivity();
-}
-
-function onParkActivity(event: MessageEvent): void {
-  const frame = document.querySelector<HTMLIFrameElement>('.park-frame');
-  if (event.origin === window.location.origin && event.source === frame?.contentWindow &&
-    (event.data as { type?: unknown } | null)?.type === 'kova-park-activity') markActivity();
 }
 
 export function startGardenTracking(): void {
@@ -204,7 +201,6 @@ export function startGardenTracking(): void {
   document.addEventListener('visibilitychange', updateActiveWindow);
   window.addEventListener('focus', updateActiveWindow);
   window.addEventListener('blur', updateActiveWindow);
-  window.addEventListener('message', onParkActivity);
   window.addEventListener('kova:garden-growth', () => {
     document.querySelectorAll<HTMLElement>('[data-garden-flash]').forEach((el) => {
       el.classList.remove('garden-flash');
@@ -212,9 +208,18 @@ export function startGardenTracking(): void {
       el.classList.add('garden-flash');
       window.setTimeout(() => el.classList.remove('garden-flash'), 1600);
     });
+    document.querySelectorAll('.garden-growth-message').forEach((el) => el.remove());
+    const message = document.createElement('div');
+    message.className = 'garden-growth-message';
+    message.setAttribute('role', 'status');
+    message.textContent = 'Keep learning every day to grow your forest!';
+    document.body.append(message);
+    window.setTimeout(() => message.remove(), 1000);
   });
   timer = window.setInterval(() => flush(), 15_000);
 }
+
+export function flushGarden(): void { flush(); }
 
 export function gardenSnapshot(): GardenData {
   return garden ?? newGarden();

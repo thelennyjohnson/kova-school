@@ -12,10 +12,10 @@ export interface LanguageOption {
   readiness: 'ready' | 'translation-pending' | 'coming-soon';
 }
 
-/** English is the only completed translation pack at present. Keep the four priority translations visible but disabled until their packs exist. */
+/** Hausa questions and essential learner controls have a shipped pack; other languages stay disabled until their packs exist. */
 export const LANGUAGES: readonly LanguageOption[] = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧', direction: 'ltr', searchName: 'English', readiness: 'ready' },
-  { code: 'ha', name: 'Hausa', nativeName: 'Hausa', flag: '🇳🇬', direction: 'ltr', searchName: 'Hausa', readiness: 'translation-pending' },
+  { code: 'ha', name: 'Hausa', nativeName: 'Hausa', flag: '🇳🇬', direction: 'ltr', searchName: 'Hausa', readiness: 'ready' },
   { code: 'ig', name: 'Igbo', nativeName: 'Igbo', flag: '🇳🇬', direction: 'ltr', searchName: 'Igbo', readiness: 'translation-pending' },
   { code: 'yo', name: 'Yoruba', nativeName: 'Yorùbá', flag: '🇳🇬', direction: 'ltr', searchName: 'Yoruba', readiness: 'translation-pending' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', direction: 'rtl', searchName: 'Arabic', readiness: 'translation-pending' },

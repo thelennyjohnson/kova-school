@@ -1,4 +1,5 @@
 import type { Subject } from './types';
+import { localizeConcept } from '../i18n/content';
 
 /**
  * Prerequisite concept maps. One concept = one learning MODULE (at most 10 lessons, about a week).
@@ -107,8 +108,11 @@ const ENGLISH = mk('English', [
 export const CONCEPTS: readonly Concept[] = [...MATHS, ...PHYSICS, ...ENGLISH];
 const BY_ID = new Map(CONCEPTS.map((c) => [c.id, c]));
 
-export const concept = (id: string): Concept | undefined => BY_ID.get(id);
-export const conceptsOf = (s: Subject): Concept[] => CONCEPTS.filter((c) => c.subject === s);
+export const concept = (id: string): Concept | undefined => {
+  const found = BY_ID.get(id);
+  return found ? localizeConcept(found) : undefined;
+};
+export const conceptsOf = (s: Subject): Concept[] => CONCEPTS.filter((c) => c.subject === s).map(localizeConcept);
 export const TRACK_IDS: readonly TrackSubject[] = ['Mathematics', 'Physics', 'English'];
 export const isTrackSubject = (s: Subject): s is TrackSubject => s === 'Mathematics' || s === 'Physics' || s === 'English';
 

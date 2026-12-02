@@ -7,11 +7,13 @@ import { ago, deleteChat, loadChats, putChats, upsertChat, type Msg } from '../c
 import { mySubjects, windowOf } from '../core/progress';
 import { defineAction, defineScreen, go, onRender, render } from '../core/router';
 import { S } from '../core/state';
+import { normalizeLocale } from '../core/languages';
 import { isVoiceOn, speakText } from '../core/voice';
 import { concept, conceptsOf } from '../data/concepts';
 import type { Question } from '../data/types';
 import { trapFor } from '../ai/schemas';
 import { buildTutorCtx, failMessage, formatQuestion, isCorrect, looksLikeAnswer, pickedText, type LastAnswer } from '../core/tutorLogic';
+import { localizeQuestion } from '../i18n/questions';
 
 /** KOVA AI chat. Answers to practice questions are graded by fixed rules; the model only talks. */
 type Mode = '' | 'working' | 'confirm';
@@ -48,9 +50,10 @@ function askQuestion(conceptId: string): string {
   R.topic = c?.name ?? R.topic;
   R.conceptId = conceptId;
   if (!q) return 'I do not have a practice question for that topic yet. Tell me what is confusing you instead.';
-  R.pend = q;
+  const presentation = localizeQuestion(q, normalizeLocale(S.lang || 'en'));
+  R.pend = presentation;
   R.seen.push(q.id);
-  return formatQuestion(q);
+  return formatQuestion(presentation);
 }
 
 function grade(text: string): string {

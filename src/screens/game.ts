@@ -4,8 +4,10 @@ import { $, I, K, esc, toast, today } from '../core/dom';
 import { qLen, rich } from '../core/math';
 import { defineAction, defineScreen, render } from '../core/router';
 import { S } from '../core/state';
+import { normalizeLocale } from '../core/languages';
 import { failMessage } from '../core/tutorLogic';
 import type { Level, Question, Subject } from '../data/types';
+import { localizeQuestion } from '../i18n/questions';
 import { advance, canUse, current, fifty, LADDER, levelOf, lockIn, markAsk, newGame, prizeAfter, safePrize, SAFE, skip, TOTAL, walkAway, xpFor, type Game } from '../game/millionaire';
 
 /** Millionaire minigame screen. Questions: AI first (validated, cached) then the offline bank. */
@@ -26,7 +28,7 @@ async function levelQs(subject: Subject, level: Level): Promise<Question[]> {
   const fallback = pickFromBank({ subject, level, n: 4, pool: 'game' });
   const timeout = new Promise<Question[]>((r) => window.setTimeout(() => r(fallback), WAIT_MS));
   const got = await Promise.race([getQuestions({ subject, level, n: 4, pool: 'game' }).catch(() => fallback), timeout]);
-  return got.length >= 3 ? got : fallback;
+  return (got.length >= 3 ? got : fallback).map((q) => localizeQuestion(q, normalizeLocale(S.lang || 'en')));
 }
 
 async function start(subject: Subject): Promise<void> {
@@ -34,7 +36,7 @@ async function start(subject: Subject): Promise<void> {
   render();
   const lv: Level[] = [1, 2, 3, 4, 5];
   const by = await Promise.all(lv.map((l) => levelQs(subject, l)));
-  G = newGame(subject, by) ?? newGame(subject, lv.map((l) => pickFromBank({ subject, level: l, n: 4, pool: 'game' })));
+  G = newGame(subject, by) ?? newGame(subject, lv.map((l) => pickFromBank({ subject, level: l, n: 4, pool: 'game' }).map((q) => localizeQuestion(q, normalizeLocale(S.lang || 'en')))));
   loading = false;
   if (!G) toast('Could not start the game');
   render();
