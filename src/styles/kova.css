@@ -216,3 +216,9 @@ body.park-open{overflow:hidden}body.park-open #app{position:fixed;inset:0;z-inde
 #pm .music-control-target{outline:3px solid var(--g);outline-offset:3px;box-shadow:0 0 0 6px var(--gl)}
 #pm .pmb.music-control-target::after{content:"Music controls";position:absolute;right:0;top:calc(100% + 8px);z-index:45;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surf);color:var(--ink);box-shadow:var(--sh);font-size:12px;font-weight:900}
 @media(prefers-reduced-motion:reduce){.music-start-hint{animation:none}}
+/* Video ratings use existing tokens and keep each star button easy to tap. */
+.vr{display:grid;gap:var(--s2);padding:var(--s3) 0 var(--s4)}
+.vs-row{display:flex;gap:var(--s2);flex-wrap:wrap}
+.vs{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer}
+.vs.on{color:var(--gold)}
+.vs:focus-visible{outline:2px solid var(--gold);outline-offset:1px}

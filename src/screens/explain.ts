@@ -3,12 +3,14 @@ import { trapFor } from '../ai/schemas';
 import { I, esc } from '../core/dom';
 import { rich } from '../core/math';
 import { defineAction } from '../core/router';
+import { localizeRenderedUi } from '../i18n/page';
 import { S } from '../core/state';
 import { normalizeLocale } from '../core/languages';
 import { concept } from '../data/concepts';
 import type { Question } from '../data/types';
 import { fallbackUrl, resolveVideos, type Found, type Spec } from '../data/videoSearch';
 import { embedUrl, watchUrl } from '../data/videos';
+import { starsHtml } from '../data/videoRatings';
 
 /** What the "Explain more" modal is about: an answered question (right or wrong) or a lesson's module. */
 export interface ExplainCtx {
@@ -63,7 +65,7 @@ function videoHtml(spec: Spec, loading: boolean): string {
   if (loading) return `<p class="mut">Finding a video…</p>${link}`;
   const v = videos[vi];
   if (!v) return `<p class="mut">No video could be loaded right now. You can search for one yourself.</p>${link}`;
-  return `<div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''}</small><div class="xb">${videos.length > 1 ? `<button class="btn sm" data-a="x-next">${I('arrow', 'sm')} Next video</button>` : ''}<a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>${link}`;
+  return `<div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''}</small>${starsHtml(v.id, 'Did this video help?')}<div class="xb">${videos.length > 1 ? `<button class="btn sm" data-a="x-next">${I('arrow', 'sm')} Next video</button>` : ''}<a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>${link}`;
 }
 
 const $x = (s: string): HTMLElement | null => document.querySelector<HTMLElement>(`#xm ${s}`);
@@ -104,6 +106,7 @@ async function open(): Promise<void> {
   const rows = p.rows.length ? `<div class="xr">${p.rows.map((r, i) => `<span${i === 0 && c.ok === false ? ' style="color:var(--bad)"' : ''}>${rich(r)}</span>${i === 0 ? trapRow : ''}`).join('')}</div>` : '';
   m.innerHTML = `<div class="xd"><div class="row" style="justify-content:space-between"><h2>Explain more</h2><button class="ib" data-a="x-close" aria-label="Close">${I('x')}</button></div><h3>${esc(p.heading)}</h3>${rows}${p.body.map((t) => `<p>${rich(t)}</p>`).join('')}${p.builtOn.length ? `<small class="mut">This builds on: ${p.builtOn.map(esc).join(', ')}.</small>` : ''}<div id="xai"></div><div class="xv" id="xv">${videoHtml(spec, true)}</div>${c.q ? `<button class="btn ghost" data-a="x-ask">${I('bot', 'sm')} Ask KOVA AI about this</button>` : ''}<button class="btn" data-a="x-close">Back to ${c.q ? 'the quiz' : 'the lesson'}</button></div>`;
   document.body.appendChild(m);
+  localizeRenderedUi(m);
   m.addEventListener('click', (e) => { if (e.target === m) close(); });
   document.addEventListener('keydown', onKey, true);
   (m.querySelector('.ib') as HTMLElement | null)?.focus({ preventScroll: true });
@@ -115,11 +118,12 @@ async function open(): Promise<void> {
       const box = $x('#xai');
       if (!box) return;
       box.innerHTML = r.text ? `<div class="xr"><b>${I('bot', 'sm')} KOVA AI explains</b><span>${rich(r.text.trim())}</span><small class="mut">Written by AI. The correct answer above is checked by KOVA.</small></div>` : '';
+      localizeRenderedUi(box);
     });
   }
   videos = await resolveVideos(spec);
   const box = $x('#xv');
-  if (box) box.innerHTML = videoHtml(spec, false);
+  if (box) { box.innerHTML = videoHtml(spec, false); localizeRenderedUi(box); }
 }
 
 defineAction('explain', () => { void open(); });
@@ -141,7 +145,7 @@ defineAction('x-next', () => {
   vi = (vi + 1) % videos.length;
   const c = ctx;
   const box = $x('#xv');
-  if (c && box) box.innerHTML = videoHtml(specOf(c), false);
+  if (c && box) { box.innerHTML = videoHtml(specOf(c), false); localizeRenderedUi(box); }
 });
 
 export const explainButton = (): string => `<button class="btn sm ghost" data-a="explain" aria-label="Explain more">${I('search', 'sm')} Explain more</button>`;

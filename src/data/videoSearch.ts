@@ -1,12 +1,14 @@
 import { CONCEPTS } from './concepts';
 import { isVideoId, searchUrl, TOPIC, VIDEO_IDS, type VideoId } from './videos';
 import { normalizeLocale, languageFor, youtubeLanguageCode, type Locale } from '../core/languages';
+import { catalogFor } from './videoCatalog';
+import { byRating } from './videoRatings';
 
 /**
- * Finds videos for a topic. Order: ids we stored by hand (VIDEO_IDS), the 30-day cache, then the
+ * Finds videos for a topic. Order: ids we stored by hand (videoCatalog.ts per language, VIDEO_IDS for English), the 30-day cache, then the
  * YouTube Data API (needs VITE_YOUTUBE_API_KEY; one search costs 100 of the default 10,000 daily units,
  * and every result is cached, so a topic is searched about once a month per browser).
- * Maths topics that TLMaths covers look for TLMaths videos first. Without a key the learner gets a search link.
+ * Maths topics that TLMaths covers look for TLMaths videos first. Without a key and no curated entry, the learner gets a search link.
  */
 export interface Spec {
   /** Cache key and TLMaths lookup. */
@@ -19,7 +21,7 @@ export interface Spec {
 
 export interface Found extends VideoId { channel?: string }
 
-export const VCACHE_KEY = 'kova.vcache.v2';
+export const VCACHE_KEY = 'kova.vcache.v3';
 const DAY = 86_400_000;
 const TTL = 30 * DAY;
 
@@ -36,11 +38,13 @@ export const keyOf = (s: Spec): string => `${normalizeLocale(s.locale)}:${(s.con
 /** Plain-text query for the general search. */
 export function genericQuery(s: Spec): string {
   const language = languageFor(s.locale).searchName;
-  // Search with KOVA's canonical English curriculum term even when the interface is localized.
-  // YouTube indexes subject names such as “fractions” and “calculus” reliably; the language phrase
-  // asks for teaching in the selected language without narrowing it to a student audience.
   const c = s.conceptId ? CONCEPTS.find((x) => x.id === s.conceptId) : undefined;
-  const topic = c ? `${c.name} ${c.subject}` : s.topic;
+  // Hausa searches mirror short manual queries; omit the extra subject and simplify calculus module names.
+  const topic = c
+    ? normalizeLocale(s.locale) === 'ha'
+      ? (/\bcalculus\b/i.test(c.name) ? 'calculus' : c.name.replace(/\s*\([^)]*\)/g, '').trim())
+      : `${c.name} ${c.subject}`
+    : s.topic;
   return `${topic} in ${language}`;
 }
 
@@ -86,8 +90,8 @@ const apiKey = (): string | undefined => {
 export async function resolveVideos(s: Spec, o: Opts = {}): Promise<Found[]> {
   const locale = normalizeLocale(s.locale);
   const spec: Spec = { ...s, locale };
-  const hand = locale === 'en' && s.conceptId ? (VIDEO_IDS[s.conceptId] ?? []).filter((v) => isVideoId(v.id)) : [];
-  if (hand.length) return [...hand];
+  const hand: Found[] = locale === 'en' && s.conceptId ? (VIDEO_IDS[s.conceptId] ?? []).filter((v) => isVideoId(v.id)) : catalogFor(locale, s.conceptId);
+  if (hand.length) return byRating(hand);
   const st = o.store === undefined ? defaultStore() : o.store;
   const now = o.now ?? Date.now();
   const k = keyOf(spec);

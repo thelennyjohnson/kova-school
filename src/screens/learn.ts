@@ -10,6 +10,7 @@ import { concept, conceptsOf, TRACK_IDS, type TrackSubject } from '../data/conce
 import { embedUrl, watchUrl } from '../data/videos';
 import { normalizeLocale } from '../core/languages';
 import { fallbackUrl, resolveVideos, type Found } from '../data/videoSearch';
+import { rateVideo, ratingStar, starsHtml } from '../data/videoRatings';
 import { resourcesFor } from '../data/resources';
 import { TRACKS } from '../data/curriculum';
 import { lessonCount, lessonsFor, LESSON_TEST_PASS, QUIZ } from '../data/lessons';
@@ -102,8 +103,8 @@ defineScreen('course', () => {
 const seen: Record<string, string[]> = {};
 /**
  * Video first: every reading lesson opens with the module's first video (TLMaths when scripted, else the first
- * YouTube search result; see data/videoSearch.ts). Needs VITE_YOUTUBE_API_KEY for the search; without it the
- * learner gets a search link instead. Results are cached for 30 days.
+ * YouTube search result; see data/videoSearch.ts). Uncatalogued searches need VITE_YOUTUBE_API_KEY; without it the
+ * learner gets a search link instead. Curated videos do not need an API key.
  */
 const found: Record<string, Found[]> = {};
 const pending = new Set<string>();
@@ -129,9 +130,19 @@ function videoBlock(id: string): string {
   const n = list.length, i = ((vidAt[key] ?? 0) % Math.max(1, n) + n) % Math.max(1, n);
   const v = list[i];
   if (!v) return `<div class="vid">${I('play')}<small>No video loaded yet</small></div><div class="xb"><a class="btn sm ghost" href="${esc(search)}" target="_blank" rel="noopener noreferrer">${I('globe', 'sm')} Watch another video</a></div>`;
-  return `<div class="xv"><div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''} · video ${i + 1} of ${n}</small><div class="xb">${n > 1 ? `<button class="btn sm ghost" data-a="vid-prev" data-c="${esc(id)}">${I('arrow', 'sm" style="transform:scaleX(-1)')} Previous</button>` : ''}<button class="btn sm" data-a="vid-next" data-c="${esc(id)}">${I('play', 'sm')} Watch another video</button><a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div></div>`;
+  return `<div class="xv"><div class="yt-frame" aria-busy="true"><div class="yt-skeleton" role="status"><span class="yt-spinner" aria-hidden="true"></span><span>Loading video…</span></div><iframe class="yt-player" title="${esc(v.title)}" src="${esc(embedUrl(v.id))}" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><small class="mut">${esc(v.title)}${v.channel ? ` · ${esc(v.channel)}` : ''} · video ${i + 1} of ${n}</small>${starsHtml(v.id, 'Did this video help?')}<div class="xb">${n > 1 ? `<button class="btn sm ghost" data-a="vid-prev" data-c="${esc(id)}">${I('arrow', 'sm" style="transform:scaleX(-1)')} Previous</button>` : ''}<button class="btn sm" data-a="vid-next" data-c="${esc(id)}">${I('play', 'sm')} Watch another video</button><a class="btn sm ghost" href="${esc(watchUrl(v.id))}" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div></div>`;
 }
 
+/** Star ratings save locally and update in place so the current video keeps playing. */
+defineAction('vid-rate', (el) => {
+  const n = Number(el.dataset.n);
+  if (!rateVideo(el.dataset.v ?? '', n)) return;
+  el.closest('.vr')?.querySelectorAll<HTMLElement>('.vs').forEach((b, k) => {
+    b.classList.toggle('on', k < n);
+    b.setAttribute('aria-pressed', String(k + 1 === n));
+    b.innerHTML = ratingStar(k < n);
+  });
+});
 defineAction('vid-next', (el) => { const id = el.dataset.c as string, key = `${normalizeLocale(S.lang || 'en')}:${id}`; vidAt[key] = (vidAt[key] ?? 0) + 1; go('lesson', S.li); });
 defineAction('vid-prev', (el) => { const id = el.dataset.c as string, key = `${normalizeLocale(S.lang || 'en')}:${id}`; vidAt[key] = (vidAt[key] ?? 0) - 1; go('lesson', S.li); });
 

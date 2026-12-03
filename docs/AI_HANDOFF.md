@@ -1,6 +1,6 @@
 # KOVA SCHOOL — AI Handoff (any AI can continue from here)
 
-Last updated: 2026-11-30 by Copilot. **Current status: Chunks 0-7g, 7h-7j, U1-U5, P1-P6, A0, A1, A3, N3 and N4 done. 7j is deployed to Vercel from the local tree but not pushed to GitHub. Founder next: N2 real AI check, then push 7j.**
+Last updated: 2026-12-03 by Copilot. **Current status: Hausa catalog and localization integrated; welcome language control follows the saved selection; unrated stars are muted outlines and selected stars fill gold. Production build and all 234 tests pass on Node 24.22.1. Hausa video language/embeddability and translations still need human review.**
 Deadline: **Nov 30, 2026, 2:00 pm PST** = 23:00 (11 pm) Nigeria time. Aim to submit by the morning of Nov 30.
 
 ## 1. Paste this at the start of every session
@@ -240,10 +240,24 @@ Screen pattern: `defineScreen('menu', () => htmlString)` where the string is the
 - **Verified:** `npm run build`; `npm test -- --maxWorkers=1 --minWorkers=1` = 228 tests in 24 files, clean exit. The default parallel test run also passed 228 tests but emitted a Vitest worker `onTaskUpdate` timeout during the long concept-generator suite; serial execution avoids it on this machine.
 - **Branch:** fetched `origin`; current `main` and `origin/main` both point at `b38bffa`, so there was no upstream commit to merge. Local worktree contains pre-existing Manus/localization edits; preserve them, do not overwrite, and never bundle `.env`.
 
+## 8s. Hausa video catalog and local ratings (2026-12-03)
+- Added hand-picked Hausa video entries for all Mathematics concepts in `src/data/videoCatalog.ts`. Curated entries take priority over the YouTube API; modules without an entry (including Physics and English) retain the existing API/search-link fallback. Kept the worktree's Hausa search query behavior and bumped cache key to `kova.vcache.v3`.
+- Added device-local 1-5 star ratings (`kova.vrate.v1`), shown on lesson and Explain videos. Ratings reorder curated options, with ties/unrated entries preserving their supplied order.
+- Expanded Hausa UI translations in `src/i18n/page.ts` for the lesson, course, tutor, home, onboarding, game, profile, report, install and AI status screens.
+- **Design addition:** token-based rules at the end of `src/styles/kova.css` (`.vr`, `.vs-row`, `.vs`, `.vs.on`, focus state) provide 44px targets; stars are muted outlines until selected, then gold-filled, with no square borders. No other visual changes.
+- **Validation:** production build and all 234 tests pass on Node 24.22.1. `tests/videoCatalog.test.ts` checks full Mathematics module coverage, video-id shape, API fallback and local ratings. Video language, exact titles, embeddability and Hausa wording still need manual/native-speaker review; no video assets are bundled and playback requires YouTube access.
+
+## 8t. Welcome language label and language chooser localization (2026-12-03)
+- The welcome-page language control now reads the selected language's native name instead of hard-coding English. Its separate label segments allow the Hausa localization pass to translate “Language” and “Change”.
+- Dynamically-created language chooser dialogs now run through the same localization pass, including the accessible close label and disabled-language descriptions.
+- **Browser checked:** selecting Hausa displays `Harshe · Hausa · Canza`; reopening the chooser shows the Hausa title and close label.
+
 ## 9. Status
 See `docs/CHUNKS.md` (checklist). 
 
 ## 10. Changelog
+- 2026-12-03 — Integrated Hausa video catalog, local ratings and expanded Hausa UI strings; `npm run build` and `npm test` pass (234 tests, Node 24.22.1).
+- 2026-12-03 — Fixed the welcome language control to show the selected language, localized the dynamic chooser, and restyled video ratings as muted outline stars that fill gold when selected; production build and all 234 tests pass on Node 24.22.1.
 - 2026-11-27 — Chunk 0: kit imported, handoff docs, Vite+TS scaffold, exact pins (firebase 12.19.0 because 13.x needs Node 24), lockfile, doctor script, Apache-2.0 licence.
 - 2026-11-27 — Chunk 1: v4 CSS and shell verbatim; typed state/router; welcome, privacy, parent, schools, style guide screens. `npm run build` and `npm test` pass. Not browser-tested.
 

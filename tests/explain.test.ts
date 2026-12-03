@@ -49,6 +49,9 @@ describe('video lookup', () => {
     expect(fallbackUrl({ conceptId: 'a-quad', topic: 'x' })).toContain('/@TLMaths/search?query=quadratic');
     expect(fallbackUrl({ conceptId: 'e-nouns', topic: 'x' })).toContain('youtube.com/results?search_query=Nouns');
     expect(genericQuery({ conceptId: 'e-nouns', topic: 'x' })).toContain('English');
+    expect(genericQuery({ conceptId: 'a-diff', topic: 'x', locale: 'ha' })).toBe('calculus in Hausa');
+    expect(genericQuery({ conceptId: 'm-number', topic: 'x', locale: 'ha' })).toBe('Place value and rounding in Hausa');
+    expect(genericQuery({ conceptId: 'e-nouns', topic: 'x', locale: 'en' })).toBe('Nouns and pronouns English in English');
   });
   it('TLMaths videos first on topics it covers, other videos after, then cached', async () => {
     const st = mem(); let calls = 0;

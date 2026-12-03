@@ -2,6 +2,7 @@ import { esc, I, toast } from '../core/dom';
 import { LANGUAGES, isLocaleReady, languageFor, normalizeLocale, type Locale } from '../core/languages';
 import { defineAction, render } from '../core/router';
 import { S, save } from '../core/state';
+import { localizeRenderedUi } from '../i18n/page';
 import { t } from '../i18n/text';
 
 let opener: HTMLElement | null = null;
@@ -37,7 +38,7 @@ function languageRows(): string {
     const language = LANGUAGES.find((x) => x.code === code);
     if (!language) return '';
     const ready = isLocaleReady(code), selected = code === current;
-    const description = COMING_SOON.has(code) ? 'coming soon' : t('translationPreparing');
+    const description = COMING_SOON.has(code) ? t('comingSoon') : t('translationPreparing');
     return `<button class="lang-option ${ready ? '' : 'is-disabled'} ${selected ? 'is-selected' : ''}" type="button" data-a="lang-choose" data-lang="${esc(code)}" ${ready ? '' : 'disabled'} aria-label="${esc(language.name + (ready ? '' : `, ${description}`))}" aria-pressed="${selected}"><span class="lang-name">${esc(language.name)}</span>${countryIcon(code)}</button>`;
   };
   const priority = PICKER_ORDER.filter((code) => !COMING_SOON.has(code)).map(option).join('');
@@ -83,6 +84,7 @@ export function openLanguageModal(isFirstRun = false, returnFocus?: HTMLElement)
   layer.setAttribute('role', 'presentation');
   layer.innerHTML = `<section class="lang-dialog" role="dialog" aria-modal="true" aria-labelledby="lang-title"><header class="lang-head"><h2 id="lang-title">Choose your language</h2><button class="ib" type="button" data-a="lang-close" aria-label="Close language chooser">${I('x')}</button></header><div class="lang-list" id="lang-list">${languageRows()}</div></section>`;
   document.body.appendChild(layer);
+  localizeRenderedUi(layer);
   layer.addEventListener('click', (e) => { if (e.target === layer) closeLanguageModal(firstRun); });
   document.addEventListener('keydown', onKey, true);
   layer.querySelector<HTMLElement>('#lang-list button:not([disabled])')?.focus({ preventScroll: true });
